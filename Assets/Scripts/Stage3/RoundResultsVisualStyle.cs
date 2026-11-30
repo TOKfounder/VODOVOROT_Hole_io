@@ -8,7 +8,9 @@ namespace Vodovorot.Stage3
     {
         public static void Apply(EndGameController results, GamingManager gaming)
         {
-            if (!Application.isPlaying || gaming == null) return;
+            if (!Application.isPlaying || gaming == null ||
+                (gaming.MobpanelOfEnd != null && gaming.MobpanelOfEnd.GetComponent<Vodovorot.Turboefir.TurboRoundResult>() != null))
+                return;
             RankingVisualStyle style = RankingVisualStyle.Load();
             PaperPanel(gaming.MobpanelOfEnd, style);
             PaperPanel(gaming.DeskpanelOfEnd, style);
@@ -24,7 +26,9 @@ namespace Vodovorot.Stage3
 
         public static void ApplySettings(GamingManager gaming)
         {
-            if (!Application.isPlaying || gaming == null) return;
+            if (!Application.isPlaying || gaming == null ||
+                (gaming.MobpanelOfEnd != null && gaming.MobpanelOfEnd.GetComponent<Vodovorot.Turboefir.TurboRoundResult>() != null))
+                return;
             RankingVisualStyle style = RankingVisualStyle.Load();
             SettingsLabels(gaming.MobilePanelOfSettings, style);
             SettingsLabels(gaming.DesktopPanelOfSettings, style);

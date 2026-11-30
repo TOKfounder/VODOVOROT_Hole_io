@@ -39,12 +39,16 @@
         <canvas id="unity-canvas" tabindex="-1"></canvas>
     </div>
     <div id="loading-cover" style="display:none;">
-        <div id="unity-loading-bar">
-            <div id="unity-logo"><img src="Images/logo.png"></div>
-            <div id="unity-progress-bar-empty" style="display: none;">
-                <div id="unity-progress-bar-full"></div>
+        <div class="turboefir-loading">
+            <img class="turboefir-poster" src="Images/Turboefir/poster.png" alt="">
+            <div id="unity-loading-bar">
+                <div id="unity-logo"><img src="Images/logo.png"></div>
+                <div class="turboefir-loading-copy"><span id="loading-label">Загрузка</span><output id="loading-percent">0%</output></div>
+                <div id="unity-progress-bar-empty" aria-hidden="true">
+                    <div id="unity-progress-bar-full"></div>
+                </div>
+                <div class="spinner" hidden></div>
             </div>
-            <div class="spinner"></div>
         </div>
     </div>
 
@@ -101,6 +105,17 @@
 #if BACKGROUND_FILENAME
         var backgroundUnity = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
 #endif
+        const russianLoading = /^ru(?:-|$)/i.test(navigator.language || "");
+        const loadingLogo = document.querySelector("#unity-logo img");
+        if (loadingLogo) {
+            loadingLogo.src = russianLoading ? "Images/Turboefir/title-ru.png" : "Images/Turboefir/title-en.png";
+            loadingLogo.alt = russianLoading ? "Водоворот" : "Whirlpool Hole";
+        }
+        if (!russianLoading) {
+            document.querySelector("#loading-label").textContent = "Loading";
+        }
+        document.documentElement.lang = russianLoading ? "ru" : "en";
+        const loadingPercent = document.querySelector("#loading-percent");
         loadingCover.style.background = "url('Images/background.png') center / cover";
         loadingCover.style.display = "";
 
@@ -219,6 +234,7 @@
                     progressBarEmpty.style.display = "";
                     const adjustedProgress = Math.max(progress, 0.05);
                     progressBarFull.style.width = `${100 * adjustedProgress}%`;
+                    loadingPercent.textContent = `${Math.floor(100 * adjustedProgress)}%`;
                 }).then((unityInstance) => {
                     ygGameInstance = unityInstance;
                     SendInitSDKComplete();

@@ -65,6 +65,7 @@ public class TutorialController : MonoBehaviour
     };
 
     private int currentStep;
+    private Vector2Int viewportSize;
     private bool isAnimating;
     private Coroutine textCoroutine;
     private Coroutine pulseCoroutine;
@@ -107,6 +108,7 @@ public class TutorialController : MonoBehaviour
     private void ShowStep(int index)
     {
         currentStep = index;
+        viewportSize = new Vector2Int(Screen.width, Screen.height);
         UpdateDots();
 
         string text = StepText(index);
@@ -115,6 +117,19 @@ public class TutorialController : MonoBehaviour
         textCoroutine = StartCoroutine(AnimateText(text));
 
         PositionOnTarget(steps[index].targetName, steps[index].showHighlight);
+    }
+
+    private void LateUpdate()
+    {
+        if (!tutorialCanvas.activeInHierarchy)
+            return;
+        var size = new Vector2Int(Screen.width, Screen.height);
+        if (viewportSize == size)
+            return;
+        viewportSize = size;
+        // The active step points to the same control after the HUD has resized.
+        Canvas.ForceUpdateCanvases();
+        PositionOnTarget(steps[currentStep].targetName, steps[currentStep].showHighlight);
     }
 
     private void OnNextClicked()

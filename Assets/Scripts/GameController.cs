@@ -144,6 +144,8 @@ public class GameController : MonoBehaviour
 
 	public void ChangeMode(int id)
 	{
+		if (YG2.saves.chosenMode == id)
+			return;
 		YG2.saves.chosenMode = id;
 		YG2.SaveProgress();
 	}

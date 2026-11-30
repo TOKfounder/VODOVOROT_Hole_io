@@ -82,6 +82,10 @@ namespace Vodovorot.Stage3
         public static MenuPresentationStyle Install(MainMenuController menu)
         {
             if (!Application.isPlaying || menu == null || menu.gameObject.scene.name != "MainMenu") return null;
+            var controller = FindAnyObjectByType<GameController>();
+            if (controller != null && controller.CanvasForDesktop != null &&
+                controller.CanvasForDesktop.GetComponent<Vodovorot.Turboefir.TurboMenuView>() != null)
+                return null;
             var presentation = menu.GetComponent<MenuPresentationStyle>();
             if (presentation == null) presentation = menu.gameObject.AddComponent<MenuPresentationStyle>();
             presentation.Initialize(menu);

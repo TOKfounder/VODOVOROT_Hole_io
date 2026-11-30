@@ -8,8 +8,8 @@ mergeInto(LibraryManager.library, {
         var ru = data.ru === true;
         var text = function(russian, english) { return ru ? russian : english; };
         var color = function(value, fallback) { return /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback; };
-        var ink = color(data.webInk, '#111b22'), paper = color(data.webPaper, '#eefaff');
-        var blue = color(data.webBlue, '#1f9de7'), green = color(data.webGreen, '#59d625'), amber = color(data.webYellow, '#ffc42f');
+        var ink = color(data.webInk, '#2b1956'), paper = color(data.webPaper, '#fff3d3');
+        var blue = color(data.webBlue, '#473979'), green = color(data.webGreen, '#62ecd6'), amber = color(data.webYellow, '#ffdd3c');
         // Only the public game URL is shared. Names and neighbouring players are never exported.
         var url = /^https:\/\/yandex\.ru\/games\/app\/[0-9]+$/.test(data.url) ? data.url : 'https://yandex.ru/games/app/473763';
         var overlay = document.createElement('div');
@@ -20,14 +20,14 @@ mergeInto(LibraryManager.library, {
         // Keep the game's global focus/context-menu handlers from interfering with the share sheet or manual copy.
         overlay.addEventListener('pointerdown', function(event) { event.stopPropagation(); });
         overlay.addEventListener('contextmenu', function(event) { event.stopPropagation(); });
-        overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(5,24,36,.94);color:'+paper+';display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));gap:10px;overflow:auto;font:16px "Comic Sans MS",cursive;user-select:auto;overscroll-behavior:contain;';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(35,22,72,.97);color:'+paper+';display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));gap:10px;overflow:auto;font:16px system-ui,sans-serif;user-select:auto;overscroll-behavior:contain;';
         var header = document.createElement('div');
         header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;width:min(100%,560px);flex-shrink:0;';
         var heading = document.createElement('strong'); heading.textContent = text('Моё достижение', 'My achievement');
         heading.style.cssText = 'font-size:20px;';
         // The large heading and all other card lettering are rendered with the game's actual font in Unity.
         if (!data.fullCardImage) header.appendChild(heading); else header.style.justifyContent='flex-end';
-        var buttonStyle = 'box-sizing:border-box;border:0;border-radius:10px;min-height:52px;width:260px;max-width:100%;padding:0;font:bold 16px "Comic Sans MS",cursive;cursor:pointer;background:transparent;color:#fff;touch-action:manipulation;transition:filter .08s,transform .08s;';
+        var buttonStyle = 'box-sizing:border-box;border:0;border-radius:10px;min-height:52px;width:260px;max-width:100%;padding:0;font:bold 16px system-ui,sans-serif;cursor:pointer;background:transparent;color:#fff;touch-action:manipulation;transition:filter .08s,transform .08s;';
         var makeButton = function(label, artwork, background, fn) {
             var button = document.createElement('button'); button.type = 'button'; button.setAttribute('aria-label',label);
             button.style.cssText = buttonStyle;
@@ -35,7 +35,7 @@ mergeInto(LibraryManager.library, {
                 var art = document.createElement('img'); art.src='data:image/png;base64,'+artwork;
                 art.alt=label; art.draggable=false; art.style.cssText='display:block;width:100%;height:52px;pointer-events:none;';
                 button.appendChild(art);
-            } else { button.textContent=label; button.style.background=background; button.style.border='3px solid #000'; }
+            } else { button.textContent=label; button.style.background=background; button.style.border='3px solid '+ink; button.style.color=background===blue?paper:ink; button.style.boxShadow='0 3px 0 '+ink; }
             button.addEventListener('pointerdown',function(){if(!button.disabled){button.style.filter='brightness(.8)';button.style.transform='translateY(2px)';}});
             var release=function(){button.style.filter=button.disabled?'brightness(.6)':'';button.style.transform='';};
             button.addEventListener('pointerup',release); button.addEventListener('pointercancel',release); button.addEventListener('pointerleave',release);

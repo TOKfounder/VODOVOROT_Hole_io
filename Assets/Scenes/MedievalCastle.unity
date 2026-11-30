@@ -18941,10 +18941,6 @@ PrefabInstance:
       propertyPath: 'occluders.Array.data[1359]'
       value: 
       objectReference: {fileID: 1286248169}
-    - target: {fileID: 374326980787219012, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -37.121094
-      objectReference: {fileID: 0}
     - target: {fileID: 798070492856658378, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
       propertyPath: m_LocalPosition.x
       value: -156.2
@@ -19056,10 +19052,6 @@ PrefabInstance:
     - target: {fileID: 3108344733953433547, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3176066698679083627, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -37.121094
       objectReference: {fileID: 0}
     - target: {fileID: 3246721775147482962, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
       propertyPath: m_Enabled

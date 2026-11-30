@@ -260,7 +260,21 @@ public class GamingManager : MonoBehaviour
         }
     }
 
-    public void HandleTimer(bool b) => timerGo = b;
+    public void HandleTimer(bool running) => timerGo = running;
+
+    public void SetRoundRunning(bool running)
+    {
+        if (endSequenceStarted || YG2.isPauseGame || YG2.nowAdsShow)
+            return;
+        HandleTimer(running);
+        Time.timeScale = running ? 1f : 0f;
+    }
+
+    public void FinishFromPause()
+    {
+        if (!YG2.isPauseGame && !YG2.nowAdsShow)
+            EndOfGame();
+    }
 
     public void EndOfGame()
     {
@@ -442,7 +456,8 @@ public class GamingManager : MonoBehaviour
         bool ru = YG2.saves.langRu;
 
         // Boost
-        BoostText.text = DBoostText.text = ru ? "Буст Скорости" : "Speed Boost";
+        BoostText.text = ru ? "Буст" : "Boost";
+        DBoostText.text = ru ? "Буст скорости" : "Speed Boost";
 
         // Settings in game
         SetPair(MobilePanelOfSettings[0], DesktopPanelOfSettings[0], ru, "Настройки", "Settings");

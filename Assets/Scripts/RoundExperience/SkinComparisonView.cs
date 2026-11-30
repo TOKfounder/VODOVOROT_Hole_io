@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vodovorot.Stage3;
 using YG;
@@ -45,6 +46,7 @@ namespace Vodovorot.RoundExperience
 
         public void Open()
         {
+            if (IsOpen) return;
             activeShop = FindShop();
             if (activeShop == null || YG2.saves == null)
                 return;
@@ -55,8 +57,21 @@ namespace Vodovorot.RoundExperience
 
         public void Close()
         {
-            if (sheet != null)
-                sheet.SetActive(false);
+            if (!IsOpen)
+                return;
+            sheet.SetActive(false);
+
+            // Rotation can replace the shop Canvas while this sheet stays open.
+            EventSystem events = EventSystem.current;
+            if (!events)
+                return;
+            foreach (Button opener in openButtons)
+            {
+                if (!opener || !opener.isActiveAndEnabled)
+                    continue;
+                events.SetSelectedGameObject(opener.gameObject);
+                break;
+            }
         }
 
         private void Previous() { activeShop?.RotateOnDeg(false); RefreshComparison(); }
@@ -69,7 +84,7 @@ namespace Vodovorot.RoundExperience
                 RefreshLanguage();
             if (!IsOpen)
                 return;
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (sheet.GetComponent<Vodovorot.Turboefir.TurboModal>() == null && Input.GetKeyDown(KeyCode.Escape))
             {
                 Close();
                 return;

@@ -59,9 +59,7 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
             if (YG2.envir.isDesktop)
             {
                 isBoosting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-                boostButton.image.color = isBoosting
-                    ? new Color32(0x38, 0xC8, 0x07, 0xFF)
-                    : new Color32(0x48, 0xFF, 0x09, 0xFF);
+                boostControl?.ShowKeyboardBoost(isBoosting);
             }
         }
 
@@ -165,7 +163,7 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
 
         private void Update()
         {
-            bool suspended = Time.timeScale <= 0f || YG2.nowAdsShow;
+            bool suspended = Time.timeScale <= 0f || YG2.nowAdsShow || YG2.isPauseGame;
             if (suspended && !inputSuspended) ResetHeldInput();
             inputSuspended = suspended;
         }
@@ -174,7 +172,7 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
         {
             IntentDirection = Vector3.zero;
             isBoosting = false;
-            if (boostControl != null) boostControl.isHolding = false;
+            boostControl?.ResetInput();
             if (joystickController != null) joystickController.ResetInput();
         }
     }

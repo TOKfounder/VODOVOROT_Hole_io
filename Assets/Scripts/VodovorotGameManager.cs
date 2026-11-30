@@ -23,6 +23,7 @@ public class VodovorotGameManager : MonoBehaviour
     public ModeManager ModeManager;
     public HorizontalLayout3D HorizontalLayout3D;
     private bool showInterAdWhenMenuReady;
+    private bool loadingScene;
 
     public bool IsInGame => SceneManager.GetActiveScene().buildIndex != 0;
 
@@ -90,6 +91,9 @@ public class VodovorotGameManager : MonoBehaviour
 
     public void StartGame(int mapID = -1)
     {
+        if (loadingScene || YG2.nowAdsShow || YG2.isPauseGame)
+            return;
+        loadingScene = true;
         if (mapID >= 0) YG2.saves.selectedMapID = mapID;
         YG2.saves.isGaming = true;
         SaveProgress();
@@ -98,6 +102,9 @@ public class VodovorotGameManager : MonoBehaviour
 
     public void ReturnToMenu()
     {
+        if (loadingScene || YG2.nowAdsShow || YG2.isPauseGame)
+            return;
+        loadingScene = true;
         showInterAdWhenMenuReady = IsInGame;
         if (IsInGame && GamingManager != null)
             GamingManager.FinalizeInterruptedMatchIfNeeded();
@@ -109,6 +116,7 @@ public class VodovorotGameManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        loadingScene = false;
         InitializeAllSystems();
 
         if (IsInGame)

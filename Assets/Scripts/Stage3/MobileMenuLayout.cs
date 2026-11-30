@@ -20,6 +20,8 @@ namespace Vodovorot.Stage3
         private Canvas desktop, mobile;
         private HorizontalLayout3D desktopShop, mobileShop;
         private InputField desktopNickname, mobileNickname;
+        private InputField nicknameToResume;
+        private int resumeAnchor, resumeFocus;
         private Transform[] desktopPanels, mobilePanels;
         private int lastWidth, lastHeight;
         private bool lastMobileDevice, initialized;
@@ -73,16 +75,18 @@ namespace Vodovorot.Stage3
             if (desktop == null || mobile == null) return;
             // These are the two explicit authored shop and nickname paths, never
             // a scene-wide controller, font or sprite search.
-            desktopShop = desktop.transform.Find("PanelOfSkins/LayoutGroup3D")?.GetComponent<HorizontalLayout3D>();
-            mobileShop = mobile.transform.Find("PanelOfSkins/LayoutGroup3D")?.GetComponent<HorizontalLayout3D>();
-            desktopNickname = desktop.transform.Find("InputFieldForNick")?.GetComponent<InputField>();
-            mobileNickname = mobile.transform.Find("InputFieldForNick")?.GetComponent<InputField>();
+            Transform desktopContent = desktop.transform.Find("Turbo content") ?? desktop.transform;
+            Transform mobileContent = mobile.transform.Find("Turbo content") ?? mobile.transform;
+            desktopShop = desktopContent.Find("PanelOfSkins/LayoutGroup3D")?.GetComponent<HorizontalLayout3D>();
+            mobileShop = mobileContent.Find("PanelOfSkins/LayoutGroup3D")?.GetComponent<HorizontalLayout3D>();
+            desktopNickname = desktopContent.Find("InputFieldForNick")?.GetComponent<InputField>();
+            mobileNickname = mobileContent.Find("InputFieldForNick")?.GetComponent<InputField>();
             desktopPanels = new Transform[PanelPaths.Length + 1];
             mobilePanels = new Transform[PanelPaths.Length + 1];
             for (int index = 0; index < PanelPaths.Length; index++)
             {
-                desktopPanels[index] = desktop.transform.Find(PanelPaths[index]);
-                mobilePanels[index] = mobile.transform.Find(PanelPaths[index]);
+                desktopPanels[index] = desktopContent.Find(PanelPaths[index]);
+                mobilePanels[index] = mobileContent.Find(PanelPaths[index]);
             }
             // The 3D shop Canvas does not necessarily match the visible viewport.
             // Settings keep their authored screen-space roots through rotation.
@@ -104,6 +108,12 @@ namespace Vodovorot.Stage3
                 controller.currentCanvas != expected || !expected.gameObject.activeSelf || other.gameObject.activeSelf)
                 RefreshLayout();
             else SynchronizeShopPointer(expected == desktop ? desktopShop : mobileShop);
+
+            if (nicknameToResume != null && nicknameToResume.isFocused)
+            {
+                StartCoroutine(RestoreSelection(nicknameToResume, resumeAnchor, resumeFocus));
+                nicknameToResume = null;
+            }
         }
 
         /// <summary>Re-evaluates real viewport dimensions and preserves the currently open authored form.</summary>
@@ -121,7 +131,10 @@ namespace Vodovorot.Stage3
             InputField sourceNickname = source == desktop ? desktopNickname : mobileNickname;
             InputField destinationNickname = destination == desktop ? desktopNickname : mobileNickname;
             bool editingNickname = source != destination && sourceNickname != null && sourceNickname.isFocused;
+            bool needsKeyboardGesture = editingNickname && mobileDevice && TouchScreenKeyboard.isSupported;
             InputField.EndEditEvent endEdit = editingNickname ? sourceNickname.onEndEdit : null;
+            int anchor = editingNickname ? sourceNickname.selectionAnchorPosition : 0;
+            int caret = editingNickname ? sourceNickname.selectionFocusPosition : 0;
             // InputField.OnDisable emits onEndEdit. Rotating the menu must not
             // commit a draft nickname or write the player's profile.
             if (editingNickname) sourceNickname.onEndEdit = new InputField.EndEditEvent();
@@ -130,6 +143,9 @@ namespace Vodovorot.Stage3
                 controller.currentCanvas = destination;
                 (destination == desktop ? mobile : desktop).gameObject.SetActive(false);
                 destination.gameObject.SetActive(true);
+                if (needsKeyboardGesture && EventSystem.current != null &&
+                    EventSystem.current.currentSelectedGameObject == sourceNickname.gameObject)
+                    EventSystem.current.SetSelectedGameObject(null);
             }
             finally
             {
@@ -137,12 +153,37 @@ namespace Vodovorot.Stage3
             }
             if (editingNickname && destinationNickname != null)
             {
-                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(destinationNickname.gameObject);
-                destinationNickname.ActivateInputField();
+                // A native or WebGL keyboard can require fresh user activation after
+                // rotation. Selecting the new field automatically would make Unity
+                // end that hidden edit on the next tap and commit the unfinished text.
+                if (needsKeyboardGesture)
+                {
+                    nicknameToResume = destinationNickname;
+                    resumeAnchor = anchor;
+                    resumeFocus = caret;
+                }
+                else
+                {
+                    if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(destinationNickname.gameObject);
+                    destinationNickname.ActivateInputField();
+                    StartCoroutine(RestoreSelection(destinationNickname, anchor, caret));
+                }
             }
+            else if (source != destination && nicknameToResume != null && nicknameToResume == sourceNickname)
+                nicknameToResume = destinationNickname;
             // Inactive shop Awakes and the singleton's initial discovery can leave
             // this pointer on the other Canvas. Payments must refresh this menu.
             SynchronizeShopPointer(destination == desktop ? desktopShop : mobileShop);
+        }
+
+        private static System.Collections.IEnumerator RestoreSelection(InputField field, int anchor, int focus)
+        {
+            yield return null;
+            if (field != null && field.isFocused)
+            {
+                field.selectionAnchorPosition = Mathf.Clamp(anchor, 0, field.text.Length);
+                field.selectionFocusPosition = Mathf.Clamp(focus, 0, field.text.Length);
+            }
         }
 
         private static void SynchronizeShopPointer(HorizontalLayout3D shop)
@@ -160,6 +201,10 @@ namespace Vodovorot.Stage3
                 if (sources[index] != null && destinations[index] != null)
                 {
                     destinations[index].gameObject.SetActive(sources[index].gameObject.activeSelf);
+                    var sourceScroll = sources[index].GetComponentInChildren<ScrollRect>(true);
+                    var destinationScroll = destinations[index].GetComponentInChildren<ScrollRect>(true);
+                    if (sourceScroll != null && destinationScroll != null)
+                        destinationScroll.normalizedPosition = sourceScroll.normalizedPosition;
                     // The settings overlay survives hiding the old 3D Canvas.
                     // Transfer its open state once instead of leaving two forms active.
                     if (index == PanelPaths.Length && sources[index] != destinations[index])

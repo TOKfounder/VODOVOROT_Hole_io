@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
-using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
+using Vodovorot.RoundExperience;
 using Vodovorot.Stage3;
 using YG;
 
@@ -34,10 +34,10 @@ namespace Vodovorot.Stage2
         private CardData data;
         private Texture2D portrait;
         private RectTransform card;
-        private Text status;
-        private Text compactSummary;
-        private RectTransform compactSummaryPanel;
-        private Button saveButton, copyButton, closeButton;
+        [SerializeField] private Text status;
+        [SerializeField] private Text compactSummary;
+        [SerializeField] private RectTransform compactSummaryPanel;
+        [SerializeField] private Button saveButton, copyButton, closeButton;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern void VodovorotAchievementOpen(string json, string portraitBase64);
@@ -61,8 +61,7 @@ namespace Vodovorot.Stage2
             return new CardData
             {
                 ru = ru,
-                percent = (Mathf.Floor(Mathf.Clamp01(match != null ? match.GetCapturePercent() : 0) * 1000f) / 10f)
-                    .ToString("0.0", CultureInfo.InvariantCulture) + "%",
+                percent = ProgressReadout.Capture(match?.GetCapturePercent() ?? 0f, ru),
                 map = maps[Mathf.Clamp(map, 0, maps.Length - 1)],
                 mode = modes[Mathf.Clamp(match != null ? match.Stage2Mode : YG2.saves.chosenMode, 0, modes.Length - 1)],
                 skinId = skin.id,
@@ -76,7 +75,7 @@ namespace Vodovorot.Stage2
         {
             if (current != null) Destroy(current.gameObject);
             var data = BuildData(match);
-            Texture2D portrait = SkinPortraitRenderer.Render(ResolveSkin(data.skinId), data.ru, 1024);
+            Texture2D portrait = Vodovorot.Turboefir.TurboAchievementArtwork.Template.PortraitFor(ResolveSkin(data.skinId).legacyIndex);
 #if UNITY_WEBGL && !UNITY_EDITOR
             Texture2D fullCard = null;
             try
@@ -89,31 +88,33 @@ namespace Vodovorot.Stage2
             finally
             {
                 if (fullCard != null) Destroy(fullCard);
-                if (portrait != null) Destroy(portrait);
             }
 #else
-            var overlay = Stage2Ui.Overlay("AchievementCard", 3100);
-            current = overlay.gameObject.AddComponent<AchievementCard>();
+            var prefab = Resources.Load<AchievementCard>("Turboefir/AchievementDialog");
+            if (!prefab)
+            {
+                Debug.LogError("Missing the authored Turboefir achievement dialog.");
+                return;
+            }
+            current = Instantiate(prefab);
             current.data = data; current.portrait = portrait;
-            current.Build(overlay);
+            current.Bind((RectTransform)current.transform);
 #endif
         }
 
-        private void Build(RectTransform root)
+        private void Bind(RectTransform root)
         {
-            Image backdrop = root.Find("Backdrop")?.GetComponent<Image>();
-            if (backdrop != null) { Color dim = RankingVisualStyle.Load().backdrop; dim.a = .98f; backdrop.color = dim; }
             card = AchievementCardVisual.BuildCard(root, data, portrait);
-            saveButton = Stage2Ui.Button(root, data.ru ? "Сохранить PNG" : "Save PNG", Vector2.zero, Vector2.zero,
-                () => StartCoroutine(SaveImage()), RankingVisualStyle.Load().green);
-            copyButton = Stage2Ui.Button(root, data.ru ? "Скопировать ссылку" : "Copy link", Vector2.zero, Vector2.zero,
-                () => { GUIUtility.systemCopyBuffer = data.url; status.text = data.ru ? "Ссылка скопирована" : "Link copied"; });
-            closeButton = Stage2Ui.Button(root, data.ru ? "Закрыть" : "Close", Vector2.zero, Vector2.zero, () => Destroy(gameObject), RankingVisualStyle.Load().amber);
-            status = Stage2Ui.Text(root, "", 18, Vector2.zero, Vector2.zero, Color.white);
-            compactSummaryPanel = RankingUiStyle.Surface("Compact result", root, RankingVisualStyle.Load(), RankingVisualStyle.Load().paper, out _);
-            compactSummary = Stage2Ui.Text(compactSummaryPanel, "", 18, Vector2.zero, Vector2.zero, RankingVisualStyle.Load().ink);
-            compactSummary.alignment = TextAnchor.UpperLeft;
-            compactSummary.resizeTextForBestFit = false;
+            saveButton.GetComponentInChildren<Text>().text = data.ru ? "Сохранить PNG" : "Save PNG";
+            copyButton.GetComponentInChildren<Text>().text = data.ru ? "Скопировать ссылку" : "Copy link";
+            closeButton.GetComponentInChildren<Text>().text = data.ru ? "Закрыть" : "Close";
+            saveButton.onClick.AddListener(() => StartCoroutine(SaveImage()));
+            copyButton.onClick.AddListener(() =>
+            {
+                GUIUtility.systemCopyBuffer = data.url;
+                status.text = data.ru ? "Ссылка скопирована" : "Link copied";
+            });
+            closeButton.onClick.AddListener(() => Destroy(gameObject));
             string rankLine = data.rank > 0 ? (data.ru ? "Место в рейтинге: #" : "Global rank: #") + data.rank
                 : (data.ru ? "Расту с каждой игрой" : "Growing with every game");
             compactSummary.text = data.skin + "\n\n" + data.percent + "\n" + data.map + " · " + data.mode + "\n" + rankLine + "\n" + data.url;
@@ -124,7 +125,6 @@ namespace Vodovorot.Stage2
         {
             if (card == null) return;
             LayoutNativeCard();
-            if (Input.GetKeyDown(KeyCode.Escape)) Destroy(gameObject);
         }
 
         private IEnumerator SaveImage()
@@ -230,6 +230,6 @@ namespace Vodovorot.Stage2
             rect.sizeDelta = new Vector2(width, height);
         }
 
-        private void OnDestroy() { if (portrait != null) Destroy(portrait); if (current == this) current = null; }
+        private void OnDestroy() { if (current == this) current = null; }
     }
 }

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vodovorot.Stage3;
 using YG;
@@ -18,32 +17,34 @@ namespace Vodovorot.Stage2
         private static LeaderboardRoundPanel instance;
         private string roundId;
         private RankingVisualStyle style;
-        private RectTransform panel, header, safeRoot, viewport, body, summaryRoot, hero, neighborsRoot;
-        private RectTransform rowsRoot, simulationRoot;
-        private ScrollRect scroll;
+        [SerializeField] private RectTransform panel, header, safeRoot, viewport, body, summaryRoot, hero, neighborsRoot;
+        [SerializeField] private RectTransform rowsRoot, simulationRoot;
+        [SerializeField] private ScrollRect scroll;
         private Rect lastSafeArea;
-        private Text title, statusText, rankText, goalText, bonusText;
-        private Text rankCaption, oldRankText, gainText, gainCaption, neighborsTitle, simulationBadge, scrollHint;
-        private Image heroFill, headerMedal;
-        private Button loginButton, shareButton, closeButton, topCloseButton;
-        private Canvas canvas;
+        [SerializeField] private Text title, statusText, rankText, goalText, bonusText;
+        [SerializeField] private Text rankCaption, oldRankText, gainText, gainCaption, neighborsTitle, simulationBadge, scrollHint;
+        [SerializeField] private Image heroFill, headerMedal;
+        [SerializeField] private Button loginButton, shareButton, closeButton, topCloseButton;
+        [SerializeField] private Canvas canvas;
         private Coroutine celebration;
         private int lastWidth, lastHeight, renderRevision;
         private float lastRatio, rowHeight;
         private bool compactRows, wideLayout;
         private LeaderboardRoundSnapshot rendered;
-        private readonly List<RankRow> rows = new List<RankRow>();
-        private readonly List<Image> sparkles = new List<Image>();
+        [SerializeField] private List<RankRow> rows = new List<RankRow>();
+        [SerializeField] private List<Image> sparkles = new List<Image>();
+        [SerializeField] private Sprite defaultRow, playerRow;
         private bool ru => YG2.saves == null || YG2.saves.langRu;
 
+        [Serializable]
         private sealed class RankRow
         {
             public RectTransform rect;
             public Image background;
             public Text label, score;
-            public float startY, targetY;
-            public LeaderboardNeighbor entry;
-            public bool isSelf;
+            [NonSerialized] public float startY, targetY;
+            [NonSerialized] public LeaderboardNeighbor entry;
+            [NonSerialized] public bool isSelf;
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -64,9 +65,13 @@ namespace Vodovorot.Stage2
             if (string.IsNullOrEmpty(id)) return;
             if (instance == null)
             {
-                var go = new GameObject("Round leaderboard · Stage 3 prototype", typeof(RectTransform));
-                instance = go.AddComponent<LeaderboardRoundPanel>();
-                instance.Build();
+                var prefab = Resources.Load<LeaderboardRoundPanel>("Turboefir/Leaderboard");
+                if (!prefab)
+                {
+                    Debug.LogError("Missing the authored Turboefir leaderboard prefab.");
+                    return;
+                }
+                instance = Instantiate(prefab);
             }
             instance.roundId = id;
             instance.gameObject.SetActive(true);
@@ -82,6 +87,21 @@ namespace Vodovorot.Stage2
             if (instance != null) instance.gameObject.SetActive(false);
         }
 
+        private void Awake()
+        {
+            style = RankingVisualStyle.Load();
+            loginButton.onClick.AddListener(LeaderboardRoundService.RequestConnection);
+            shareButton.onClick.AddListener(Share);
+            closeButton.onClick.AddListener(Close);
+            topCloseButton.onClick.AddListener(Close);
+        }
+
+        private static void Share()
+        {
+            Close();
+            ShareRequested?.Invoke();
+        }
+
         private void OnEnable() { LeaderboardRoundService.Changed += Render; }
         private void OnDisable()
         {
@@ -90,7 +110,8 @@ namespace Vodovorot.Stage2
         }
         private void OnDestroy() { if (instance == this) instance = null; }
 
-        private void Build()
+#if UNITY_EDITOR
+        public void AuthorLayout()
         {
             style = RankingVisualStyle.Load();
             canvas = gameObject.AddComponent<Canvas>();
@@ -98,8 +119,6 @@ namespace Vodovorot.Stage2
             gameObject.AddComponent<GraphicRaycaster>();
             var scaler = gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize; scaler.scaleFactor = CssRatio();
-            if (EventSystem.current == null)
-                new GameObject("Leaderboard UI events", typeof(EventSystem), typeof(StandaloneInputModule));
             gameObject.AddComponent<Image>().color = style.backdrop;
             safeRoot = RankingUiStyle.Rect("Safe area in CSS pixels", transform);
             panel = RankingUiStyle.Surface("Ranking prototype", safeRoot, style, style.paper, out _, true);
@@ -178,6 +197,7 @@ namespace Vodovorot.Stage2
 
         private Text Label(string name, Transform parent, int size, Color color, bool outlined = false,
             FontStyle fontStyle = FontStyle.Normal) => RankingUiStyle.Label(name, parent, style, size, color, outlined, fontStyle);
+#endif
 
         private void Update()
         {
@@ -447,7 +467,8 @@ namespace Vodovorot.Stage2
                 RankRow row = rows[i]; row.rect.gameObject.SetActive(i < visible.Count);
                 if (i >= visible.Count) { row.entry = null; continue; }
                 row.entry = visible[i]; row.isSelf = row.entry.isSelf;
-                row.background.color = row.isSelf ? style.green : style.lightBlue;
+                row.background.sprite = row.isSelf ? playerRow : defaultRow;
+                row.background.color = Color.white;
                 row.targetY = -i * rowHeight;
                 int initialIndex = row.isSelf ? ownIndex + crossed : i > ownIndex && i <= ownIndex + crossed ? i - 1 : i;
                 row.startY = animate ? -initialIndex * rowHeight : row.targetY;
@@ -533,13 +554,13 @@ namespace Vodovorot.Stage2
                     if (row.isSelf)
                     {
                         row.rect.localScale = Vector3.one * (1 + pulse * .018f);
-                        row.background.color = Color.Lerp(style.green, Color.white, pulse * .14f);
+                        row.background.color = Color.Lerp(Color.white, new Color(.78f, 1f, .96f), pulse * .45f);
                         SetRowLabel(row, move < .72f ? data.previousRank : data.rank);
                     }
                 }
                 int count = Mathf.Min(gained, Mathf.FloorToInt(gained * move + .001f));
                 gainText.text = "+" + count; gainCaption.text = PlacesCaption(count);
-                heroFill.color = Color.Lerp(style.blue, style.lightBlue, pulse * .16f);
+                heroFill.color = Color.Lerp(Color.white, new Color(.8f, 1f, .97f), pulse * .50f);
                 for (int i = 0; i < sparkles.Count; i++)
                 {
                     Image sparkle = sparkles[i];
@@ -561,7 +582,8 @@ namespace Vodovorot.Stage2
                 if (!row.rect.gameObject.activeSelf) continue;
                 row.rect.anchoredPosition = new Vector2(0, row.targetY);
                 row.rect.localScale = Vector3.one;
-                row.background.color = row.isSelf ? style.green : style.lightBlue;
+                row.background.sprite = row.isSelf ? playerRow : defaultRow;
+                row.background.color = Color.white;
                 if (row.entry != null) SetRowLabel(row, row.entry.rank);
             }
             gainText.text = "+" + gained; gainCaption.text = PlacesCaption(gained);
@@ -586,7 +608,7 @@ namespace Vodovorot.Stage2
         private void ResetAccents()
         {
             foreach (Image sparkle in sparkles) if (sparkle != null) sparkle.gameObject.SetActive(false);
-            if (heroFill != null && style != null) heroFill.color = style.blue;
+            if (heroFill != null && style != null) heroFill.color = Color.white;
         }
 
         private static void SetButtonLabel(Button button, string value) => button.GetComponentInChildren<Text>(true).text = value;

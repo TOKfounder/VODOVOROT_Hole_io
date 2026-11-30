@@ -117,8 +117,8 @@ public class MainMenuController : MonoBehaviour
 
     void Start()
     {
-        nameInput.onEndEdit.AddListener(SaveNick);
-        DnameInput.onEndEdit.AddListener(SaveNick);
+        nameInput.onEndEdit.AddListener(value => SaveNick(nameInput, value));
+        DnameInput.onEndEdit.AddListener(value => SaveNick(DnameInput, value));
 
         exchangeBut.onClick.AddListener(ExchangeButton);
         DexchangeBut.onClick.AddListener(ExchangeButton);
@@ -146,15 +146,15 @@ public class MainMenuController : MonoBehaviour
         SetPair(MainMenu[0], DMainMenu[0], ru, "ВОДОВОРОТ Дыра.ио", "WHIRLPOOL Hole");
         SetPair(MainMenu[1], DMainMenu[1], ru, "Введите ваш ник", "Enter your nickname");
         SetPair(MainMenu[2], DMainMenu[2], ru, "Уровень", "Level");
-        SetPair(MainMenu[3], DMainMenu[3], ru, "Магазин\nСкинов", "Skin\nStore");
-        SetPair(MainMenu[4], DMainMenu[4], ru, "КАРТЫ", "MAPS");
-        SetPair(MainMenu[5], DMainMenu[5], ru, "РЕЖИМЫ", "MODES");
+        SetPair(MainMenu[3], DMainMenu[3], ru, "Магазин скинов", "Skin Store");
+        SetPair(MainMenu[4], DMainMenu[4], ru, "Карты", "Maps");
+        SetPair(MainMenu[5], DMainMenu[5], ru, "Режимы", "Modes");
         SetPair(MainMenu[6], DMainMenu[8], ru, "ИГРАТЬ", "PLAY");     // порядок в массивах немного отличается
-        SetPair(MainMenu[7], DMainMenu[6], ru, "ЛИДЕРЫ", "LEADERS");
+        SetPair(MainMenu[7], DMainMenu[6], ru, "Лидеры", "Leaders");
         SetPair(MainMenu[8], DMainMenu[7], ru, "НАСТРОЙКИ", "SETTINGS");
 
         // Skins
-        SetPair(PanelOfSkins[0], DPanelOfSkins[0], ru, "Описание", "Description");
+        SetPair(PanelOfSkins[0], DPanelOfSkins[0], ru, "Магазин скинов", "Skin Store");
         SetPair(PanelOfSkins[1], DPanelOfSkins[1], ru, "Белый\nДруг", "White\nFriend");
         SetPair(PanelOfSkins[2], DPanelOfSkins[2], ru, "Золотой\nунитаз", "Golden\nbowl");
         SetPair(PanelOfSkins[3], DPanelOfSkins[3], ru, "Трон\nКощея", "Scrag's\nThrone");
@@ -209,13 +209,13 @@ public class MainMenuController : MonoBehaviour
         SetPair(PanelOfProgress[5], DPanelOfProgress[5], ru, "Туалет\nБога", "God's\nToilet");
 
         // Valute
-        SetPair(PanelOfValute[0], DPanelOfValute[0], ru, "Магазин Валюты", "Currency Store");
+        SetPair(PanelOfValute[0], DPanelOfValute[0], ru, "Магазин валюты", "Currency Store");
         SetPair(PanelOfValute[1], DPanelOfValute[1], ru, "Баланс:", "Balance:");
-        SetPair(PanelOfValute[2], DPanelOfValute[2], ru, "пара\nбриллиантов", "couple\ndiamonds");
-        SetPair(PanelOfValute[3], DPanelOfValute[3], ru, "Горсть\nбриллиантов", "Bunch\ndiamonds");
-        SetPair(PanelOfValute[4], DPanelOfValute[4], ru, "Мешок\nбриллиантов", "Bag\ndiamonds");
-        SetPair(PanelOfValute[5], DPanelOfValute[5], ru, "Бочка\nбриллиантов", "Barrel\ndiamonds");
-        SetPair(PanelOfValute[6], DPanelOfValute[6], ru, "Сундук\nбриллиантов", "Chest\ndiamonds");
+        SetPair(PanelOfValute[2], DPanelOfValute[2], ru, "Пара бриллиантов", "Couple diamonds");
+        SetPair(PanelOfValute[3], DPanelOfValute[3], ru, "Горсть бриллиантов", "Bunch diamonds");
+        SetPair(PanelOfValute[4], DPanelOfValute[4], ru, "Мешок бриллиантов", "Bag diamonds");
+        SetPair(PanelOfValute[5], DPanelOfValute[5], ru, "Бочка бриллиантов", "Barrel diamonds");
+        SetPair(PanelOfValute[6], DPanelOfValute[6], ru, "Сундук бриллиантов", "Chest diamonds");
         SetPair(PanelOfValute[7], DPanelOfValute[7], ru, "Обменять", "Exchange");
     }
 
@@ -228,7 +228,7 @@ public class MainMenuController : MonoBehaviour
     // ====================== ОБНОВЛЕНИЕ UI ======================
     public void UpdateMainMenu()
     {
-        UpdateMapOnBackground(YG2.saves.selectedMapID);
+        RefreshSelectedMapArt(YG2.saves.selectedMapID);
 
         YG2.saves.levelOfProgress = Mathf.Max(0, YG2.saves.exp) / experiencePerLevel;
 
@@ -243,14 +243,13 @@ public class MainMenuController : MonoBehaviour
 
         if (YG2.saves.isNickGiven)
         {
-            nameInput.text = YG2.saves.nickName;
-            DnameInput.text = YG2.saves.nickName;
+            if (!nameInput.isFocused) nameInput.SetTextWithoutNotify(YG2.saves.nickName);
+            if (!DnameInput.isFocused) DnameInput.SetTextWithoutNotify(YG2.saves.nickName);
         }
 
         UpdateAllTexts();
         UpdatePanelOfValute();
         UpdateTriggers();
-        OnOpenLeaderboard();
         ProgressUpdated?.Invoke();
     }
 
@@ -359,8 +358,17 @@ public class MainMenuController : MonoBehaviour
 
     private void FailedPurchased(string id) => Debug.Log($"Покупка {id} отменена или не удалась");
 
-    private void SaveNick(string name)
+    private void SaveNick(InputField input, string name)
     {
+        if (input.wasCanceled)
+        {
+            string saved = YG2.saves.isNickGiven ? YG2.saves.nickName : string.Empty;
+            nameInput.SetTextWithoutNotify(saved);
+            DnameInput.SetTextWithoutNotify(saved);
+            return;
+        }
+        if (YG2.saves.isNickGiven && YG2.saves.nickName == name)
+            return;
         YG2.saves.isNickGiven = true;
         YG2.saves.nickName = name;
         VodovorotGameManager.Instance.SaveProgress();
@@ -403,11 +411,17 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
+    private void RefreshSelectedMapArt(int id)
+    {
+        if (id >= 0 && id < maps.Length)
+            mapField.sprite = maps[id];
+    }
+
     public void UpdateMapOnBackground(int id)
     {
-        if (id < 0) return;
-        if (id < maps.Length)
-            mapField.sprite = maps[id];
+        if (id < 0 || id >= maps.Length || YG2.saves.selectedMapID == id)
+            return;
+        RefreshSelectedMapArt(id);
         YG2.saves.selectedMapID = id;
         VodovorotGameManager.Instance.SaveProgress();
     }

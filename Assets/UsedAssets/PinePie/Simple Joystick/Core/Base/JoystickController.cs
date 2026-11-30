@@ -44,6 +44,7 @@ namespace PinePie.SimpleJoystick
         private Vector2 baseStartPos;
         private Canvas parentCanvas;
         private bool dragStartedInside = false;
+        private int? heldPointer;
 
         void Awake()
         {
@@ -55,6 +56,9 @@ namespace PinePie.SimpleJoystick
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (heldPointer.HasValue || YG.YG2.nowAdsShow || YG.YG2.isPauseGame)
+                return;
+            heldPointer = eventData.pointerId;
             OnTouchPressed?.Invoke();
 						isPressed = true;
 
@@ -100,7 +104,7 @@ namespace PinePie.SimpleJoystick
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (baseMode == JoystickBaseMode.Static && !dragStartedInside) return;
+            if (heldPointer != eventData.pointerId || (baseMode == JoystickBaseMode.Static && !dragStartedInside)) return;
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 joystickBase,
@@ -137,6 +141,9 @@ namespace PinePie.SimpleJoystick
 
         public void OnPointerUp(PointerEventData eventData)
         {
+            if (heldPointer != eventData.pointerId)
+                return;
+            heldPointer = null;
             OnTouchRemoved?.Invoke();
 						
 						isPressed = false;
@@ -155,6 +162,7 @@ namespace PinePie.SimpleJoystick
 
         public void ResetInput()
         {
+            heldPointer = null;
             isPressed = false;
             dragStartedInside = false;
             inputDirection = Vector2.zero;
@@ -168,6 +176,12 @@ namespace PinePie.SimpleJoystick
         }
 
         private void OnDisable() => ResetInput();
+
+        private void OnRectTransformDimensionsChange()
+        {
+            if (heldPointer.HasValue)
+                ResetInput();
+        }
 
         private void OnApplicationFocus(bool focused)
         {
