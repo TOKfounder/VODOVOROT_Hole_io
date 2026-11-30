@@ -1,0 +1,6010 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Турбоэфир · Водоворот",
+  "assets": [
+    {
+      "id": "icon.vortex",
+      "file": "assets/icon/vortex.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Водоворот",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "000c054a18a8724a839152cb3eb3b689f34b22b1b2ae7c9c3543b73f32d89e9d"
+    },
+    {
+      "id": "icon.map",
+      "file": "assets/icon/map.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Карты",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "fd556d064ba5b43c6b90067a5c3855b946354d30e08d74573d54ca2c622cf80f"
+    },
+    {
+      "id": "icon.modes",
+      "file": "assets/icon/modes.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Режимы",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "ac9ca52bf6240af782e12fd72b68d3f8e73cdf2e32102078b55226626a2f5f4c"
+    },
+    {
+      "id": "icon.skin",
+      "file": "assets/icon/skin.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Скины",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "3ee7dd608c9448c81c7a653cab9353427883f766893c04dd919b533c58cab1d6"
+    },
+    {
+      "id": "icon.ranking",
+      "file": "assets/icon/ranking.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Рейтинг",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "787bcce09da0158ea2431599e19045325a11606540cd528dcda911753e721d58"
+    },
+    {
+      "id": "icon.progress",
+      "file": "assets/icon/progress.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Прогресс",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "5f8ee5384b0578393e971b475136a0bb9510334137ee90822d892ca30e64ec6d"
+    },
+    {
+      "id": "icon.settings",
+      "file": "assets/icon/settings.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Настройки",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "886bbf0c01594cff98d2c1846593976d7d46081c125ea74d563a6a0d7b7b4b5a"
+    },
+    {
+      "id": "icon.gem",
+      "file": "assets/icon/gem.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Бриллиант",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "14812b98a78094e4b39699bdcd902630c401a36655cde23d4b04a8b5d866b32c"
+    },
+    {
+      "id": "icon.coin",
+      "file": "assets/icon/coin.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Монета",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "fb3bc4d1855ef96766a95ff2cb22be61d02e64825c8d4065c7dca346247fb833"
+    },
+    {
+      "id": "icon.coins",
+      "file": "assets/icon/coins.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Монеты",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "5cf945159f1345542cffbfc60ed7a5554ba885728d9ba8cac119d79ed1ca8752"
+    },
+    {
+      "id": "icon.play",
+      "file": "assets/icon/play.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Играть",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "5806c38485058c0b2a2b6e7503421cce619c5a0072d1ce3c3eba59e4b9304278"
+    },
+    {
+      "id": "icon.back",
+      "file": "assets/icon/back.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Назад",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "986583476329464679e87adabd104993522b19a802efd37c95f65830d8cfc8ae"
+    },
+    {
+      "id": "icon.forward",
+      "file": "assets/icon/forward.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Далее",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "9b734291f9c756c7857cfdf7466567ce4807bfad053a93a48a524c959ba27eb9"
+    },
+    {
+      "id": "icon.next",
+      "file": "assets/icon/next.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Следующий",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "2aff0cb4b2afc19215f46c4b2f8d4599ca8e30ca4dd3c7a495268c3c88a2ebbf"
+    },
+    {
+      "id": "icon.close",
+      "file": "assets/icon/close.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Закрыть",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "f1fb88de8b75fdfa8fd85b03d86f6968f57971a4335d2037a696eed1f59aa8ba"
+    },
+    {
+      "id": "icon.check",
+      "file": "assets/icon/check.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Выбрано",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "8acf6aa812d111ec5d0bbcf6f26955e782daf35a410ca3f7bb04d7b028f28170"
+    },
+    {
+      "id": "icon.lock",
+      "file": "assets/icon/lock.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Заблокировано",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "c32c58fbe1ac8fa2010a108e1b3251dc87ab4117d8bfb98d9f37f8f4b3311adc"
+    },
+    {
+      "id": "icon.sound",
+      "file": "assets/icon/sound.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Звук",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "9affc2b1801e7a446e2dc549cc6d58bc06f21aa30c70977cef0fe386a13406c3"
+    },
+    {
+      "id": "icon.mute",
+      "file": "assets/icon/mute.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Звук выключен",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "e1e33a523557607bd6a9893aa4a9ebe47d7bffab861a1f0535683287810036d6"
+    },
+    {
+      "id": "icon.music",
+      "file": "assets/icon/music.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Музыка",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "8c958b65e4cf2405136e05c4df999af2b04032363294e8d7d8cf19aa9b1478a0"
+    },
+    {
+      "id": "icon.flag",
+      "file": "assets/icon/flag.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Процент карты",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "8166080430631ef0c5c97d821dd8e250894be08c381005138f1d76b97e80c317"
+    },
+    {
+      "id": "icon.bolt",
+      "file": "assets/icon/bolt.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Ускорение",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "4cf851d93d16837b5ed320189853422c5b3061f7f1e1f2f8ba799bd86bbe6e4b"
+    },
+    {
+      "id": "icon.clock",
+      "file": "assets/icon/clock.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Время",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "9c19de1466d5476ff59bbc4bd72a934b7cc48b61bdf81db8bdb80aeae8ee785e"
+    },
+    {
+      "id": "icon.user",
+      "file": "assets/icon/user.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Профиль",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "cb31d9b04653b2af626b002b361e1688963ed1f1a22341dd07c8af61ecc89b54"
+    },
+    {
+      "id": "icon.edit",
+      "file": "assets/icon/edit.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Имя игрока",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "7c73ef3d87638743fe9e899c7dc90a19a8bb08026949e0c9ee990d23fdf919c6"
+    },
+    {
+      "id": "icon.share",
+      "file": "assets/icon/share.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Поделиться",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "7ee3f33e240be4856f12872741d368f67809c22a372f2adaee1dfc445ce5dbf1"
+    },
+    {
+      "id": "icon.copy",
+      "file": "assets/icon/copy.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Скопировать",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "6fe8c7790a88d0fac41b4e5a9634568596455839627d791d87138bc1a754a5d6"
+    },
+    {
+      "id": "icon.download",
+      "file": "assets/icon/download.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Сохранить",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "7c87e8de062a5c18e80ac4bf073eb8b3bc9055ab34b06334e1c21ea5cacfa766"
+    },
+    {
+      "id": "icon.card",
+      "file": "assets/icon/card.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Карточка",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "e3aa36df27d99a2234c1f42ea8dd404821f2275f6ee2cfa83360d192b4d3949b"
+    },
+    {
+      "id": "icon.swap",
+      "file": "assets/icon/swap.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Сравнение или обмен",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "5330533ea008da9d49ec23f04d9328df18ffe14ef5df5958680703295ebc09a2"
+    },
+    {
+      "id": "icon.ad",
+      "file": "assets/icon/ad.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Реклама",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "08da3efbd2ba4ccb2b9b19f140c4fd8f6c7dadf73df83ce9c995ab44bc59968d"
+    },
+    {
+      "id": "icon.target",
+      "file": "assets/icon/target.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Предмет",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "68d89a92a47a44014e4e332f5a4e6996e0463c14911a4d1555ca545ff0c961a3"
+    },
+    {
+      "id": "icon.key",
+      "file": "assets/icon/key.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Клавиши",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "0283563dc7fe34bb5ef8857ed0b42e615102fe83b9d0076f50429f5b336ce4f0"
+    },
+    {
+      "id": "icon.mouse",
+      "file": "assets/icon/mouse.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Мышь",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "e82dd70870c123f743952f37f8c1a719d8216526eee62a95594befd799a9115d"
+    },
+    {
+      "id": "icon.stick",
+      "file": "assets/icon/stick.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Джойстик",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "e1ee80a8939da3bcdfcd84484be00e0e1d993bf6d7f9c816dbacef42abab6103"
+    },
+    {
+      "id": "icon.pause",
+      "file": "assets/icon/pause.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Пауза",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "ae61f4297691ca03715c8b393d2a43087e7455b56ea1d6d225243fb04a142041"
+    },
+    {
+      "id": "icon.warning",
+      "file": "assets/icon/warning.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Ошибка",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "76aa5d4ee59e0fc5eb2fd696cc848f1fa7fcf7ee3078c6b7196d660035435682"
+    },
+    {
+      "id": "icon.city",
+      "file": "assets/icon/city.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Город",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "47023c538fec96a63fe8504daf0749449a9eb26d745653e46e0a731ddd3806fa"
+    },
+    {
+      "id": "icon.tree",
+      "file": "assets/icon/tree.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Парк",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "ca2a45c5fdd07701389e98eec065df1b482abfd21a2e538447e7b6c3499c74bf"
+    },
+    {
+      "id": "icon.castle",
+      "file": "assets/icon/castle.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Замок",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "201871c9f54a026ef0c5f85a0d5f7052e0be798b5ae060a5286ba20b177f94d7"
+    },
+    {
+      "id": "icon.aim",
+      "file": "assets/icon/aim.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Охота",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "d93763a06cce495b304dad662496692669e5d09cea2e447abf3f5d346cfe870b"
+    },
+    {
+      "id": "icon.team",
+      "file": "assets/icon/team.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Командный",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "ea6fa4bcba1037024d654287a796e32d849c8a3052ed786b3a8e754387900a06"
+    },
+    {
+      "id": "icon.skull",
+      "file": "assets/icon/skull.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Босс Туалетов",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "d46223c8ee2625ae2437d1e5585cd4e60433875e54494ca2b1a7892fc8a11674"
+    },
+    {
+      "id": "icon.xp",
+      "file": "assets/icon/xp.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Опыт",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "5479573e3373af2ae12018941f5ffa45abd28bad804d4e46a644c064ad21edc9"
+    },
+    {
+      "id": "icon.plus",
+      "file": "assets/icon/plus.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Добавить",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "5f52176b5b1fbeb5a5d1a4e0d4169ab0b10b35364ccfb5b93c56a765bf5c5248"
+    },
+    {
+      "id": "icon.medal",
+      "file": "assets/icon/medal.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Награда",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "cdfe35dc752e8745b95b7bc86ef208d3f69a25e8feb6095cb434fa7e6ffb92df"
+    },
+    {
+      "id": "icon.lang",
+      "file": "assets/icon/lang.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Язык",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "c26195049443d803dfd6f2404849c44a38db74ae569c4830669f3c3be3e1ae86"
+    },
+    {
+      "id": "icon.loading",
+      "file": "assets/icon/loading.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Ожидание",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "2756ce55134068e8a18b3b3b956de284fa2d7c58e9fccdef7c1eb7d6dea9ed1d"
+    },
+    {
+      "id": "icon.info",
+      "file": "assets/icon/info.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Сведения",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "ec09af37bfc9e0e10dbfcd6ae25f7cf55a8db4fc449eae388fae32737b4e6fb8"
+    },
+    {
+      "id": "icon.network",
+      "file": "assets/icon/network.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Подключение",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "b90bffcfa54ccf9f00dc1314fe71a55938661fa7ebd5ee130a7b3120412d00e2"
+    },
+    {
+      "id": "icon.link",
+      "file": "assets/icon/link.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Ссылка",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "6b650f2036168eef7a788e37eed4f03304d6c4f87c340fc8a5a8312fb20ff387"
+    },
+    {
+      "id": "icon.light",
+      "file": "assets/icon/light.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Рост места",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "3778894b3621e6f16634f5e1692ba61f6753af2554f58e624877c8ab343d5a15"
+    },
+    {
+      "id": "icon.hp",
+      "file": "assets/icon/hp.png",
+      "group": "icon",
+      "size": [
+        128,
+        128
+      ],
+      "role": "Никнейм",
+      "alpha": true,
+      "slice": null,
+      "source": "Пиктограмма «Турбоэфир» по словарю первого концепта",
+      "color": "tint-white",
+      "usage": "preserve-aspect",
+      "sha256": "ab472fba25eb6751d881ebe9431ff2fd611b49a28d5845fa4d14af904129b42c"
+    },
+    {
+      "id": "button.primary.normal",
+      "file": "assets/button/primary-normal.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Главное действие · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "57db03aa988ebbb8ab1874e900c98a5ceedf15e23f0e976875b28b13768c180f"
+    },
+    {
+      "id": "button.primary.pressed",
+      "file": "assets/button/primary-pressed.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Главное действие · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "2346dd2f362c508bdc8cd5060aecb715f4f846e91650f5dcf0d75c70cb1d6734"
+    },
+    {
+      "id": "button.primary.focus",
+      "file": "assets/button/primary-focus.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Главное действие · фокус",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "065842f9cfad71c1354084e6479f09c3b084cbebbbb67a8e1a33f5f79a30547d"
+    },
+    {
+      "id": "button.primary.disabled",
+      "file": "assets/button/primary-disabled.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Главное действие · недоступно",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e53825d3734357953c38b1d7d25a27c379f9988ce04c82d37eab6c5532d6c34b"
+    },
+    {
+      "id": "button.secondary.normal",
+      "file": "assets/button/secondary-normal.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Обычная кнопка · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "694924eda44eb680ec12f7663d1180033424675bd7ed2178d7dd4513fc983dfa"
+    },
+    {
+      "id": "button.secondary.pressed",
+      "file": "assets/button/secondary-pressed.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Обычная кнопка · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "1fabf2a690cb3d4629cd6fd5dc6e13d1ef484c554cb51117da53986eabceb186"
+    },
+    {
+      "id": "button.secondary.focus",
+      "file": "assets/button/secondary-focus.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Обычная кнопка · фокус",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "b68c705ce5dcfaf2f8deaa18c7bdfeeef2f90c42912ffa6b5064ccca0ca786d7"
+    },
+    {
+      "id": "button.secondary.selected",
+      "file": "assets/button/secondary-selected.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Обычная кнопка · выбрано",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "0aed1465bbce608178522b0af5829a9dc00b4ae5c4589239651b156fea907187"
+    },
+    {
+      "id": "button.secondary.disabled",
+      "file": "assets/button/secondary-disabled.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Обычная кнопка · недоступно",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e53825d3734357953c38b1d7d25a27c379f9988ce04c82d37eab6c5532d6c34b"
+    },
+    {
+      "id": "button.aqua.normal",
+      "file": "assets/button/aqua-normal.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Сравнить / дополнительные монеты · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "308cd72444027b0dc1f3315e987143fc920b6f12e6c6bc3f7cd23ff4b386b1c0"
+    },
+    {
+      "id": "button.aqua.pressed",
+      "file": "assets/button/aqua-pressed.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Сравнить / дополнительные монеты · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "327cb53bc14769abb06631a1706ab8335848baa512f5ba7daa7b9553623ddd20"
+    },
+    {
+      "id": "button.aqua.disabled",
+      "file": "assets/button/aqua-disabled.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Сравнить / дополнительные монеты · недоступно",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e53825d3734357953c38b1d7d25a27c379f9988ce04c82d37eab6c5532d6c34b"
+    },
+    {
+      "id": "button.danger.normal",
+      "file": "assets/button/danger-normal.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Завершить раунд · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "d13a482732d7013ae75696a5dbb3c4add6bec1b0893a58170cbabf821796a62d"
+    },
+    {
+      "id": "button.danger.pressed",
+      "file": "assets/button/danger-pressed.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Завершить раунд · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "6f974b311bdc856d6c9b119b41e0a07bf8a650ec656c206ede144e39b7bf75ae"
+    },
+    {
+      "id": "button.danger.focus",
+      "file": "assets/button/danger-focus.png",
+      "group": "button",
+      "size": [
+        288,
+        116
+      ],
+      "role": "Завершить раунд · фокус",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "67c43321bfa14e768198caed6989d44cd5f2a628a96b78825fa280df2f6ff87f"
+    },
+    {
+      "id": "button.icon.normal",
+      "file": "assets/button/icon-normal.png",
+      "group": "button",
+      "size": [
+        132,
+        132
+      ],
+      "role": "Кнопка-пиктограмма · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "1ed36afd4d7d2b4b4966258fa77aa55e87af92d1026667e26caaa62a0526c98d"
+    },
+    {
+      "id": "button.icon.pressed",
+      "file": "assets/button/icon-pressed.png",
+      "group": "button",
+      "size": [
+        132,
+        132
+      ],
+      "role": "Кнопка-пиктограмма · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "534d847d899493589a771b679f6d516c7c088c864dcf068396d7b9af85d1868c"
+    },
+    {
+      "id": "button.icon.focus",
+      "file": "assets/button/icon-focus.png",
+      "group": "button",
+      "size": [
+        132,
+        132
+      ],
+      "role": "Кнопка-пиктограмма · фокус",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "8a8b9a24d64190cd7a7384e9410abe2ee4ab3e36ba9e89519faa330228245580"
+    },
+    {
+      "id": "button.icon.disabled",
+      "file": "assets/button/icon-disabled.png",
+      "group": "button",
+      "size": [
+        132,
+        132
+      ],
+      "role": "Кнопка-пиктограмма · недоступно",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "4736108df01ded9e6d1e783192eab1783a9bf092f816c77ad973256945ad4f26"
+    },
+    {
+      "id": "control.tab.normal",
+      "file": "assets/control/tab-normal.png",
+      "group": "control",
+      "size": [
+        246,
+        96
+      ],
+      "role": "Переключатель языка и выбора · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ec6155bf6d495f252f14d0bc9ceeafa56bf3bc853dc670cbae2078088213e701"
+    },
+    {
+      "id": "control.tab.selected",
+      "file": "assets/control/tab-selected.png",
+      "group": "control",
+      "size": [
+        246,
+        96
+      ],
+      "role": "Переключатель языка и выбора · выбрано",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "001cb05ac3f3bee591f201a6a72399e614e41d798a3e785e9cfc2c91be97da30"
+    },
+    {
+      "id": "control.tab.pressed",
+      "file": "assets/control/tab-pressed.png",
+      "group": "control",
+      "size": [
+        246,
+        96
+      ],
+      "role": "Переключатель языка и выбора · нажатие",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "68062cb5ceea2e3a9697d484094b1ea1612a48c5ba5d13f6d32b6a5620d34399"
+    },
+    {
+      "id": "control.tab.disabled",
+      "file": "assets/control/tab-disabled.png",
+      "group": "control",
+      "size": [
+        246,
+        96
+      ],
+      "role": "Переключатель языка и выбора · недоступно",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "386e0ca1f2b6c625b5a77d3469b38b129fa6829a5126ccc65db48282ffd8290a"
+    },
+    {
+      "id": "control.field.normal",
+      "file": "assets/control/field-normal.png",
+      "group": "control",
+      "size": [
+        352,
+        120
+      ],
+      "role": "Поле никнейма · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e921bc56ddb247a0292e73d1a8ec2905c8ca1f54a50b9acec60c74890a16e928"
+    },
+    {
+      "id": "control.field.focus",
+      "file": "assets/control/field-focus.png",
+      "group": "control",
+      "size": [
+        352,
+        120
+      ],
+      "role": "Поле никнейма · фокус",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "35e10384a0cfee9b73f070311a26bd3e3db59619dbbb8f27638b7a2ee7186cd1"
+    },
+    {
+      "id": "surface.panel",
+      "file": "assets/surface/panel.png",
+      "group": "surface",
+      "size": [
+        384,
+        232
+      ],
+      "role": "Информационная панель · обычное",
+      "alpha": true,
+      "slice": [
+        38,
+        45,
+        44,
+        38
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "2e36eec2ddab9a4f2f517f5d1418443d04d3b8e9823633b15e4a7e3e6489e52a"
+    },
+    {
+      "id": "surface.dialog",
+      "file": "assets/surface/dialog.png",
+      "group": "surface",
+      "size": [
+        436,
+        252
+      ],
+      "role": "Окно и его подложка · обычное",
+      "alpha": true,
+      "slice": [
+        40,
+        47,
+        46,
+        40
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "601e9aacb69ee88b6778ce1aad6b03d4b14a54aee228c1bf929e36ce1ef7fe8e"
+    },
+    {
+      "id": "surface.inset",
+      "file": "assets/surface/inset.png",
+      "group": "surface",
+      "size": [
+        348,
+        186
+      ],
+      "role": "Утопленная зона · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ca36950a95f1e7154388c9bd31a9638ea2b3fd96fbd83cb33875f193b285bcc4"
+    },
+    {
+      "id": "surface.map.normal",
+      "file": "assets/surface/map-normal.png",
+      "group": "surface",
+      "size": [
+        358,
+        220
+      ],
+      "role": "Карточка локации и режима · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "f146cfae20ee7354184ff7f84eb10a6f09a206030d405d4f5ed41336533f47ff"
+    },
+    {
+      "id": "surface.map.selected",
+      "file": "assets/surface/map-selected.png",
+      "group": "surface",
+      "size": [
+        358,
+        220
+      ],
+      "role": "Карточка локации и режима · выбрано",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "1528ca9ac54bb4244b1365fcd67b3bb656c943380a4f4f17497657beb56d3b09"
+    },
+    {
+      "id": "surface.map.pressed",
+      "file": "assets/surface/map-pressed.png",
+      "group": "surface",
+      "size": [
+        358,
+        220
+      ],
+      "role": "Карточка локации и режима · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "052bd85f343778229f71b3c4ebb1483e570bcce9739339fa903c71c2935ef9dd"
+    },
+    {
+      "id": "surface.map.disabled",
+      "file": "assets/surface/map-disabled.png",
+      "group": "surface",
+      "size": [
+        358,
+        220
+      ],
+      "role": "Карточка локации и режима · недоступно",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "6049ee805ce806d1c8dcce4195224491915e47d59c5fd51b730d290bcf246e03"
+    },
+    {
+      "id": "surface.item.normal",
+      "file": "assets/surface/item-normal.png",
+      "group": "surface",
+      "size": [
+        308,
+        206
+      ],
+      "role": "Позиция магазина или предмет коллекции · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "99d15e918e48afabd854a0b3148df219e4ff20d07d5b778fdf5787a74ea23f0a"
+    },
+    {
+      "id": "surface.item.selected",
+      "file": "assets/surface/item-selected.png",
+      "group": "surface",
+      "size": [
+        308,
+        206
+      ],
+      "role": "Позиция магазина или предмет коллекции · выбрано",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "9155f139852d6484bec1d4a7eb58471ef772bc9d4d0d913b0132bbd9016ed719"
+    },
+    {
+      "id": "surface.item.pressed",
+      "file": "assets/surface/item-pressed.png",
+      "group": "surface",
+      "size": [
+        308,
+        206
+      ],
+      "role": "Позиция магазина или предмет коллекции · нажатие",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ba9bf12954f2c5553c9c1e1fc97ebdc5e9024bf1a9781998c0ddcc28f3a3a580"
+    },
+    {
+      "id": "surface.item.disabled",
+      "file": "assets/surface/item-disabled.png",
+      "group": "surface",
+      "size": [
+        308,
+        206
+      ],
+      "role": "Позиция магазина или предмет коллекции · недоступно",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "9e83dd893745aff3d85544d344876873a7d8abd70085b08b6908e19fc393e905"
+    },
+    {
+      "id": "surface.row.normal",
+      "file": "assets/surface/row-normal.png",
+      "group": "surface",
+      "size": [
+        328,
+        108
+      ],
+      "role": "Строка таблицы · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "24c74e6e952dbafea599631b41c290cd3038eddf4e1cf71601ab5fb0bd1a13ce"
+    },
+    {
+      "id": "surface.row.selected",
+      "file": "assets/surface/row-selected.png",
+      "group": "surface",
+      "size": [
+        328,
+        108
+      ],
+      "role": "Строка таблицы · выбрано",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "428826f7746653750a75fa6f5febcf0feaf05c04b09afecc5d6b5a6cbbaa863c"
+    },
+    {
+      "id": "surface.hero",
+      "file": "assets/surface/hero.png",
+      "group": "surface",
+      "size": [
+        386,
+        274
+      ],
+      "role": "Витрина скина или результата · обычное",
+      "alpha": true,
+      "slice": [
+        34,
+        41,
+        40,
+        34
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "1ab0f9128cb795588361375b4dd5fc63502914fec8b5de903a28dded12b66fb5"
+    },
+    {
+      "id": "surface.tip",
+      "file": "assets/surface/tip.png",
+      "group": "surface",
+      "size": [
+        402,
+        204
+      ],
+      "role": "Пояснение при обучении · обычное",
+      "alpha": true,
+      "slice": [
+        34,
+        41,
+        40,
+        34
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "50966a1e666e53f6bc477cebe27041e998ef58d62e90931f0d9c717e1b01585e"
+    },
+    {
+      "id": "surface.photo",
+      "file": "assets/surface/photo.png",
+      "group": "surface",
+      "size": [
+        368,
+        244
+      ],
+      "role": "Рамка иллюстрации · обычное",
+      "alpha": true,
+      "slice": [
+        32,
+        39,
+        38,
+        32
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "0927fee72eb8a3cd697d75425e256152b5c99fb99e82414c83bc4e30b8c6d3c2"
+    },
+    {
+      "id": "surface.toast",
+      "file": "assets/surface/toast.png",
+      "group": "surface",
+      "size": [
+        296,
+        120
+      ],
+      "role": "Короткое сообщение о состоянии · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "9ad4b641d43aa8b35b3721fe4832cc3ca639725cc2795c29af845172b9765987"
+    },
+    {
+      "id": "hud.score",
+      "file": "assets/hud/score.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Процент карты · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "d651c8ba19875c1e6e7abaaafce19239f299bc74f14de7ecde97fe271466ac8b"
+    },
+    {
+      "id": "hud.time",
+      "file": "assets/hud/time.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Таймер раунда · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e1b9f4d66d9367e015287eed104af421b9a385e96c3fd08d8f6da3cae245664b"
+    },
+    {
+      "id": "hud.growth",
+      "file": "assets/hud/growth.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Размер и следующий рост · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ee1f87fc1d51c79457a8f19b8ab1166fd1f4a512c01b6663d2304f21bc4ec06e"
+    },
+    {
+      "id": "hud.goal",
+      "file": "assets/hud/goal.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Дополнительная цель · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e015743ae261acdbe06025216aa5988ae499f4f7e039f961354b6568444dfe3d"
+    },
+    {
+      "id": "hud.key",
+      "file": "assets/hud/key.png",
+      "group": "hud",
+      "size": [
+        288,
+        70
+      ],
+      "role": "Подложка названия клавиши · обычное",
+      "alpha": true,
+      "slice": [
+        26,
+        33,
+        32,
+        26
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e6a77d417dbd987d6427e0898b70673e14cd28a865494f98787a89a32408fdd6"
+    },
+    {
+      "id": "hud.name",
+      "file": "assets/hud/name.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Имя над участником · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e1b9f4d66d9367e015287eed104af421b9a385e96c3fd08d8f6da3cae245664b"
+    },
+    {
+      "id": "hud.tooltip",
+      "file": "assets/hud/tooltip.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Требуемый размер · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ee1f87fc1d51c79457a8f19b8ab1166fd1f4a512c01b6663d2304f21bc4ec06e"
+    },
+    {
+      "id": "hud.boostwide",
+      "file": "assets/hud/boostwide.png",
+      "group": "hud",
+      "size": [
+        288,
+        110
+      ],
+      "role": "Кнопка ускорения ПК · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e015743ae261acdbe06025216aa5988ae499f4f7e039f961354b6568444dfe3d"
+    },
+    {
+      "id": "hud.joystick-base",
+      "file": "assets/hud/joystick-base.png",
+      "group": "hud",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Основание джойстика",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "33e690b746a8081193e49261c4a736d46e2293956130bf999bb8c2c281bf3d37"
+    },
+    {
+      "id": "hud.joystick-thumb",
+      "file": "assets/hud/joystick-thumb.png",
+      "group": "hud",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Ручка джойстика",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "4480fe292c2d3c3ba95b1ea53e1fd6aebab41df40e27ed33d1ad1c4be6dc6a11"
+    },
+    {
+      "id": "hud.boost-base",
+      "file": "assets/hud/boost-base.png",
+      "group": "hud",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Буст · обычное",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "db37da7fe721e587f101680dcd98d7badfd0983b06fb9dfe267c5d011e2fc2c6"
+    },
+    {
+      "id": "hud.boost-held",
+      "file": "assets/hud/boost-held.png",
+      "group": "hud",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Буст · удержание",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "9bfafa4fce69e8077beb6befde1bc00ae0a96a95f13f32e9efdcacb1a7adbbfd"
+    },
+    {
+      "id": "meter.thumb",
+      "file": "assets/meter/thumb.png",
+      "group": "meter",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Ручка слайдера",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "9891f7166398019464af155c87fc03a4422ca9691dd4c9368c63b60bdce675ac"
+    },
+    {
+      "id": "meter.thumb-pressed",
+      "file": "assets/meter/thumb-pressed.png",
+      "group": "meter",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Ручка в перетаскивании",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "7bdcbc016cba8f0cadfb52a2e4594fb741080972d015ff2b58e07b6c171c02fc"
+    },
+    {
+      "id": "meter.step-on",
+      "file": "assets/meter/step-on.png",
+      "group": "meter",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Активный шаг",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "d1135bad1e42f00e8f3ede86427dab4be8973dfa970a2e71b85de24696d96a60"
+    },
+    {
+      "id": "meter.step-off",
+      "file": "assets/meter/step-off.png",
+      "group": "meter",
+      "size": [
+        176,
+        176
+      ],
+      "role": "Другой шаг",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "da44a34a8ddf6b4ec8a6b32c4bd719838843ef5ddb806f2b4923f0615e99db23"
+    },
+    {
+      "id": "meter.track",
+      "file": "assets/meter/track.png",
+      "group": "meter",
+      "size": [
+        176,
+        38
+      ],
+      "role": "Подложка шкалы",
+      "alpha": true,
+      "slice": [
+        18,
+        13,
+        18,
+        13
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "6e565b98459aa6f58c93bfd042e28f88218423c59edc0380f7973d12996124f6"
+    },
+    {
+      "id": "meter.fill",
+      "file": "assets/meter/fill.png",
+      "group": "meter",
+      "size": [
+        176,
+        38
+      ],
+      "role": "Заполнение шкалы",
+      "alpha": true,
+      "slice": [
+        18,
+        13,
+        18,
+        13
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "df848c297ab283041129f1dd4d6dbda2e1f5eaab02331f953663b3ee0a06f9ef"
+    },
+    {
+      "id": "meter.fill-aqua",
+      "file": "assets/meter/fill-aqua.png",
+      "group": "meter",
+      "size": [
+        176,
+        38
+      ],
+      "role": "Бирюзовое заполнение",
+      "alpha": true,
+      "slice": [
+        18,
+        13,
+        18,
+        13
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "a0b1fde27cff5e9491950fdd0dc7f9881bde2ee2ed2bb01b93c5646d1717f511"
+    },
+    {
+      "id": "meter.fill-muted",
+      "file": "assets/meter/fill-muted.png",
+      "group": "meter",
+      "size": [
+        176,
+        38
+      ],
+      "role": "Неактивное заполнение",
+      "alpha": true,
+      "slice": [
+        18,
+        13,
+        18,
+        13
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "8e42c012a0ff8658c10c492e0cc4ad18837c998881fa6e0d3d83c8afc9aac3b0"
+    },
+    {
+      "id": "badge.equipped",
+      "file": "assets/badge/equipped.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Надето · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "1768f0861440abe2ededc2b8c02608656133159e4db6b43541cc87ee6e305d14"
+    },
+    {
+      "id": "badge.selected",
+      "file": "assets/badge/selected.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Выбрано · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "81455877698107a2ff561c100dce5e2176573ad55f71a9ea09b6bac22b30773b"
+    },
+    {
+      "id": "badge.pending",
+      "file": "assets/badge/pending.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Обработка · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "4d8888ad580e3b13b37fd291ad292fae8380114895ab791d02b2037d94a58ed3"
+    },
+    {
+      "id": "badge.locked",
+      "file": "assets/badge/locked.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Заблокировано · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "e6e57a09ec9147bbd6d6690afbd2ec33361d429ce421620ca1fb76b68c5a075b"
+    },
+    {
+      "id": "badge.error",
+      "file": "assets/badge/error.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Ошибка соединения · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ed3080800f6276ad3da79a817d083b60cc161655d96ae757641889822767658e"
+    },
+    {
+      "id": "badge.simulation",
+      "file": "assets/badge/simulation.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Маркер симуляции теста · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "f0f46b77dff9d6e1a86498ebb28369c6feeed8746da2dc3979ec6117d36853f7"
+    },
+    {
+      "id": "badge.light",
+      "file": "assets/badge/light.png",
+      "group": "badge",
+      "size": [
+        250,
+        86
+      ],
+      "role": "Светлая числовая плашка · обычное",
+      "alpha": true,
+      "slice": [
+        28,
+        35,
+        34,
+        28
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "6ac8f1a7928ad240e451869e10b5b5633b4f7c20ed26e7b9602340beea696f3b"
+    },
+    {
+      "id": "backdrop.menu-art",
+      "file": "assets/backdrop/menu-art.png",
+      "group": "backdrop",
+      "size": [
+        1448,
+        1086
+      ],
+      "role": "Иллюстрация главного меню",
+      "alpha": false,
+      "slice": null,
+      "source": "UI-Concepts/03-turbo/artwork/menu-keyart.png · ImageGen по модели Красный Тазик",
+      "color": "fixed",
+      "usage": "cover",
+      "sha256": "7e6534b30110899af553413eaee30f2210d07570817fa8a93132dcdca2e54f82"
+    },
+    {
+      "id": "backdrop.pattern-wide",
+      "file": "assets/backdrop/pattern-wide.png",
+      "group": "backdrop",
+      "size": [
+        1920,
+        1080
+      ],
+      "role": "Фон панелей 16:9",
+      "alpha": false,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "cover",
+      "sha256": "38a63780d1b9e8a8eb0d4c49af7ce23ff177455cdc99cda1e3224821af80e9b9"
+    },
+    {
+      "id": "backdrop.pattern-tall",
+      "file": "assets/backdrop/pattern-tall.png",
+      "group": "backdrop",
+      "size": [
+        780,
+        1688
+      ],
+      "role": "Фон панелей в портрете",
+      "alpha": false,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "cover",
+      "sha256": "db9e3366014bae734a75e096c009588c67a22b5f8ec620b20ad4596505e20f86"
+    },
+    {
+      "id": "decor.halftone-tile",
+      "file": "assets/decor/halftone-tile.png",
+      "group": "decor",
+      "size": [
+        192,
+        192
+      ],
+      "role": "Повторяемая растровая точка",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "repeat",
+      "sha256": "4c8f1be97efffbe536b31a3f50a26f1ded1e7f3b0c3aa830f3bda667d8838a87"
+    },
+    {
+      "id": "decor.zigzag",
+      "file": "assets/decor/zigzag.png",
+      "group": "decor",
+      "size": [
+        320,
+        1180
+      ],
+      "role": "Ломаный край афиши. Допускается горизонтальное отражение",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "stretch",
+      "sha256": "5d81086f714666536d95b50233e7d2dcd92504b19d16ff2dc5c6149397a43e11"
+    },
+    {
+      "id": "decor.speed-lines",
+      "file": "assets/decor/speed-lines.png",
+      "group": "decor",
+      "size": [
+        370,
+        96
+      ],
+      "role": "Цветовые штрихи скорости",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "e7d04f44eaae6b60ada439aa97004993ee6b63fa72465386cdbc802f3699f0af"
+    },
+    {
+      "id": "decor.accent-stroke",
+      "file": "assets/decor/accent-stroke.png",
+      "group": "decor",
+      "size": [
+        504,
+        130
+      ],
+      "role": "Акцент под заголовком",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "674f9d672a8360d6fc53b4bf5b1d5cd751ea3cc668e50341906bbdc6f44f2e81"
+    },
+    {
+      "id": "backdrop.menu-fade",
+      "file": "assets/backdrop/menu-fade.png",
+      "group": "backdrop",
+      "size": [
+        96,
+        400
+      ],
+      "role": "Нижний градиент под названием игры",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "stretch",
+      "sha256": "e899a557a75c33c21b0367df00140b5b810cd4fef1cb5cbe124553262ef6cc1c"
+    },
+    {
+      "id": "backdrop.modal-dim",
+      "file": "assets/backdrop/modal-dim.png",
+      "group": "backdrop",
+      "size": [
+        8,
+        8
+      ],
+      "role": "Затемнение мира при открытом окне",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "stretch",
+      "sha256": "0a0783898e73f3bdbd660ea616a17071e3f87decc6e15724fb864e4bd95737f6"
+    },
+    {
+      "id": "hud.edible-corners",
+      "file": "assets/hud/edible-corners.png",
+      "group": "hud",
+      "size": [
+        220,
+        220
+      ],
+      "role": "Зелёные уголки съедобной цели",
+      "alpha": true,
+      "slice": [
+        65,
+        65,
+        65,
+        65
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "6ef11f1f0d119aeeb29281182637e5fabc36cacc02619a718e944cd03ef27f54"
+    },
+    {
+      "id": "tutorial.focus-corners",
+      "file": "assets/tutorial/focus-corners.png",
+      "group": "tutorial",
+      "size": [
+        220,
+        220
+      ],
+      "role": "Зона внимания шага обучения",
+      "alpha": true,
+      "slice": [
+        62,
+        62,
+        62,
+        62
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "ab1c52ca192eea5289bec0060a3e287977042dda33c500230709d088183c8e6d"
+    },
+    {
+      "id": "hud.growth-ring",
+      "file": "assets/hud/growth-ring.png",
+      "group": "hud",
+      "size": [
+        280,
+        280
+      ],
+      "role": "Радиальная шкала роста",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "radial-fill",
+      "sha256": "6e7e3433364598ae4fbf2e535bc88fec4fe21aa5667aa8a52b49ba1ba4c5527e"
+    },
+    {
+      "id": "hud.growth-ring-track",
+      "file": "assets/hud/growth-ring-track.png",
+      "group": "hud",
+      "size": [
+        280,
+        280
+      ],
+      "role": "Подложка радиальной шкалы роста",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "b590b61d0747c5ec21365a5f0ff66caa9c5389df2863e365e751846f0bf926f7"
+    },
+    {
+      "id": "hud.goal-pointer",
+      "file": "assets/hud/goal-pointer.png",
+      "group": "hud",
+      "size": [
+        256,
+        256
+      ],
+      "role": "Направление дополнительной цели",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "ef1d8b2e83dcf0d7728ba40973ce4fc0213e78f39037dbbc1dc53d751a51ea35"
+    },
+    {
+      "id": "tutorial.leader-line",
+      "file": "assets/tutorial/leader-line.png",
+      "group": "tutorial",
+      "size": [
+        310,
+        152
+      ],
+      "role": "Выноска обучения",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "39bd54ee03ef1b141fb1979ad0283c059827ad1533c996d12d70cdd1bf764db2"
+    },
+    {
+      "id": "results.goal-flare",
+      "file": "assets/results/goal-flare.png",
+      "group": "results",
+      "size": [
+        312,
+        136
+      ],
+      "role": "Полоса эффекта результата",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "d9b492a66a8ea0477a9f403136b212dddb2444d614286440ee5d56597a5000f3"
+    },
+    {
+      "id": "results.score-sticker",
+      "file": "assets/results/score-sticker.png",
+      "group": "results",
+      "size": [
+        764,
+        304
+      ],
+      "role": "Графическая плашка значения поглощения",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "e12ae66c168acbd13c315315959ef550faefcb246ebd0918e1e8db29a69a9d9b"
+    },
+    {
+      "id": "results.rank-card",
+      "file": "assets/results/rank-card.png",
+      "group": "results",
+      "size": [
+        380,
+        128
+      ],
+      "role": "Плашка места в рейтинге · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "a64c0a5c01a3cdf39df2016715bf8e88b5e836a88597a3e91a67303db84720f7"
+    },
+    {
+      "id": "results.reward-row",
+      "file": "assets/results/reward-row.png",
+      "group": "results",
+      "size": [
+        380,
+        128
+      ],
+      "role": "Строка начисления · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "d9c23c7acc8f85345b7467a7d8dd25bde734a982760a41f8d5ac120789f8101c"
+    },
+    {
+      "id": "results.card-footer",
+      "file": "assets/results/card-footer.png",
+      "group": "results",
+      "size": [
+        380,
+        128
+      ],
+      "role": "Подпись результата достижения · обычное",
+      "alpha": true,
+      "slice": [
+        30,
+        37,
+        36,
+        30
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "abbcaa0bb2d760696201a1ebb63250ea464f44f6ffe0e97f1bb50a13bbad1b57"
+    },
+    {
+      "id": "results.achievement-paper",
+      "file": "assets/results/achievement-paper.png",
+      "group": "results",
+      "size": [
+        1080,
+        1350
+      ],
+      "role": "Вертикальная основа PNG-карточки достижения",
+      "alpha": false,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "0630682b886d4a9eee0553c74d9db52c94eda9aa7cc7dbfe29c1f681db94a4e3"
+    },
+    {
+      "id": "map.city",
+      "file": "assets/map/city.png",
+      "group": "map",
+      "size": [
+        1920,
+        1080
+      ],
+      "role": "Городской Вайб",
+      "alpha": false,
+      "slice": null,
+      "source": "Assets/Images/Map1.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "b3985564649f3379651ddded84221950182cff50ad6bb537e89382731843841a"
+    },
+    {
+      "id": "map.garden",
+      "file": "assets/map/garden.png",
+      "group": "map",
+      "size": [
+        1920,
+        1080
+      ],
+      "role": "Садовый Парк",
+      "alpha": false,
+      "slice": null,
+      "source": "Assets/Images/Map2.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "587a38ce75c9cbfb618973ede24416c9aac884032b3c02ac83379b35ad4f4b1f"
+    },
+    {
+      "id": "map.castle",
+      "file": "assets/map/castle.png",
+      "group": "map",
+      "size": [
+        1920,
+        1080
+      ],
+      "role": "Средневековый Вайб",
+      "alpha": false,
+      "slice": null,
+      "source": "Assets/Images/map3.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "1e3f92972bdf7b9b90160e4a9c708fb826df5fcf940d5498999c73aeeca3e34a"
+    },
+    {
+      "id": "commerce.platform-token",
+      "file": "assets/commerce/platform-token.png",
+      "group": "commerce",
+      "size": [
+        33,
+        31
+      ],
+      "role": "Оригинальный знак валюты платформы",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Images/currency-icon-s@2x.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "7304c6408ac972bc62e4a87ae4e14c25634b43f12da356eb546267ce9f8734d6"
+    },
+    {
+      "id": "mode.clean",
+      "file": "assets/mode/clean.png",
+      "group": "mode",
+      "size": [
+        244,
+        244
+      ],
+      "role": "Эмблема режима «Тотальная Зачистка»",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "508ea8a72e8e8d96314a48952d467c15fb2113b6a53e0d1bf87a0b136de0a1b3"
+    },
+    {
+      "id": "mode.boss",
+      "file": "assets/mode/boss.png",
+      "group": "mode",
+      "size": [
+        244,
+        244
+      ],
+      "role": "Эмблема режима «Босс Туалетов»",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "95699308d5c1779df0be77489a08f36cb747165dade3ba23a886d1e200528f1f"
+    },
+    {
+      "id": "mode.hunt",
+      "file": "assets/mode/hunt.png",
+      "group": "mode",
+      "size": [
+        244,
+        244
+      ],
+      "role": "Эмблема режима «Охота»",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "05e340b4716224586e2cc4ff42e679aff3479019e8a5ca1c029cc6b070780346"
+    },
+    {
+      "id": "mode.team",
+      "file": "assets/mode/team.png",
+      "group": "mode",
+      "size": [
+        244,
+        244
+      ],
+      "role": "Эмблема режима «Командный»",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "fb401b64dd6906046cc9959eade2d41e19292c12578da296d050b11e9be63225"
+    },
+    {
+      "id": "skin.obodok",
+      "file": "assets/skin/obodok.png",
+      "group": "skin",
+      "size": [
+        512,
+        800
+      ],
+      "role": "Нейтральный портрет «Красный Тазик»",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Stage3/SkinVisuals/obodok.prefab · SkinPortraitRenderer · Unity PreviewScene · Canvas без подписей · общая обрезка [251,20,763,820] от 1024×1024",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "56f771ab6dc671a441e59034afdae324b6c8cd7859175e38365bb426261c4b6d"
+    },
+    {
+      "id": "skin.white",
+      "file": "assets/skin/white.png",
+      "group": "skin",
+      "size": [
+        512,
+        800
+      ],
+      "role": "Нейтральный портрет «Белый Друг»",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Stage3/SkinVisuals/white.prefab · SkinPortraitRenderer · Unity PreviewScene · Canvas без подписей · общая обрезка [251,20,763,820] от 1024×1024",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "4f0bd8e59036a9a184d19db480142cedd8f04c4cd409c2b70490f1227d722297"
+    },
+    {
+      "id": "skin.gold",
+      "file": "assets/skin/gold.png",
+      "group": "skin",
+      "size": [
+        512,
+        800
+      ],
+      "role": "Нейтральный портрет «Золотой унитаз»",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Stage3/SkinVisuals/gold.prefab · SkinPortraitRenderer · Unity PreviewScene · Canvas без подписей · общая обрезка [251,20,763,820] от 1024×1024",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "cf8e00e348e34fa21b20c84b8160edd43cd5930ff295447fcdeef8dd51832fba"
+    },
+    {
+      "id": "skin.scrag",
+      "file": "assets/skin/scrag.png",
+      "group": "skin",
+      "size": [
+        512,
+        800
+      ],
+      "role": "Нейтральный портрет «Трон Кощея»",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Stage3/SkinVisuals/scrag.prefab · SkinPortraitRenderer · Unity PreviewScene · Canvas без подписей · общая обрезка [251,20,763,820] от 1024×1024",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "bf354a8cc4651a7fd1b366c975a0b0179e5a172ed1a228d34ea568ef857a41df"
+    },
+    {
+      "id": "skin.lord",
+      "file": "assets/skin/lord.png",
+      "group": "skin",
+      "size": [
+        512,
+        800
+      ],
+      "role": "Нейтральный портрет «Туалет Бога»",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Stage3/SkinVisuals/lord.prefab · SkinPortraitRenderer · Unity PreviewScene · Canvas без подписей · общая обрезка [251,20,763,820] от 1024×1024",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "2f36dd7555c6eccbec8937b6750eab390a9fe1ef515e3f1907008e368b10a489"
+    },
+    {
+      "id": "commerce.gems-pair",
+      "file": "assets/commerce/gems-pair.png",
+      "group": "commerce",
+      "size": [
+        640,
+        640
+      ],
+      "role": "Пара бриллиантов",
+      "alpha": true,
+      "slice": null,
+      "source": "ImageGen · оформление «Турбоэфир» · пара гранёных камней",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "7fadffd79492e5497609b15fc66c02abe94f4e13351d9ee7a1e6c78523a87ca9"
+    },
+    {
+      "id": "commerce.gems-hand",
+      "file": "assets/commerce/gems-hand.png",
+      "group": "commerce",
+      "size": [
+        640,
+        640
+      ],
+      "role": "Горсть бриллиантов",
+      "alpha": true,
+      "slice": null,
+      "source": "ImageGen · оформление «Турбоэфир» · предмет из Assets/Images/hand.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "c49c29c23f1ff7fca01b47d6a6335b99349e763481318f40c067c3a4e7a4fd1a"
+    },
+    {
+      "id": "commerce.gems-bag",
+      "file": "assets/commerce/gems-bag.png",
+      "group": "commerce",
+      "size": [
+        640,
+        640
+      ],
+      "role": "Мешок бриллиантов",
+      "alpha": true,
+      "slice": null,
+      "source": "ImageGen · оформление «Турбоэфир» · предмет из Assets/Images/bag.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "213e29b1429aafe7ad48072aa396910f03acd0e09236fd700a1399898b84108b"
+    },
+    {
+      "id": "commerce.gems-barrel",
+      "file": "assets/commerce/gems-barrel.png",
+      "group": "commerce",
+      "size": [
+        640,
+        640
+      ],
+      "role": "Бочка бриллиантов",
+      "alpha": true,
+      "slice": null,
+      "source": "ImageGen · оформление «Турбоэфир» · предмет из Assets/Images/box.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "4ea5378d4714b79617fefce85591cb9f694e242c70d4623ce5360c168e4bc5f3"
+    },
+    {
+      "id": "commerce.gems-chest",
+      "file": "assets/commerce/gems-chest.png",
+      "group": "commerce",
+      "size": [
+        640,
+        640
+      ],
+      "role": "Сундук бриллиантов",
+      "alpha": true,
+      "slice": null,
+      "source": "ImageGen · оформление «Турбоэфир» · предмет из Assets/Images/chest.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "0cad9ddb9a9831203aa83c37e36f6130da2087eb9254834135841ec0b8eb3765"
+    },
+    {
+      "id": "locale.ru",
+      "file": "assets/locale/ru.png",
+      "group": "locale",
+      "size": [
+        128,
+        94
+      ],
+      "role": "Флаг переключателя · Русский",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Images/Rus.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "bf3a26df9818802cc5d0b3e6528b8ada238602c4180fb28e7a508f5a8cf4595d"
+    },
+    {
+      "id": "locale.en",
+      "file": "assets/locale/en.png",
+      "group": "locale",
+      "size": [
+        128,
+        94
+      ],
+      "role": "Флаг переключателя · English",
+      "alpha": true,
+      "slice": null,
+      "source": "Assets/Images/Eng.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "afe4f045739307c405af091dda859cbb170fa8a89a4741f267830720d36be92f"
+    },
+    {
+      "id": "results.medal-gold",
+      "file": "assets/results/medal-gold.png",
+      "group": "results",
+      "size": [
+        240,
+        276
+      ],
+      "role": "Медаль результата · золото",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "c3e4f25edf82591252c81915997585d9d09422dc77ea4442e5abce27ec5439ed"
+    },
+    {
+      "id": "results.medal-silver",
+      "file": "assets/results/medal-silver.png",
+      "group": "results",
+      "size": [
+        240,
+        276
+      ],
+      "role": "Медаль результата · серебро",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "e49be63cb558d62a3291f359f10a25a7a885c3621a6833430a0e5efe796cbe03"
+    },
+    {
+      "id": "results.medal-bronze",
+      "file": "assets/results/medal-bronze.png",
+      "group": "results",
+      "size": [
+        240,
+        276
+      ],
+      "role": "Медаль результата · бронза",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "f7a111d5c53d4d4f481f7153769cd9caae141e58ef1ece14f106795d0e2d8092"
+    },
+    {
+      "id": "hud.points-flash",
+      "file": "assets/hud/points-flash.png",
+      "group": "hud",
+      "size": [
+        260,
+        184
+      ],
+      "role": "Фон всплывающей прибавки очков",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "953b6aaf6df6db4582d6bc8f2c6fb9d86ae49d31161e1d0c7d48a732925e0edc"
+    },
+    {
+      "id": "control.swipe-hint",
+      "file": "assets/control/swipe-hint.png",
+      "group": "control",
+      "size": [
+        196,
+        136
+      ],
+      "role": "Подсказка горизонтальной прокрутки",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "4c513539b20253d634970251090217ef674a04ca11ccee8d9ff174d0deedd320"
+    },
+    {
+      "id": "control.scroll-thumb",
+      "file": "assets/control/scroll-thumb.png",
+      "group": "control",
+      "size": [
+        32,
+        140
+      ],
+      "role": "Ползунок прокрутки · обычное",
+      "alpha": true,
+      "slice": [
+        13,
+        14,
+        13,
+        14
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "a23a4466b1a87de1f2db1ae50646095e14c73e38f7ffd6aa120a9b5e9164ca53"
+    },
+    {
+      "id": "control.scroll-track",
+      "file": "assets/control/scroll-track.png",
+      "group": "control",
+      "size": [
+        32,
+        140
+      ],
+      "role": "Дорожка прокрутки · обычное",
+      "alpha": true,
+      "slice": [
+        13,
+        14,
+        13,
+        14
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "sliced",
+      "sha256": "fb56428970652c023c9a176eae17f27070ae8ec004d606eb0e4667b6cde41dec"
+    },
+    {
+      "id": "control.focus-ring",
+      "file": "assets/control/focus-ring.png",
+      "group": "control",
+      "size": [
+        160,
+        128
+      ],
+      "role": "Обводка текущего фокуса",
+      "alpha": true,
+      "slice": [
+        27,
+        27,
+        27,
+        27
+      ],
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "tint-white",
+      "usage": "sliced",
+      "sha256": "70b91192401c9043eb9e9658fcfc58b582f5de8ef69ba5ad121a77ce4c92910c"
+    },
+    {
+      "id": "brand.title-ru",
+      "file": "assets/brand/title-ru.png",
+      "group": "brand",
+      "size": [
+        1086,
+        236
+      ],
+      "role": "Логотип игры · RU",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "text_exception": "localized_game_wordmark",
+      "sha256": "f2620ebca5e0e87ba937452cbea07b39349947b4464c544f1f70575854bf2684"
+    },
+    {
+      "id": "brand.title-en",
+      "file": "assets/brand/title-en.png",
+      "group": "brand",
+      "size": [
+        1017,
+        214
+      ],
+      "role": "Логотип игры · EN",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "text_exception": "localized_game_wordmark",
+      "sha256": "3173957a766fec9e6e99196e79eacf1945d85b7fe40ce84f343bf25beead8b93"
+    },
+    {
+      "id": "brand.studio",
+      "file": "assets/brand/studio.png",
+      "group": "brand",
+      "size": [
+        512,
+        512
+      ],
+      "role": "Логотип студии TOK в исходном цветовом поле",
+      "alpha": false,
+      "slice": null,
+      "source": "Assets/WebGLTemplates/YandexGames/Images/logo.png",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "text_exception": "existing_studio_wordmark",
+      "sha256": "eec0c7643640c815405f201e74fe399528084eb63375039d20e033f417c288c3"
+    },
+    {
+      "id": "decor.specimen-orbits",
+      "file": "assets/decor/specimen-orbits.png",
+      "group": "decor",
+      "size": [
+        560,
+        400
+      ],
+      "role": "Печатные дуги за скином",
+      "alpha": true,
+      "slice": null,
+      "source": "Рисунок Astra Max · «Турбоэфир»",
+      "color": "fixed",
+      "usage": "preserve-aspect",
+      "sha256": "876f9c5ee717ab51cfaecca7eb1ef9bbf5a508ef2bc55181cb7cdfa5e3cda37c"
+    }
+  ],
+  "screens": [
+    {
+      "id": "loading",
+      "title": "Загрузка WebGL",
+      "states": [
+        "вход",
+        "загрузка",
+        "готовность"
+      ],
+      "assets": [
+        "backdrop.menu-art",
+        "backdrop.menu-fade",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "brand.studio",
+        "brand.title-en",
+        "brand.title-ru",
+        "decor.accent-stroke",
+        "icon.vortex",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track"
+      ],
+      "bindings": [
+        {
+          "slot": "Заставка",
+          "assets": [
+            "backdrop.menu-art",
+            "backdrop.menu-fade",
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "brand.studio",
+            "brand.title-en",
+            "brand.title-ru",
+            "decor.accent-stroke",
+            "icon.vortex"
+          ],
+          "value": "WebGLTemplates/YandexGames/index.html · студийный знак сохраняется отдельным слоем"
+        },
+        {
+          "slot": "Индикатор",
+          "assets": [
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track"
+          ],
+          "value": "progress в диапазоне 0…1 от загрузчика сборки"
+        }
+      ],
+      "preview": "previews/20-web-loading.png"
+    },
+    {
+      "id": "menu-desktop",
+      "title": "Главное меню · ПК",
+      "states": [
+        "обычный",
+        "пустой ник",
+        "редактирование",
+        "появление доступного скина",
+        "баланс для обмена"
+      ],
+      "assets": [
+        "backdrop.menu-art",
+        "backdrop.menu-fade",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.equipped",
+        "badge.selected",
+        "brand.title-en",
+        "brand.title-ru",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "commerce.platform-token",
+        "control.field.focus",
+        "control.field.normal",
+        "decor.accent-stroke",
+        "decor.zigzag",
+        "icon.check",
+        "icon.coin",
+        "icon.coins",
+        "icon.edit",
+        "icon.gem",
+        "icon.hp",
+        "icon.map",
+        "icon.modes",
+        "icon.next",
+        "icon.play",
+        "icon.plus",
+        "icon.progress",
+        "icon.ranking",
+        "icon.settings",
+        "icon.skin",
+        "icon.user",
+        "icon.vortex",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track",
+        "surface.map.disabled",
+        "surface.map.normal",
+        "surface.map.pressed",
+        "surface.map.selected",
+        "surface.panel"
+      ],
+      "bindings": [
+        {
+          "slot": "Оформление",
+          "assets": [
+            "backdrop.menu-art",
+            "backdrop.menu-fade",
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "brand.title-en",
+            "brand.title-ru",
+            "decor.accent-stroke",
+            "decor.zigzag",
+            "icon.vortex"
+          ],
+          "value": "Заголовок RU/EN и выбранный скин"
+        },
+        {
+          "slot": "Поле никнейма",
+          "assets": [
+            "control.field.focus",
+            "control.field.normal",
+            "icon.edit",
+            "icon.hp",
+            "icon.user"
+          ],
+          "value": "MainMenuController.nameInput / DnameInput"
+        },
+        {
+          "slot": "Настройки",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "icon.settings"
+          ],
+          "value": "Открытие текущей формы настроек"
+        },
+        {
+          "slot": "Аккаунт и кошелёк",
+          "assets": [
+            "commerce.platform-token",
+            "icon.coin",
+            "icon.coins",
+            "icon.gem",
+            "icon.plus",
+            "icon.progress",
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track",
+            "surface.panel"
+          ],
+          "value": "exp, experiencePerLevel, goldCoins, diamonds; «+» ведёт в магазин валюты"
+        },
+        {
+          "slot": "Карта и режим",
+          "assets": [
+            "icon.map",
+            "icon.modes",
+            "icon.next",
+            "surface.map.disabled",
+            "surface.map.normal",
+            "surface.map.pressed",
+            "surface.map.selected"
+          ],
+          "value": "selectedMapID / chosenMode: в кнопках — текущий выбор"
+        },
+        {
+          "slot": "Главные действия",
+          "assets": [
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.play",
+            "icon.progress",
+            "icon.ranking",
+            "icon.skin"
+          ],
+          "value": "Играть / Магазин скинов / Прогресс / Лидеры"
+        },
+        {
+          "slot": "Текущий скин",
+          "assets": [
+            "badge.equipped",
+            "icon.check",
+            "icon.skin"
+          ],
+          "value": "SkinVisualCatalog: название надетого скина"
+        },
+        {
+          "slot": "Доступно новое",
+          "assets": [
+            "badge.selected",
+            "icon.plus"
+          ],
+          "value": "triggerForNewSkin / triggerForDaimonds"
+        }
+      ],
+      "preview": "previews/01-menu.png"
+    },
+    {
+      "id": "menu-portrait",
+      "title": "Главное меню · телефон",
+      "states": [
+        "портрет",
+        "компактный горизонтальный экран",
+        "редактирование ника"
+      ],
+      "assets": [
+        "backdrop.menu-art",
+        "backdrop.menu-fade",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.equipped",
+        "brand.title-en",
+        "brand.title-ru",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "commerce.platform-token",
+        "control.field.focus",
+        "control.field.normal",
+        "decor.accent-stroke",
+        "decor.zigzag",
+        "icon.check",
+        "icon.coin",
+        "icon.coins",
+        "icon.edit",
+        "icon.gem",
+        "icon.hp",
+        "icon.map",
+        "icon.modes",
+        "icon.next",
+        "icon.play",
+        "icon.plus",
+        "icon.progress",
+        "icon.ranking",
+        "icon.settings",
+        "icon.skin",
+        "icon.user",
+        "icon.vortex",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track",
+        "surface.map.disabled",
+        "surface.map.normal",
+        "surface.map.pressed",
+        "surface.map.selected",
+        "surface.panel"
+      ],
+      "bindings": [
+        {
+          "slot": "Оформление",
+          "assets": [
+            "backdrop.menu-art",
+            "backdrop.menu-fade",
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "brand.title-en",
+            "brand.title-ru",
+            "decor.accent-stroke",
+            "decor.zigzag",
+            "icon.vortex"
+          ],
+          "value": "Заголовок RU/EN и выбранный скин"
+        },
+        {
+          "slot": "Поле никнейма",
+          "assets": [
+            "control.field.focus",
+            "control.field.normal",
+            "icon.edit",
+            "icon.hp",
+            "icon.user"
+          ],
+          "value": "MainMenuController.nameInput / DnameInput"
+        },
+        {
+          "slot": "Настройки",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "icon.settings"
+          ],
+          "value": "Открытие текущей формы настроек"
+        },
+        {
+          "slot": "Аккаунт и кошелёк",
+          "assets": [
+            "commerce.platform-token",
+            "icon.coin",
+            "icon.coins",
+            "icon.gem",
+            "icon.plus",
+            "icon.progress",
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track",
+            "surface.panel"
+          ],
+          "value": "exp, experiencePerLevel, goldCoins, diamonds; «+» ведёт в магазин валюты"
+        },
+        {
+          "slot": "Карта и режим",
+          "assets": [
+            "icon.map",
+            "icon.modes",
+            "icon.next",
+            "surface.map.disabled",
+            "surface.map.normal",
+            "surface.map.pressed",
+            "surface.map.selected"
+          ],
+          "value": "selectedMapID / chosenMode: в кнопках — текущий выбор"
+        },
+        {
+          "slot": "Главные действия",
+          "assets": [
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.play",
+            "icon.progress",
+            "icon.ranking",
+            "icon.skin"
+          ],
+          "value": "Играть / Магазин скинов / Прогресс / Лидеры"
+        },
+        {
+          "slot": "Текущий скин",
+          "assets": [
+            "badge.equipped",
+            "icon.check",
+            "icon.skin"
+          ],
+          "value": "SkinVisualCatalog: название надетого скина"
+        }
+      ],
+      "preview": "previews/21-menu-portrait.png"
+    },
+    {
+      "id": "maps",
+      "title": "Выбор карты",
+      "states": [
+        "выбрано",
+        "можно выбрать",
+        "новые карты скоро"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.selected",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.castle",
+        "icon.check",
+        "icon.city",
+        "icon.close",
+        "icon.forward",
+        "icon.tree",
+        "icon.vortex",
+        "map.castle",
+        "map.city",
+        "map.garden",
+        "surface.map.disabled",
+        "surface.map.normal",
+        "surface.map.pressed",
+        "surface.map.selected"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.vortex"
+          ],
+          "value": "Доступные Локации / Available Locations"
+        },
+        {
+          "slot": "Карточки",
+          "assets": [
+            "icon.castle",
+            "icon.city",
+            "icon.tree",
+            "map.castle",
+            "map.city",
+            "map.garden",
+            "surface.map.disabled",
+            "surface.map.normal",
+            "surface.map.pressed",
+            "surface.map.selected"
+          ],
+          "value": "MainMenuController.maps / selectedMapID; три карты"
+        },
+        {
+          "slot": "Текущий выбор",
+          "assets": [
+            "badge.selected",
+            "icon.check",
+            "icon.forward"
+          ],
+          "value": "Выбранная локация и обработчик настоящего выбора"
+        }
+      ],
+      "preview": "previews/09-maps.png"
+    },
+    {
+      "id": "modes",
+      "title": "Режимы",
+      "states": [
+        "доступна Тотальная Зачистка",
+        "три режима скоро"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.locked",
+        "badge.selected",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.check",
+        "icon.clock",
+        "icon.close",
+        "icon.lock",
+        "icon.vortex",
+        "map.city",
+        "mode.boss",
+        "mode.clean",
+        "mode.hunt",
+        "mode.team",
+        "surface.map.disabled",
+        "surface.map.selected"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.vortex"
+          ],
+          "value": "Доступные Режимы / Available Modes"
+        },
+        {
+          "slot": "Действующий режим",
+          "assets": [
+            "badge.selected",
+            "icon.check",
+            "icon.clock",
+            "map.city",
+            "mode.clean",
+            "surface.map.selected"
+          ],
+          "value": "Тотальная Зачистка · продолжительность из RoundExperienceSettings.roundSeconds"
+        },
+        {
+          "slot": "Закрытые режимы",
+          "assets": [
+            "badge.locked",
+            "icon.lock",
+            "mode.boss",
+            "mode.hunt",
+            "mode.team",
+            "surface.map.disabled"
+          ],
+          "value": "Босс Туалетов / Охота / Командный · «Скоро в игре»"
+        }
+      ],
+      "preview": "previews/10-modes.png"
+    },
+    {
+      "id": "skin-shop",
+      "title": "Магазин скинов",
+      "states": [
+        "надел",
+        "получен",
+        "доступен за уровень",
+        "доступен за монеты",
+        "платформенная покупка",
+        "пока закрыт"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.equipped",
+        "badge.locked",
+        "badge.selected",
+        "button.aqua.disabled",
+        "button.aqua.normal",
+        "button.aqua.pressed",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "commerce.platform-token",
+        "control.swipe-hint",
+        "decor.accent-stroke",
+        "decor.specimen-orbits",
+        "icon.back",
+        "icon.check",
+        "icon.close",
+        "icon.coin",
+        "icon.coins",
+        "icon.gem",
+        "icon.lock",
+        "icon.next",
+        "icon.progress",
+        "icon.skin",
+        "icon.swap",
+        "icon.vortex",
+        "skin.gold",
+        "skin.lord",
+        "skin.obodok",
+        "skin.scrag",
+        "skin.white",
+        "surface.hero",
+        "surface.item.disabled",
+        "surface.item.normal",
+        "surface.item.pressed",
+        "surface.item.selected"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "decor.specimen-orbits",
+            "icon.back",
+            "icon.close",
+            "icon.vortex",
+            "surface.hero"
+          ],
+          "value": "HorizontalLayout3D и SkinVisualCatalog"
+        },
+        {
+          "slot": "Портреты",
+          "assets": [
+            "skin.gold",
+            "skin.lord",
+            "skin.obodok",
+            "skin.scrag",
+            "skin.white"
+          ],
+          "value": "Пять PNG с одинаковым кадрированием, на изображениях нет подписей"
+        },
+        {
+          "slot": "Карусель",
+          "assets": [
+            "control.swipe-hint",
+            "icon.back",
+            "icon.next",
+            "surface.item.disabled",
+            "surface.item.normal",
+            "surface.item.pressed",
+            "surface.item.selected"
+          ],
+          "value": "Предыдущий/следующий SKU с сохранением согласованного порядка"
+        },
+        {
+          "slot": "Описание и сравнение",
+          "assets": [
+            "badge.selected",
+            "button.aqua.disabled",
+            "button.aqua.normal",
+            "button.aqua.pressed",
+            "icon.skin",
+            "icon.swap"
+          ],
+          "value": "SkinAppearanceText.Description / CosmeticPromise; Сравнить с надетым"
+        },
+        {
+          "slot": "Получение",
+          "assets": [
+            "badge.equipped",
+            "badge.locked",
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "commerce.platform-token",
+            "icon.check",
+            "icon.coin",
+            "icon.coins",
+            "icon.gem",
+            "icon.lock",
+            "icon.progress"
+          ],
+          "value": "Альтернативные способы покупки из HorizontalLayout3D; у белого скина не выводить кнопку платформенной покупки"
+        }
+      ],
+      "preview": "previews/06-skins.png"
+    },
+    {
+      "id": "skin-compare",
+      "title": "Сравнение с надетым",
+      "states": [
+        "надето",
+        "выбрано",
+        "перелистывание",
+        "назад в магазин"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.equipped",
+        "badge.selected",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "decor.accent-stroke",
+        "decor.specimen-orbits",
+        "icon.back",
+        "icon.check",
+        "icon.close",
+        "icon.next",
+        "icon.target",
+        "icon.vortex",
+        "skin.gold",
+        "skin.lord",
+        "skin.obodok",
+        "skin.scrag",
+        "skin.white",
+        "surface.hero"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "decor.specimen-orbits",
+            "icon.back",
+            "icon.close",
+            "icon.vortex",
+            "surface.hero"
+          ],
+          "value": "SkinComparisonView: одинаковая геометрия двух слотов"
+        },
+        {
+          "slot": "Предметы",
+          "assets": [
+            "skin.gold",
+            "skin.lord",
+            "skin.obodok",
+            "skin.scrag",
+            "skin.white"
+          ],
+          "value": "Левый — equipedMaterial, правый — текущий SKU"
+        },
+        {
+          "slot": "Подписи",
+          "assets": [
+            "badge.equipped",
+            "badge.selected",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.back",
+            "icon.check",
+            "icon.next",
+            "icon.target"
+          ],
+          "value": "Надето / Выбрано / В магазин; имя и описание локализуются"
+        }
+      ],
+      "preview": "previews/11-skin-compare.png"
+    },
+    {
+      "id": "account-progress",
+      "title": "Прогресс аккаунта",
+      "states": [
+        "до следующего уровня",
+        "этап открыт",
+        "этап закрыт"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.equipped",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "decor.accent-stroke",
+        "decor.specimen-orbits",
+        "icon.back",
+        "icon.check",
+        "icon.close",
+        "icon.lock",
+        "icon.progress",
+        "icon.vortex",
+        "icon.xp",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track",
+        "skin.gold",
+        "skin.lord",
+        "skin.obodok",
+        "skin.scrag",
+        "skin.white",
+        "surface.hero",
+        "surface.inset",
+        "surface.item.disabled",
+        "surface.item.normal",
+        "surface.item.pressed",
+        "surface.item.selected",
+        "surface.panel"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "decor.specimen-orbits",
+            "icon.back",
+            "icon.close",
+            "icon.vortex",
+            "surface.hero",
+            "surface.panel"
+          ],
+          "value": "AccountProgressView + ProgressReadout.AccountGoal"
+        },
+        {
+          "slot": "Уровень и XP",
+          "assets": [
+            "icon.progress",
+            "icon.xp",
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track"
+          ],
+          "value": "exp, уровень, порог следующего уровня"
+        },
+        {
+          "slot": "Этапы",
+          "assets": [
+            "badge.equipped",
+            "icon.check",
+            "icon.lock",
+            "skin.gold",
+            "skin.lord",
+            "skin.obodok",
+            "skin.scrag",
+            "skin.white",
+            "surface.inset",
+            "surface.item.disabled",
+            "surface.item.normal",
+            "surface.item.pressed",
+            "surface.item.selected"
+          ],
+          "value": "Пороги скинов 0/1/4/7/10 берутся из игровой модели"
+        }
+      ],
+      "preview": "previews/12-account-progress.png"
+    },
+    {
+      "id": "currency",
+      "title": "Валюта и обмен",
+      "states": [
+        "баланс нулевой",
+        "обмен доступен",
+        "просмотр рекламы",
+        "доступное количество просмотров",
+        "платёжная цена",
+        "покупка/отмена"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.pending",
+        "button.aqua.disabled",
+        "button.aqua.normal",
+        "button.aqua.pressed",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "commerce.gems-bag",
+        "commerce.gems-barrel",
+        "commerce.gems-chest",
+        "commerce.gems-hand",
+        "commerce.gems-pair",
+        "commerce.platform-token",
+        "decor.accent-stroke",
+        "icon.ad",
+        "icon.back",
+        "icon.clock",
+        "icon.close",
+        "icon.coin",
+        "icon.gem",
+        "icon.swap",
+        "icon.vortex",
+        "surface.item.disabled",
+        "surface.item.normal",
+        "surface.item.pressed",
+        "surface.item.selected",
+        "surface.panel"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.vortex",
+            "surface.panel"
+          ],
+          "value": "MainMenuController.UpdatePanelOfValute / UpdateTriggers"
+        },
+        {
+          "slot": "Наборы",
+          "assets": [
+            "commerce.gems-bag",
+            "commerce.gems-barrel",
+            "commerce.gems-chest",
+            "commerce.gems-hand",
+            "commerce.gems-pair",
+            "icon.gem",
+            "surface.item.disabled",
+            "surface.item.normal",
+            "surface.item.pressed",
+            "surface.item.selected"
+          ],
+          "value": "Пара, горсть, мешок, бочка, сундук; количество награды и цена — отдельные значения"
+        },
+        {
+          "slot": "Реклама",
+          "assets": [
+            "badge.pending",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.ad",
+            "icon.clock"
+          ],
+          "value": "Первым четырём наборам соответствуют 1/2/5/10 просмотров до награды на новом профиле; показывается оставшееся"
+        },
+        {
+          "slot": "Платформенная покупка",
+          "assets": [
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "commerce.platform-token"
+          ],
+          "value": "Цена и медиа валюты из SDK; в макете показан пример, 5/20/50/90"
+        },
+        {
+          "slot": "Обмен",
+          "assets": [
+            "button.aqua.disabled",
+            "button.aqua.normal",
+            "button.aqua.pressed",
+            "icon.coin",
+            "icon.gem",
+            "icon.swap"
+          ],
+          "value": "Текущий баланс diamonds обменять целиком по действующему курсу 1 → 5 монет"
+        }
+      ],
+      "preview": "previews/05-currency.png"
+    },
+    {
+      "id": "leaders-menu",
+      "title": "Лидеры в меню",
+      "states": [
+        "таблица",
+        "позиция пользователя",
+        "нет места"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "control.scroll-thumb",
+        "control.scroll-track",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.close",
+        "icon.ranking",
+        "icon.user",
+        "icon.vortex",
+        "surface.hero",
+        "surface.row.normal",
+        "surface.row.selected"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.ranking",
+            "icon.vortex",
+            "surface.hero"
+          ],
+          "value": "Легенды / Legends; BestPlayers"
+        },
+        {
+          "slot": "Строки и прокрутка",
+          "assets": [
+            "control.scroll-thumb",
+            "control.scroll-track",
+            "icon.user",
+            "surface.row.normal",
+            "surface.row.selected"
+          ],
+          "value": "Позиция, имя и число очков из списка; выделение своей строки при наличии"
+        }
+      ],
+      "preview": "previews/13-legends.png"
+    },
+    {
+      "id": "settings",
+      "title": "Настройки в меню",
+      "states": [
+        "русский",
+        "English",
+        "звук включён",
+        "звук выключен",
+        "перетаскивание"
+      ],
+      "assets": [
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "control.tab.disabled",
+        "control.tab.normal",
+        "control.tab.pressed",
+        "control.tab.selected",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.check",
+        "icon.close",
+        "icon.lang",
+        "icon.music",
+        "icon.mute",
+        "icon.settings",
+        "icon.sound",
+        "icon.vortex",
+        "locale.en",
+        "locale.ru",
+        "meter.fill",
+        "meter.fill-muted",
+        "meter.thumb",
+        "meter.thumb-pressed",
+        "meter.track",
+        "surface.dialog"
+      ],
+      "bindings": [
+        {
+          "slot": "Настройки",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.settings",
+            "icon.vortex",
+            "surface.dialog"
+          ],
+          "value": "Настройки / Settings; кнопка возврата"
+        },
+        {
+          "slot": "Язык",
+          "assets": [
+            "control.tab.disabled",
+            "control.tab.normal",
+            "control.tab.pressed",
+            "control.tab.selected",
+            "icon.check",
+            "icon.lang",
+            "locale.en",
+            "locale.ru"
+          ],
+          "value": "RU/EN и выбранная локаль, флаги предназначены для компактного варианта"
+        },
+        {
+          "slot": "Звуки/музыка",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "icon.music",
+            "icon.mute",
+            "icon.sound",
+            "meter.fill",
+            "meter.fill-muted",
+            "meter.thumb",
+            "meter.thumb-pressed",
+            "meter.track"
+          ],
+          "value": "Реальные уровни звука и музыки, перетаскивание, mute/unmute"
+        }
+      ],
+      "preview": "previews/14-settings.png"
+    },
+    {
+      "id": "pause",
+      "title": "Настройки и завершение в раунде",
+      "states": [
+        "пауза",
+        "регуляторы",
+        "возврат",
+        "досрочный выход"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "button.danger.focus",
+        "button.danger.normal",
+        "button.danger.pressed",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "control.tab.disabled",
+        "control.tab.normal",
+        "control.tab.pressed",
+        "control.tab.selected",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.check",
+        "icon.close",
+        "icon.lang",
+        "icon.music",
+        "icon.mute",
+        "icon.pause",
+        "icon.settings",
+        "icon.sound",
+        "icon.vortex",
+        "locale.en",
+        "locale.ru",
+        "meter.fill",
+        "meter.fill-muted",
+        "meter.thumb",
+        "meter.thumb-pressed",
+        "meter.track",
+        "surface.dialog"
+      ],
+      "bindings": [
+        {
+          "slot": "Настройки",
+          "assets": [
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.settings",
+            "icon.vortex",
+            "surface.dialog"
+          ],
+          "value": "Настройки / Settings; кнопка возврата"
+        },
+        {
+          "slot": "Язык",
+          "assets": [
+            "control.tab.disabled",
+            "control.tab.normal",
+            "control.tab.pressed",
+            "control.tab.selected",
+            "icon.check",
+            "icon.lang",
+            "locale.en",
+            "locale.ru"
+          ],
+          "value": "RU/EN и выбранная локаль, флаги предназначены для компактного варианта"
+        },
+        {
+          "slot": "Звуки/музыка",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "icon.music",
+            "icon.mute",
+            "icon.sound",
+            "meter.fill",
+            "meter.fill-muted",
+            "meter.thumb",
+            "meter.thumb-pressed",
+            "meter.track"
+          ],
+          "value": "Реальные уровни звука и музыки, перетаскивание, mute/unmute"
+        },
+        {
+          "slot": "Игровое окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "button.danger.focus",
+            "button.danger.normal",
+            "button.danger.pressed",
+            "icon.close",
+            "icon.pause"
+          ],
+          "value": "Завершить игру / End the game; «назад» возобновляет раунд"
+        }
+      ],
+      "preview": "previews/16-pause.png"
+    },
+    {
+      "id": "hud-desktop",
+      "title": "HUD · ПК",
+      "states": [
+        "идёт раунд",
+        "удерживается Shift",
+        "изменение размера",
+        "последние секунды"
+      ],
+      "assets": [
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "hud.boostwide",
+        "hud.edible-corners",
+        "hud.growth",
+        "hud.growth-ring",
+        "hud.growth-ring-track",
+        "hud.key",
+        "hud.name",
+        "hud.points-flash",
+        "hud.score",
+        "hud.time",
+        "icon.bolt",
+        "icon.clock",
+        "icon.flag",
+        "icon.key",
+        "icon.settings"
+      ],
+      "bindings": [
+        {
+          "slot": "Верхняя полоса",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "hud.boostwide",
+            "hud.growth",
+            "hud.key",
+            "hud.score",
+            "hud.time",
+            "icon.bolt",
+            "icon.clock",
+            "icon.flag",
+            "icon.settings"
+          ],
+          "value": "Процент карты, таймер и размер от GamingManager / RoundHudView"
+        },
+        {
+          "slot": "Буст",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "hud.boostwide",
+            "hud.key",
+            "icon.bolt",
+            "icon.key"
+          ],
+          "value": "Удержание Shift или кнопки BoostButton"
+        },
+        {
+          "slot": "Подписи мира",
+          "assets": [
+            "hud.edible-corners",
+            "hud.growth-ring",
+            "hud.growth-ring-track",
+            "hud.name",
+            "hud.points-flash"
+          ],
+          "value": "Ник игрока, прибавка очков и подсветка доступных целей; числа и имя — игровые значения"
+        }
+      ],
+      "preview": "previews/04-hud-wide.png"
+    },
+    {
+      "id": "hud-touch",
+      "title": "HUD · телефон",
+      "states": [
+        "покой",
+        "джойстик в работе",
+        "буст удерживается",
+        "палец отпущен"
+      ],
+      "assets": [
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "hud.boost-base",
+        "hud.boost-held",
+        "hud.boostwide",
+        "hud.edible-corners",
+        "hud.growth",
+        "hud.growth-ring",
+        "hud.growth-ring-track",
+        "hud.joystick-base",
+        "hud.joystick-thumb",
+        "hud.key",
+        "hud.name",
+        "hud.points-flash",
+        "hud.score",
+        "hud.time",
+        "icon.bolt",
+        "icon.clock",
+        "icon.flag",
+        "icon.key",
+        "icon.settings"
+      ],
+      "bindings": [
+        {
+          "slot": "Верхняя полоса",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "hud.boostwide",
+            "hud.growth",
+            "hud.key",
+            "hud.score",
+            "hud.time",
+            "icon.bolt",
+            "icon.clock",
+            "icon.flag",
+            "icon.settings"
+          ],
+          "value": "Процент карты, таймер и размер от GamingManager / RoundHudView"
+        },
+        {
+          "slot": "Буст",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "hud.boostwide",
+            "hud.key",
+            "icon.bolt",
+            "icon.key"
+          ],
+          "value": "Удержание Shift или кнопки BoostButton"
+        },
+        {
+          "slot": "Подписи мира",
+          "assets": [
+            "hud.edible-corners",
+            "hud.growth-ring",
+            "hud.growth-ring-track",
+            "hud.name",
+            "hud.points-flash"
+          ],
+          "value": "Ник игрока, прибавка очков и подсветка доступных целей; числа и имя — игровые значения"
+        },
+        {
+          "slot": "Сенсорное управление",
+          "assets": [
+            "hud.boost-base",
+            "hud.boost-held",
+            "hud.joystick-base",
+            "hud.joystick-thumb",
+            "icon.bolt"
+          ],
+          "value": "Раздельные основания и ручка. Альтернатива брифа зеркально меняет стороны управления"
+        }
+      ],
+      "preview": "previews/02-hud-portrait.png"
+    },
+    {
+      "id": "hud-feedback",
+      "title": "Мировые подсказки и дополнительные цели",
+      "states": [
+        "съедобный объект",
+        "слишком крупный объект",
+        "максимальный размер",
+        "прирост очков",
+        "доп. цель",
+        "цель выполнена"
+      ],
+      "assets": [
+        "badge.equipped",
+        "hud.edible-corners",
+        "hud.goal",
+        "hud.goal-pointer",
+        "hud.growth",
+        "hud.growth-ring",
+        "hud.growth-ring-track",
+        "hud.name",
+        "hud.points-flash",
+        "hud.tooltip",
+        "icon.aim",
+        "icon.flag",
+        "icon.light",
+        "icon.lock",
+        "icon.progress",
+        "icon.target"
+      ],
+      "bindings": [
+        {
+          "slot": "Подписи",
+          "assets": [
+            "hud.edible-corners",
+            "hud.name",
+            "hud.points-flash",
+            "hud.tooltip",
+            "icon.lock",
+            "icon.target"
+          ],
+          "value": "Ник, +N и фактический RequiredSizeFor"
+        },
+        {
+          "slot": "Рост",
+          "assets": [
+            "hud.growth",
+            "hud.growth-ring",
+            "hud.growth-ring-track",
+            "icon.progress"
+          ],
+          "value": "Текущий размер, очки до роста либо «Максимум!»"
+        },
+        {
+          "slot": "Цель",
+          "assets": [
+            "badge.equipped",
+            "hud.goal",
+            "hud.goal-pointer",
+            "icon.aim",
+            "icon.flag",
+            "icon.light"
+          ],
+          "value": "LateRoundGoals: объект, расстояние, направление, счётчик, возможная доля соперника"
+        }
+      ],
+      "preview": "previews/19-world-feedback.png"
+    },
+    {
+      "id": "tutorial",
+      "title": "Обучение",
+      "states": [
+        "движение",
+        "поглощение",
+        "прогресс",
+        "ускорение",
+        "настройки"
+      ],
+      "assets": [
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "icon.bolt",
+        "icon.flag",
+        "icon.forward",
+        "icon.key",
+        "icon.mouse",
+        "icon.settings",
+        "icon.stick",
+        "icon.target",
+        "meter.step-off",
+        "meter.step-on",
+        "surface.tip",
+        "tutorial.focus-corners",
+        "tutorial.leader-line"
+      ],
+      "bindings": [
+        {
+          "slot": "Рамка",
+          "assets": [
+            "meter.step-off",
+            "meter.step-on",
+            "surface.tip",
+            "tutorial.focus-corners",
+            "tutorial.leader-line"
+          ],
+          "value": "TutorialController.currentStep и текущий объект подсветки"
+        },
+        {
+          "slot": "Действие",
+          "assets": [
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.bolt",
+            "icon.flag",
+            "icon.forward",
+            "icon.key",
+            "icon.mouse",
+            "icon.settings",
+            "icon.stick",
+            "icon.target"
+          ],
+          "value": "Текст шага для устройства, Далее / Пропустить"
+        }
+      ],
+      "preview": "previews/15-tutorial.png"
+    },
+    {
+      "id": "results",
+      "title": "Завершённый раунд",
+      "states": [
+        "награды начислены",
+        "можно утроить монеты"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "badge.pending",
+        "button.aqua.disabled",
+        "button.aqua.normal",
+        "button.aqua.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "icon.ad",
+        "icon.check",
+        "icon.coin",
+        "icon.flag",
+        "icon.forward",
+        "icon.gem",
+        "icon.medal",
+        "icon.ranking",
+        "icon.share",
+        "icon.xp",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track",
+        "results.goal-flare",
+        "results.medal-bronze",
+        "results.medal-gold",
+        "results.medal-silver",
+        "results.reward-row",
+        "results.score-sticker",
+        "surface.dialog"
+      ],
+      "bindings": [
+        {
+          "slot": "Окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "icon.ad",
+            "icon.coin",
+            "icon.flag",
+            "icon.forward",
+            "icon.gem",
+            "icon.medal",
+            "icon.ranking",
+            "icon.share",
+            "icon.xp",
+            "results.goal-flare",
+            "results.medal-bronze",
+            "results.medal-gold",
+            "results.medal-silver",
+            "results.reward-row",
+            "results.score-sticker",
+            "surface.dialog"
+          ],
+          "value": "GamingManager.SettledReward; медаль выбирается из настоящего результата"
+        },
+        {
+          "slot": "Суммы",
+          "assets": [
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track",
+            "results.reward-row"
+          ],
+          "value": "Поглощено, карта, режим, опыт, монеты, бриллианты и до следующего уровня"
+        },
+        {
+          "slot": "Действия",
+          "assets": [
+            "badge.pending",
+            "button.aqua.disabled",
+            "button.aqua.normal",
+            "button.aqua.pressed",
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.check"
+          ],
+          "value": "Продолжить, рейтинг, поделиться и ×3 с короткой рекламой"
+        }
+      ],
+      "preview": "previews/03-results.png"
+    },
+    {
+      "id": "results-early",
+      "title": "Досрочные итоги",
+      "states": [
+        "досрочное завершение",
+        "нулевое начисление",
+        "обычные итоги по собранному"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "badge.pending",
+        "button.aqua.disabled",
+        "button.aqua.normal",
+        "button.aqua.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "icon.ad",
+        "icon.check",
+        "icon.coin",
+        "icon.flag",
+        "icon.forward",
+        "icon.gem",
+        "icon.medal",
+        "icon.ranking",
+        "icon.share",
+        "icon.xp",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track",
+        "results.goal-flare",
+        "results.medal-bronze",
+        "results.medal-gold",
+        "results.medal-silver",
+        "results.reward-row",
+        "results.score-sticker",
+        "surface.dialog"
+      ],
+      "bindings": [
+        {
+          "slot": "Окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "icon.ad",
+            "icon.coin",
+            "icon.flag",
+            "icon.forward",
+            "icon.gem",
+            "icon.medal",
+            "icon.ranking",
+            "icon.share",
+            "icon.xp",
+            "results.goal-flare",
+            "results.medal-bronze",
+            "results.medal-gold",
+            "results.medal-silver",
+            "results.reward-row",
+            "results.score-sticker",
+            "surface.dialog"
+          ],
+          "value": "GamingManager.SettledReward; медаль выбирается из настоящего результата"
+        },
+        {
+          "slot": "Суммы",
+          "assets": [
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track",
+            "results.reward-row"
+          ],
+          "value": "Поглощено, карта, режим, опыт, монеты, бриллианты и до следующего уровня"
+        },
+        {
+          "slot": "Действия",
+          "assets": [
+            "badge.pending",
+            "button.aqua.disabled",
+            "button.aqua.normal",
+            "button.aqua.pressed",
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.check"
+          ],
+          "value": "Продолжить, рейтинг, поделиться и ×3 с короткой рекламой"
+        }
+      ],
+      "preview": "previews/23-results-early.png"
+    },
+    {
+      "id": "results-x3",
+      "title": "Монеты ×3",
+      "states": [
+        "запрос отправлен",
+        "отмена/ошибка",
+        "получено",
+        "нет монет для умножения"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "badge.pending",
+        "button.aqua.disabled",
+        "button.aqua.normal",
+        "button.aqua.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "icon.ad",
+        "icon.check",
+        "icon.coin",
+        "icon.flag",
+        "icon.forward",
+        "icon.gem",
+        "icon.medal",
+        "icon.ranking",
+        "icon.share",
+        "icon.xp",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "meter.track",
+        "results.goal-flare",
+        "results.medal-bronze",
+        "results.medal-gold",
+        "results.medal-silver",
+        "results.reward-row",
+        "results.score-sticker",
+        "surface.dialog"
+      ],
+      "bindings": [
+        {
+          "slot": "Окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "icon.ad",
+            "icon.coin",
+            "icon.flag",
+            "icon.forward",
+            "icon.gem",
+            "icon.medal",
+            "icon.ranking",
+            "icon.share",
+            "icon.xp",
+            "results.goal-flare",
+            "results.medal-bronze",
+            "results.medal-gold",
+            "results.medal-silver",
+            "results.reward-row",
+            "results.score-sticker",
+            "surface.dialog"
+          ],
+          "value": "GamingManager.SettledReward; медаль выбирается из настоящего результата"
+        },
+        {
+          "slot": "Суммы",
+          "assets": [
+            "meter.fill",
+            "meter.fill-aqua",
+            "meter.fill-muted",
+            "meter.track",
+            "results.reward-row"
+          ],
+          "value": "Поглощено, карта, режим, опыт, монеты, бриллианты и до следующего уровня"
+        },
+        {
+          "slot": "Действия",
+          "assets": [
+            "badge.pending",
+            "button.aqua.disabled",
+            "button.aqua.normal",
+            "button.aqua.pressed",
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.check"
+          ],
+          "value": "Продолжить, рейтинг, поделиться и ×3 с короткой рекламой"
+        }
+      ],
+      "preview": "previews/24-results-x3.png"
+    },
+    {
+      "id": "ranking",
+      "title": "Рейтинг после раунда",
+      "states": [
+        "первое место",
+        "поднялся",
+        "подтверждено без улучшения",
+        "рядом с игроком"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.simulation",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "control.scroll-thumb",
+        "control.scroll-track",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.close",
+        "icon.coin",
+        "icon.forward",
+        "icon.light",
+        "icon.network",
+        "icon.ranking",
+        "icon.share",
+        "icon.user",
+        "icon.vortex",
+        "results.rank-card",
+        "surface.dialog",
+        "surface.row.normal",
+        "surface.row.selected"
+      ],
+      "bindings": [
+        {
+          "slot": "Общее окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.ranking",
+            "icon.vortex",
+            "surface.dialog"
+          ],
+          "value": "LeaderboardRoundPanel / LeaderboardRoundService"
+        },
+        {
+          "slot": "Место",
+          "assets": [
+            "badge.simulation",
+            "icon.coin",
+            "icon.forward",
+            "icon.light",
+            "results.rank-card"
+          ],
+          "value": "Место, изменение и бонус за подтверждённый новый рекорд; метка симуляции только для тестового источника"
+        },
+        {
+          "slot": "Соседи",
+          "assets": [
+            "control.scroll-thumb",
+            "control.scroll-track",
+            "icon.user",
+            "surface.row.normal",
+            "surface.row.selected"
+          ],
+          "value": "Позиция, имя и опыт; выбранная строка — собственный профиль"
+        },
+        {
+          "slot": "Действия",
+          "assets": [
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.back",
+            "icon.network",
+            "icon.share"
+          ],
+          "value": "К результатам / Поделиться, вход / переподключение при соответствующем состоянии"
+        }
+      ],
+      "preview": "previews/17-ranking.png"
+    },
+    {
+      "id": "ranking-connection",
+      "title": "Гость, ожидание, задержка, ошибка",
+      "states": [
+        "ожидается профиль",
+        "проверка результата",
+        "вход",
+        "гость",
+        "результат обрабатывается",
+        "сбой профиля или таблицы",
+        "повтор доступен/отложен"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.error",
+        "badge.locked",
+        "badge.pending",
+        "badge.simulation",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "control.scroll-thumb",
+        "control.scroll-track",
+        "decor.accent-stroke",
+        "icon.back",
+        "icon.check",
+        "icon.clock",
+        "icon.close",
+        "icon.coin",
+        "icon.forward",
+        "icon.light",
+        "icon.loading",
+        "icon.network",
+        "icon.ranking",
+        "icon.share",
+        "icon.user",
+        "icon.vortex",
+        "icon.warning",
+        "results.rank-card",
+        "surface.dialog",
+        "surface.row.normal",
+        "surface.row.selected",
+        "surface.toast"
+      ],
+      "bindings": [
+        {
+          "slot": "Общее окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.ranking",
+            "icon.vortex",
+            "surface.dialog"
+          ],
+          "value": "LeaderboardRoundPanel / LeaderboardRoundService"
+        },
+        {
+          "slot": "Место",
+          "assets": [
+            "badge.simulation",
+            "icon.coin",
+            "icon.forward",
+            "icon.light",
+            "results.rank-card"
+          ],
+          "value": "Место, изменение и бонус за подтверждённый новый рекорд; метка симуляции только для тестового источника"
+        },
+        {
+          "slot": "Соседи",
+          "assets": [
+            "control.scroll-thumb",
+            "control.scroll-track",
+            "icon.user",
+            "surface.row.normal",
+            "surface.row.selected"
+          ],
+          "value": "Позиция, имя и опыт; выбранная строка — собственный профиль"
+        },
+        {
+          "slot": "Действия",
+          "assets": [
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.back",
+            "icon.network",
+            "icon.share"
+          ],
+          "value": "К результатам / Поделиться, вход / переподключение при соответствующем состоянии"
+        },
+        {
+          "slot": "Статус",
+          "assets": [
+            "badge.error",
+            "badge.locked",
+            "badge.pending",
+            "icon.check",
+            "icon.clock",
+            "icon.loading",
+            "icon.user",
+            "icon.warning",
+            "surface.toast"
+          ],
+          "value": "Текст по фактическому LeaderboardRoundStatus; для гостя — Войти с Яндекс ID, для восстановления — Повторить подключение"
+        }
+      ],
+      "preview": "previews/07-ranking-states.png"
+    },
+    {
+      "id": "achievement",
+      "title": "Карточка достижения",
+      "states": [
+        "есть подтверждённое место",
+        "место не подтверждено"
+      ],
+      "assets": [
+        "decor.specimen-orbits",
+        "icon.flag",
+        "icon.ranking",
+        "icon.vortex",
+        "results.achievement-paper",
+        "results.card-footer",
+        "skin.gold",
+        "skin.lord",
+        "skin.obodok",
+        "skin.scrag",
+        "skin.white",
+        "surface.hero"
+      ],
+      "bindings": [
+        {
+          "slot": "Полотно",
+          "assets": [
+            "decor.specimen-orbits",
+            "icon.vortex",
+            "results.achievement-paper",
+            "surface.hero"
+          ],
+          "value": "AchievementCardVisual, шаблон 1080×1350"
+        },
+        {
+          "slot": "Внешность",
+          "assets": [
+            "skin.gold",
+            "skin.lord",
+            "skin.obodok",
+            "skin.scrag",
+            "skin.white"
+          ],
+          "value": "Скин участника именно этого раунда"
+        },
+        {
+          "slot": "Результат",
+          "assets": [
+            "icon.flag",
+            "icon.ranking",
+            "results.card-footer"
+          ],
+          "value": "Название скина, процент, карта, режим, подтверждённое место либо фраза роста, URL с актуальным appID"
+        }
+      ],
+      "preview": "previews/08-achievement.png"
+    },
+    {
+      "id": "share",
+      "title": "Отправка и сохранение карточки",
+      "states": [
+        "готова",
+        "подготовка картинки",
+        "отправка",
+        "отмена",
+        "сохранено",
+        "буфер обмена",
+        "ручная ссылка",
+        "функция недоступна"
+      ],
+      "assets": [
+        "backdrop.modal-dim",
+        "backdrop.pattern-tall",
+        "backdrop.pattern-wide",
+        "badge.error",
+        "badge.pending",
+        "button.icon.disabled",
+        "button.icon.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.primary.disabled",
+        "button.primary.focus",
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.secondary.disabled",
+        "button.secondary.focus",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.selected",
+        "decor.accent-stroke",
+        "decor.specimen-orbits",
+        "icon.back",
+        "icon.check",
+        "icon.close",
+        "icon.copy",
+        "icon.download",
+        "icon.flag",
+        "icon.info",
+        "icon.link",
+        "icon.ranking",
+        "icon.share",
+        "icon.vortex",
+        "icon.warning",
+        "results.achievement-paper",
+        "results.card-footer",
+        "skin.gold",
+        "skin.lord",
+        "skin.obodok",
+        "skin.scrag",
+        "skin.white",
+        "surface.hero",
+        "surface.toast"
+      ],
+      "bindings": [
+        {
+          "slot": "Полотно",
+          "assets": [
+            "decor.specimen-orbits",
+            "icon.vortex",
+            "results.achievement-paper",
+            "surface.hero"
+          ],
+          "value": "AchievementCardVisual, шаблон 1080×1350"
+        },
+        {
+          "slot": "Внешность",
+          "assets": [
+            "skin.gold",
+            "skin.lord",
+            "skin.obodok",
+            "skin.scrag",
+            "skin.white"
+          ],
+          "value": "Скин участника именно этого раунда"
+        },
+        {
+          "slot": "Результат",
+          "assets": [
+            "icon.flag",
+            "icon.ranking",
+            "results.card-footer"
+          ],
+          "value": "Название скина, процент, карта, режим, подтверждённое место либо фраза роста, URL с актуальным appID"
+        },
+        {
+          "slot": "Окно",
+          "assets": [
+            "backdrop.modal-dim",
+            "backdrop.pattern-tall",
+            "backdrop.pattern-wide",
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "decor.accent-stroke",
+            "icon.back",
+            "icon.close",
+            "icon.vortex"
+          ],
+          "value": "WebGL: VodovorotAchievement.jslib; нативный просмотр: AchievementCard"
+        },
+        {
+          "slot": "Команды",
+          "assets": [
+            "button.icon.disabled",
+            "button.icon.focus",
+            "button.icon.normal",
+            "button.icon.pressed",
+            "button.primary.disabled",
+            "button.primary.focus",
+            "button.primary.normal",
+            "button.primary.pressed",
+            "button.secondary.disabled",
+            "button.secondary.focus",
+            "button.secondary.normal",
+            "button.secondary.pressed",
+            "button.secondary.selected",
+            "icon.close",
+            "icon.copy",
+            "icon.download",
+            "icon.link",
+            "icon.share"
+          ],
+          "value": "Отправить другу, Сохранить PNG, Скопировать ссылку, Закрыть по возможностям хоста"
+        },
+        {
+          "slot": "Состояние",
+          "assets": [
+            "badge.error",
+            "badge.pending",
+            "icon.check",
+            "icon.info",
+            "icon.warning",
+            "surface.toast"
+          ],
+          "value": "Текст из реального результата Web Share, скачивания и Clipboard"
+        }
+      ],
+      "preview": "previews/18-share.png"
+    },
+    {
+      "id": "shared-input",
+      "title": "Общие элементы выбора, фокуса, навигации",
+      "states": [
+        "обычно",
+        "нажатие",
+        "фокус",
+        "выбран",
+        "недоступно"
+      ],
+      "assets": [
+        "badge.light",
+        "control.focus-ring",
+        "decor.accent-stroke",
+        "decor.halftone-tile",
+        "decor.speed-lines",
+        "icon.aim",
+        "icon.card",
+        "icon.castle",
+        "icon.city",
+        "icon.coins",
+        "icon.medal",
+        "icon.skull",
+        "icon.team",
+        "icon.tree",
+        "surface.photo"
+      ],
+      "bindings": [
+        {
+          "slot": "Основа / декор",
+          "assets": [
+            "badge.light",
+            "control.focus-ring",
+            "decor.accent-stroke",
+            "decor.halftone-tile",
+            "decor.speed-lines",
+            "surface.photo"
+          ],
+          "value": "Увеличение области действия и контрастный фокус по типу ввода"
+        },
+        {
+          "slot": "Семантические знаки",
+          "assets": [
+            "icon.aim",
+            "icon.card",
+            "icon.castle",
+            "icon.city",
+            "icon.coins",
+            "icon.medal",
+            "icon.skull",
+            "icon.team",
+            "icon.tree"
+          ],
+          "value": "Общий словарь пиктограмм для локализуемых кнопок и оригинальных экранов"
+        }
+      ]
+    }
+  ],
+  "layouts": {
+    "unit": "Координаты сверху слева в логических единицах; rect = [x,y,width,height]. Соблюдать safeArea целевого устройства.",
+    "decisions": [
+      {
+        "id": "menu-composition",
+        "recommended": "poster-left",
+        "canvas": [
+          1280,
+          720
+        ],
+        "variants": {
+          "poster-left": "previews/01-menu.png",
+          "controls-left": "previews/alternatives/menu-controls-left.png"
+        },
+        "rects": {
+          "poster": [
+            0,
+            0,
+            745,
+            720
+          ],
+          "nickname": [
+            798,
+            54,
+            386,
+            57
+          ],
+          "settings": [
+            1191,
+            54,
+            58,
+            57
+          ],
+          "level": [
+            798,
+            126,
+            253,
+            68
+          ],
+          "wallet": [
+            1057,
+            126,
+            192,
+            68
+          ],
+          "map": [
+            798,
+            232,
+            220,
+            95
+          ],
+          "mode": [
+            1029,
+            232,
+            220,
+            95
+          ],
+          "play": [
+            798,
+            346,
+            451,
+            81
+          ],
+          "skins": [
+            798,
+            467,
+            451,
+            59
+          ],
+          "progress": [
+            798,
+            540,
+            220,
+            58
+          ],
+          "leaders": [
+            1029,
+            540,
+            220,
+            58
+          ]
+        }
+      },
+      {
+        "id": "portrait-handedness",
+        "recommended": "boost-right",
+        "canvas": [
+          390,
+          844
+        ],
+        "variants": {
+          "boost-right": "previews/02-hud-portrait.png",
+          "boost-left": "previews/alternatives/hud-boost-left.png"
+        },
+        "rects": {
+          "captured": [
+            14,
+            19,
+            103,
+            53
+          ],
+          "time": [
+            129.5,
+            19,
+            131,
+            53
+          ],
+          "size": [
+            90.5,
+            74,
+            209,
+            33
+          ],
+          "settings": [
+            331,
+            19,
+            45,
+            45
+          ],
+          "activeJoystick": [
+            14,
+            697,
+            116,
+            116
+          ],
+          "boost": [
+            293,
+            730,
+            83,
+            83
+          ]
+        },
+        "note": "Показывается фаза активного виртуального джойстика. Положение сенсорной зоны сопоставляется со штатной схемой ввода при интеграции."
+      },
+      {
+        "id": "result-reading-order",
+        "recommended": "capture-first",
+        "canvas": [
+          1280,
+          720
+        ],
+        "variants": {
+          "capture-first": "previews/03-results.png",
+          "rewards-first": "previews/alternatives/result-rewards-first.png"
+        },
+        "rects": {
+          "dialog": [
+            109,
+            75,
+            1062,
+            573
+          ],
+          "capturedSticker": [
+            147,
+            299,
+            443,
+            119
+          ],
+          "rewards": [
+            635,
+            248,
+            478,
+            175
+          ],
+          "ad": [
+            635,
+            474,
+            478,
+            48
+          ],
+          "continue": [
+            635,
+            563,
+            478,
+            60
+          ]
+        }
+      }
+    ],
+    "response": {
+      "phoneMenu": {
+        "canvas": [
+          390,
+          844
+        ],
+        "preview": "previews/21-menu-portrait.png",
+        "anchors": "афиша сверху, настройки рядом с ником, выбор карты и режима над Играть, нижние кнопки на безопасном расстоянии от системных жестов"
+      },
+      "desktopHud": {
+        "canvas": [
+          1280,
+          720
+        ],
+        "preview": "previews/04-hud-wide.png",
+        "anchors": "захват слева, время и рост по центру, настройки справа, ускорение справа снизу"
+      },
+      "achievementCard": {
+        "canvas": [
+          1080,
+          1350
+        ],
+        "preview": "previews/08-achievement.png",
+        "anchors": "фиксированное отношение 4:5; портрет, фон и все надписи самостоятельны"
+      }
+    }
+  },
+  "catalogs": [
+    {
+      "title": "Кнопки и переключатели",
+      "file": "previews/catalog/01-buttons.png",
+      "assets": [
+        "button.primary.normal",
+        "button.primary.pressed",
+        "button.primary.focus",
+        "button.primary.disabled",
+        "button.secondary.normal",
+        "button.secondary.pressed",
+        "button.secondary.focus",
+        "button.secondary.selected",
+        "button.secondary.disabled",
+        "button.aqua.normal",
+        "button.aqua.pressed",
+        "button.aqua.disabled",
+        "button.danger.normal",
+        "button.danger.pressed",
+        "button.danger.focus",
+        "button.icon.normal",
+        "button.icon.pressed",
+        "button.icon.focus",
+        "button.icon.disabled",
+        "control.tab.normal",
+        "control.tab.selected",
+        "control.tab.pressed",
+        "control.tab.disabled",
+        "control.field.normal",
+        "control.field.focus",
+        "control.swipe-hint",
+        "control.scroll-thumb",
+        "control.scroll-track",
+        "control.focus-ring"
+      ]
+    },
+    {
+      "title": "Панели и состояния",
+      "file": "previews/catalog/02-panels.png",
+      "assets": [
+        "surface.panel",
+        "surface.dialog",
+        "surface.inset",
+        "surface.map.normal",
+        "surface.map.selected",
+        "surface.map.pressed",
+        "surface.map.disabled",
+        "surface.item.normal",
+        "surface.item.selected",
+        "surface.item.pressed",
+        "surface.item.disabled",
+        "surface.row.normal",
+        "surface.row.selected",
+        "surface.hero",
+        "surface.tip",
+        "surface.photo",
+        "surface.toast",
+        "meter.thumb",
+        "meter.thumb-pressed",
+        "meter.step-on",
+        "meter.step-off",
+        "meter.track",
+        "meter.fill",
+        "meter.fill-aqua",
+        "meter.fill-muted",
+        "badge.equipped",
+        "badge.selected",
+        "badge.pending",
+        "badge.locked",
+        "badge.error",
+        "badge.simulation",
+        "badge.light"
+      ]
+    },
+    {
+      "title": "Раунд и обучение",
+      "file": "previews/catalog/03-hud.png",
+      "assets": [
+        "hud.score",
+        "hud.time",
+        "hud.growth",
+        "hud.goal",
+        "hud.key",
+        "hud.name",
+        "hud.tooltip",
+        "hud.boostwide",
+        "hud.joystick-base",
+        "hud.joystick-thumb",
+        "hud.boost-base",
+        "hud.boost-held",
+        "hud.edible-corners",
+        "tutorial.focus-corners",
+        "hud.growth-ring",
+        "hud.growth-ring-track",
+        "hud.goal-pointer",
+        "tutorial.leader-line",
+        "results.goal-flare",
+        "results.score-sticker",
+        "results.rank-card",
+        "results.reward-row",
+        "results.card-footer",
+        "results.achievement-paper",
+        "results.medal-gold",
+        "results.medal-silver",
+        "results.medal-bronze",
+        "hud.points-flash"
+      ]
+    },
+    {
+      "title": "Карты и предметы",
+      "file": "previews/catalog/04-map-art.png",
+      "assets": [
+        "map.city",
+        "map.garden",
+        "map.castle",
+        "commerce.platform-token",
+        "mode.clean",
+        "mode.boss",
+        "mode.hunt",
+        "mode.team",
+        "skin.obodok",
+        "skin.white",
+        "skin.gold",
+        "skin.scrag",
+        "skin.lord",
+        "commerce.gems-pair",
+        "commerce.gems-hand",
+        "commerce.gems-bag",
+        "commerce.gems-barrel",
+        "commerce.gems-chest",
+        "locale.ru",
+        "locale.en",
+        "brand.title-ru",
+        "brand.title-en",
+        "brand.studio"
+      ]
+    },
+    {
+      "title": "Фоны и декор",
+      "file": "previews/catalog/05-backdrops.png",
+      "assets": [
+        "backdrop.menu-art",
+        "backdrop.pattern-wide",
+        "backdrop.pattern-tall",
+        "decor.halftone-tile",
+        "decor.zigzag",
+        "decor.speed-lines",
+        "decor.accent-stroke",
+        "backdrop.menu-fade",
+        "backdrop.modal-dim",
+        "decor.specimen-orbits"
+      ]
+    },
+    {
+      "title": "Пиктограммы",
+      "file": "previews/catalog/06-icons-1.png",
+      "assets": [
+        "icon.vortex",
+        "icon.map",
+        "icon.modes",
+        "icon.skin",
+        "icon.ranking",
+        "icon.progress",
+        "icon.settings",
+        "icon.gem",
+        "icon.coin",
+        "icon.coins",
+        "icon.play",
+        "icon.back",
+        "icon.forward",
+        "icon.next",
+        "icon.close",
+        "icon.check",
+        "icon.lock",
+        "icon.sound",
+        "icon.mute",
+        "icon.music",
+        "icon.flag",
+        "icon.bolt",
+        "icon.clock",
+        "icon.user",
+        "icon.edit",
+        "icon.share",
+        "icon.copy",
+        "icon.download",
+        "icon.card",
+        "icon.swap",
+        "icon.ad",
+        "icon.target",
+        "icon.key",
+        "icon.mouse",
+        "icon.stick"
+      ]
+    },
+    {
+      "title": "Пиктограммы",
+      "file": "previews/catalog/06-icons-2.png",
+      "assets": [
+        "icon.pause",
+        "icon.warning",
+        "icon.city",
+        "icon.tree",
+        "icon.castle",
+        "icon.aim",
+        "icon.team",
+        "icon.skull",
+        "icon.xp",
+        "icon.plus",
+        "icon.medal",
+        "icon.lang",
+        "icon.loading",
+        "icon.info",
+        "icon.network",
+        "icon.link",
+        "icon.light",
+        "icon.hp"
+      ]
+    }
+  ],
+  "labels": "labels.ru-en.json",
+  "palette": {
+    "background": "#473398",
+    "panel": "#473979",
+    "ink": "#fff3d3",
+    "ink-dark": "#2b1956",
+    "secondary-text": "#d5cbf9",
+    "action": "#ffdd3c",
+    "selection": "#62ecd6",
+    "attention": "#ff88c0"
+  },
+  "import": {
+    "textureType": "Sprite (2D and UI)",
+    "spriteMode": "Single",
+    "meshType": "Full Rect",
+    "sourceDensity2x": {
+      "spritePixelsPerUnit": 200,
+      "canvasReferencePixelsPerUnit": 100,
+      "applies": "Кнопки, глифы, панели и малые компоненты с оптическим размером вдвое меньше растра."
+    },
+    "fullSizeArtwork": "Подбирать RectTransform под слот, Preserve Aspect; фоны карты и афиши — cover с осознанным кадрированием.",
+    "filterMode": "Bilinear",
+    "mipMaps": false,
+    "alphaIsTransparency": "Включать для PNG с alpha=true.",
+    "wrapMode": "Clamp; Repeat для decor.halftone-tile",
+    "borderOrder": [
+      "left",
+      "bottom",
+      "right",
+      "top"
+    ],
+    "borderUnit": "пиксели исходного PNG",
+    "imageType": "usage=sliced → Image.Type.Sliced; radial-fill → Filled / Radial360 по прогрессу мира",
+    "icons": "color=tint-white — альфа-маска; назначить RGB свойством Image.color в соответствии с фоном.",
+    "runtimeText": "Динамические значения и локализуемые подписи отдельными Text/TMP/Text UI. brand.title-ru и brand.title-en — альтернативные логотипы."
+  },
+  "project_sources": {
+    "menu": "Assets/Scripts/MainMenuController.cs",
+    "maps": [
+      "Assets/Images/Map1.png",
+      "Assets/Images/Map2.png",
+      "Assets/Images/map3.png"
+    ],
+    "modes": "Assets/Scripts/ModeManager.cs",
+    "skins": "Assets/Resources/Stage3/SkinVisualCatalog.asset",
+    "skin-purchases": "Assets/Scripts/HorizontalLayout3D.cs",
+    "comparison": "Assets/Scripts/RoundExperience/SkinComparisonView.cs",
+    "skin-render": "Assets/Scripts/Stage3/SkinPortraitRenderer.cs",
+    "portrait-frames": "Все пять исходных Unity-портретов 1024×1024. Прозрачная preview-сцена, WorldSpace Canvas отключён только на временном экземпляре. Общая обрезка [251,20,763,820] сохраняет масштаб и базовую линию.",
+    "economy": "Assets/GameData/RoundExperienceSettings.asset",
+    "game": "Assets/Scripts/GamingManager.cs",
+    "hud": "Assets/Scripts/RoundExperience/RoundHudView.cs",
+    "goals": "Assets/Scripts/RoundExperience/LateRoundGoals.cs",
+    "feedback": "Assets/Scripts/RoundExperience/TooLargeTargetFeedback.cs",
+    "tutorial": "Assets/Scripts/TutorialController.cs",
+    "round-results": "Assets/Scripts/EndGameController.cs",
+    "rank": "Assets/Scripts/Stage2/LeaderboardRoundPanel.cs",
+    "card": "Assets/Scripts/Stage3/AchievementCardVisual.cs",
+    "web-share": "Assets/Plugins/WebGL/VodovorotAchievement.jslib",
+    "template": "Assets/WebGLTemplates/YandexGames/index.html",
+    "studio": "Assets/WebGLTemplates/YandexGames/Images/logo.png",
+    "art": "Ранее выбранная иллюстрация меню включена в assets/backdrop/menu-art.png. Наборы бриллиантов — пять новых иллюстраций ImageGen на основе этого оформления и игровых категорий. Полные промпты в PNG-метаданных соответствующих файлов."
+  },
+  "referenceData": "Числа на макетах — примеры существующих состояний. Стоимость, награды, видимость действий и результат операций определяют игровые контроллеры и SDK."
+}

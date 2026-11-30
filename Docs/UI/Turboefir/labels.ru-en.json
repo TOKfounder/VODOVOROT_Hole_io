@@ -1,0 +1,502 @@
+{
+  "menu": {
+    "title": {
+      "ru": "ВОДОВОРОТ Дыра.ио",
+      "en": "WHIRLPOOL Hole"
+    },
+    "nickname": {
+      "ru": "Введите ваш ник",
+      "en": "Enter your nickname"
+    },
+    "level": {
+      "ru": "Уровень",
+      "en": "Level"
+    },
+    "skins": {
+      "ru": "Магазин скинов",
+      "en": "Skin Store"
+    },
+    "maps": {
+      "ru": "Карты",
+      "en": "Maps"
+    },
+    "modes": {
+      "ru": "Режимы",
+      "en": "Modes"
+    },
+    "play": {
+      "ru": "Играть",
+      "en": "Play"
+    },
+    "leaders": {
+      "ru": "Лидеры",
+      "en": "Leaders"
+    },
+    "progress": {
+      "ru": "Прогресс",
+      "en": "Progress"
+    },
+    "settings": {
+      "ru": "Настройки",
+      "en": "Settings"
+    }
+  },
+  "common": {
+    "back": {
+      "ru": "Назад",
+      "en": "Back"
+    },
+    "close": {
+      "ru": "Закрыть",
+      "en": "Close"
+    },
+    "selected": {
+      "ru": "Выбрано",
+      "en": "Selected"
+    },
+    "equipped": {
+      "ru": "Надето",
+      "en": "Equipped"
+    },
+    "equip": {
+      "ru": "Надеть",
+      "en": "Equip"
+    },
+    "select": {
+      "ru": "Выбрать",
+      "en": "Select"
+    },
+    "next": {
+      "ru": "Далее",
+      "en": "Next"
+    },
+    "skip": {
+      "ru": "Пропустить",
+      "en": "Skip"
+    },
+    "continue": {
+      "ru": "Продолжить",
+      "en": "Continue"
+    },
+    "ready": {
+      "ru": "Готово",
+      "en": "Ready"
+    },
+    "loading": {
+      "ru": "Загрузка",
+      "en": "Loading"
+    }
+  },
+  "maps": {
+    "heading": {
+      "ru": "Доступные локации",
+      "en": "Available Locations"
+    },
+    "city": {
+      "ru": "Городской Вайб",
+      "en": "City Vibe"
+    },
+    "garden": {
+      "ru": "Садовый Парк",
+      "en": "Garden Park"
+    },
+    "castle": {
+      "ru": "Средневековый Вайб",
+      "en": "Medieval Vibe"
+    },
+    "future": {
+      "ru": "Новые карты скоро…",
+      "en": "New maps coming soon…"
+    }
+  },
+  "modes": {
+    "heading": {
+      "ru": "Доступные режимы",
+      "en": "Available Modes"
+    },
+    "clean": {
+      "ru": "Тотальная Зачистка",
+      "en": "Total Cleaning"
+    },
+    "cleanGoal": {
+      "ru": "Поглоти максимум объектов за {time}",
+      "en": "Absorb as much as you can in {time}"
+    },
+    "boss": {
+      "ru": "Босс Туалетов",
+      "en": "The Toilet Boss"
+    },
+    "hunt": {
+      "ru": "Охота",
+      "en": "Hunting"
+    },
+    "team": {
+      "ru": "Командный",
+      "en": "Teamwork"
+    },
+    "future": {
+      "ru": "Скоро в игре",
+      "en": "Coming soon in the game"
+    }
+  },
+  "skins": {
+    "obodok": {
+      "ru": "Красный Тазик",
+      "en": "Red basin"
+    },
+    "white": {
+      "ru": "Белый Друг",
+      "en": "White Friend"
+    },
+    "gold": {
+      "ru": "Золотой унитаз",
+      "en": "Golden bowl"
+    },
+    "scrag": {
+      "ru": "Трон Кощея",
+      "en": "Scrag's Throne"
+    },
+    "lord": {
+      "ru": "Туалет Бога",
+      "en": "God's Toilet"
+    },
+    "description": {
+      "ru": "Описание",
+      "en": "Description"
+    },
+    "features": {
+      "ru": "Особенности",
+      "en": "Features"
+    },
+    "compare": {
+      "ru": "Сравнить с надетым",
+      "en": "Compare with equipped"
+    },
+    "heading": {
+      "ru": "Сравнение скинов",
+      "en": "Compare skins"
+    },
+    "return": {
+      "ru": "В магазин",
+      "en": "Back to shop"
+    },
+    "cosmetic": {
+      "ru": "Меняется внешний вид. Скорость и рост одинаковые.",
+      "en": "Appearance changes. Speed and growth stay the same."
+    },
+    "obodokDetails": {
+      "ru": "Красный корпус и синяя спираль.",
+      "en": "Red body and a blue spiral."
+    },
+    "whiteDetails": {
+      "ru": "Светлый корпус без узора и синяя спираль.",
+      "en": "Plain pale body and a blue spiral."
+    },
+    "goldDetails": {
+      "ru": "Яркий жёлтый корпус и синяя спираль.",
+      "en": "Bright yellow body and a blue spiral."
+    },
+    "scragDetails": {
+      "ru": "Тёмный полосатый узор и синяя спираль.",
+      "en": "Dark striped pattern and a blue spiral."
+    },
+    "lordDetails": {
+      "ru": "Золотистые полосы и синяя спираль.",
+      "en": "Golden stripes and a blue spiral."
+    }
+  },
+  "currency": {
+    "heading": {
+      "ru": "Магазин валюты",
+      "en": "Currency Store"
+    },
+    "balance": {
+      "ru": "Баланс",
+      "en": "Balance"
+    },
+    "pair": {
+      "ru": "Пара бриллиантов",
+      "en": "Couple diamonds"
+    },
+    "hand": {
+      "ru": "Горсть бриллиантов",
+      "en": "Bunch diamonds"
+    },
+    "bag": {
+      "ru": "Мешок бриллиантов",
+      "en": "Bag diamonds"
+    },
+    "barrel": {
+      "ru": "Бочка бриллиантов",
+      "en": "Barrel diamonds"
+    },
+    "chest": {
+      "ru": "Сундук бриллиантов",
+      "en": "Chest diamonds"
+    },
+    "exchange": {
+      "ru": "Обменять",
+      "en": "Exchange"
+    },
+    "ratio": {
+      "ru": "1 бриллиант = 5 монет",
+      "en": "1 diamond = 5 coins"
+    },
+    "adsRemaining": {
+      "ru": "{count} рекл.",
+      "en": "{count} ad"
+    }
+  },
+  "settings": {
+    "heading": {
+      "ru": "Настройки",
+      "en": "Settings"
+    },
+    "language": {
+      "ru": "Язык",
+      "en": "Language"
+    },
+    "sounds": {
+      "ru": "Звуки",
+      "en": "Sounds"
+    },
+    "music": {
+      "ru": "Музыка",
+      "en": "Music"
+    },
+    "end": {
+      "ru": "Завершить игру",
+      "en": "End the game"
+    }
+  },
+  "hud": {
+    "score": {
+      "ru": "Поглощено",
+      "en": "Absorbed"
+    },
+    "growth": {
+      "ru": "Размер {size} · До роста: {remaining}",
+      "en": "Size {size} · Next size: {remaining}"
+    },
+    "maximum": {
+      "ru": "Размер {size} · Максимум!",
+      "en": "Size {size} · Maximum!"
+    },
+    "needsSize": {
+      "ru": "Нужен размер {size}",
+      "en": "Requires size {size}"
+    },
+    "boost": {
+      "ru": "Буст скорости",
+      "en": "Speed Boost"
+    },
+    "sideGoal": {
+      "ru": "Доп. цель · {name}  {count}/{total}",
+      "en": "Side goal · {name}  {count}/{total}"
+    },
+    "account": {
+      "ru": "До уровня {level}: {xp} опыта",
+      "en": "{xp} XP to level {level}"
+    },
+    "legend": {
+      "ru": "Легенда",
+      "en": "Legend"
+    }
+  },
+  "tutorial": {
+    "desktop": {
+      "ru": "Двигайся WASD или стрелками. Можно удерживать мышь и тянуть в нужную сторону.",
+      "en": "Move with WASD or arrow keys. You can also hold and drag the mouse."
+    },
+    "mobile": {
+      "ru": "Двигай джойстиком, чтобы управлять своей дырой",
+      "en": "Move the joystick to control your hole"
+    },
+    "eat": {
+      "ru": "Предметы с зелёными уголками уже можно поглотить. Ешь их и расти!",
+      "en": "Green brackets mark objects you can absorb. Eat them to grow!"
+    },
+    "progress": {
+      "ru": "Следи за прогрессом — поглоти как можно больше!",
+      "en": "Watch your progress — absorb as much as you can!"
+    },
+    "boost": {
+      "ru": "Удерживай буст для ускорения! На ПК — клавиша Shift",
+      "en": "Hold boost for a speed rush! On PC — press Shift"
+    },
+    "settings": {
+      "ru": "В настройках ты можешь регулировать звук и досрочно завершить игру",
+      "en": "In settings you can adjust sound and end the game early"
+    }
+  },
+  "results": {
+    "heading": {
+      "ru": "Итог",
+      "en": "Result"
+    },
+    "natural": {
+      "ru": "Раунд завершён",
+      "en": "Round complete"
+    },
+    "early": {
+      "ru": "Завершено досрочно",
+      "en": "Ended early"
+    },
+    "xp": {
+      "ru": "Опыт",
+      "en": "Experience"
+    },
+    "coins": {
+      "ru": "Монеты",
+      "en": "Coins"
+    },
+    "diamonds": {
+      "ru": "Бриллианты",
+      "en": "Brilliants"
+    },
+    "ad": {
+      "ru": "×3 Монеты · короткая реклама",
+      "en": "×3 Coins · short ad"
+    },
+    "ranking": {
+      "ru": "Рейтинг",
+      "en": "Ranking"
+    },
+    "share": {
+      "ru": "Поделиться",
+      "en": "Share"
+    }
+  },
+  "ranking": {
+    "leaders": {
+      "ru": "Легенды",
+      "en": "Legends"
+    },
+    "heading": {
+      "ru": "Рейтинг",
+      "en": "Ranking"
+    },
+    "location": {
+      "ru": "Ваше место",
+      "en": "Your rank"
+    },
+    "others": {
+      "ru": "Рядом с вами",
+      "en": "Near you"
+    },
+    "self": {
+      "ru": "Вы",
+      "en": "You"
+    },
+    "return": {
+      "ru": "К результатам",
+      "en": "Back to results"
+    },
+    "profile": {
+      "ru": "Загружаем ваш профиль…",
+      "en": "Loading your profile…"
+    },
+    "checking": {
+      "ru": "Проверяем результат раунда…",
+      "en": "Checking your round result…"
+    },
+    "auth": {
+      "ru": "Подключаем профиль…",
+      "en": "Connecting your profile…"
+    },
+    "guest": {
+      "ru": "Войдите, чтобы увидеть своё место и сохранять прогресс в облаке.",
+      "en": "Sign in to see your rank and save progress to the cloud."
+    },
+    "guestGoal": {
+      "ru": "Можно играть и без входа.",
+      "en": "You can also play as a guest."
+    },
+    "signIn": {
+      "ru": "Войти с Яндекс ID",
+      "en": "Sign in with Yandex ID"
+    },
+    "pending": {
+      "ru": "Результат ещё обрабатывается. Место обновится позже.",
+      "en": "Your result is still processing. Your rank will update later."
+    },
+    "unavailable": {
+      "ru": "Рейтинг временно недоступен. Можно продолжать играть.",
+      "en": "The leaderboard is unavailable. You can keep playing."
+    },
+    "profileUnavailable": {
+      "ru": "Профиль пока недоступен. Попробуйте подключиться ещё раз.",
+      "en": "Your profile is unavailable. Try connecting again."
+    },
+    "retry": {
+      "ru": "Повторить подключение",
+      "en": "Reconnect"
+    },
+    "retryLater": {
+      "ru": "Повторить через {seconds} с",
+      "en": "Retry in {seconds}s"
+    },
+    "improved": {
+      "ru": "Вы поднялись в рейтинге!",
+      "en": "You moved up the ranking!"
+    },
+    "confirmed": {
+      "ru": "Ваше место подтверждено",
+      "en": "Your rank is confirmed"
+    },
+    "rankGoal": {
+      "ru": "До места #{place}: ещё {xp} опыта",
+      "en": "{xp} XP to reach #{place}"
+    },
+    "bonus": {
+      "ru": "+{coins} монет за новый рекорд",
+      "en": "+{coins} coins for a new best"
+    },
+    "simulation": {
+      "ru": "Симуляция",
+      "en": "Simulation"
+    }
+  },
+  "card": {
+    "heading": {
+      "ru": "Моё достижение",
+      "en": "My achievement"
+    },
+    "rank": {
+      "ru": "Место в рейтинге: #{place}",
+      "en": "Global rank: #{place}"
+    },
+    "unranked": {
+      "ru": "Расту с каждой игрой!",
+      "en": "Growing with every game!"
+    },
+    "share": {
+      "ru": "Отправить другу",
+      "en": "Share"
+    },
+    "save": {
+      "ru": "Сохранить PNG",
+      "en": "Save PNG"
+    },
+    "copy": {
+      "ru": "Скопировать ссылку",
+      "en": "Copy link"
+    },
+    "copied": {
+      "ru": "Ссылка скопирована",
+      "en": "Link copied"
+    },
+    "manual": {
+      "ru": "Скопируйте выделенную ссылку вручную.",
+      "en": "Copy the selected link manually."
+    },
+    "unavailable": {
+      "ru": "Отправка здесь недоступна. Сохраните карточку и скопируйте ссылку.",
+      "en": "Sharing is unavailable here. Save the card and copy the link."
+    },
+    "imageFailed": {
+      "ru": "Не удалось подготовить картинку. Ссылка доступна.",
+      "en": "Could not prepare the image. The link is available."
+    }
+  }
+}
