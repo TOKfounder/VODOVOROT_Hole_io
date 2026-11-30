@@ -16,6 +16,16 @@ namespace Vodovorot.RoundExperience
         private float[] distances;
         private float nextRefresh;
         private float radius = 5.5f;
+        private RoundOpening opening;
+        private readonly WorldTargetSight sight = new WorldTargetSight();
+
+        public static void PositionMarker(Transform marker, FallingObject item)
+        {
+            Bounds bounds = item.rend.bounds;
+            marker.position = new Vector3(bounds.center.x, bounds.min.y + .055f, bounds.center.z);
+            marker.localScale = new Vector3(Mathf.Clamp(bounds.size.x + .24f, .4f, 6f), 1f,
+                Mathf.Clamp(bounds.size.z + .24f, .4f, 6f));
+        }
 
         public float Radius
         {
@@ -28,6 +38,7 @@ namespace Vodovorot.RoundExperience
 
         private void Awake()
         {
+            opening = FindAnyObjectByType<RoundOpening>();
             targets = new FallingObject[markers.Length];
             distances = new float[markers.Length];
             if (settings != null)
@@ -50,14 +61,11 @@ namespace Vodovorot.RoundExperience
             for (int i = 0; i < markers.Length; i++)
             {
                 FallingObject item = targets[i];
-                bool visible = Eligible(item);
+                bool visible = Eligible(item) && (!game.PracticeActive || i == 0);
                 markers[i].gameObject.SetActive(visible);
                 if (!visible)
                     continue;
-                Bounds bounds = item.rend.bounds;
-                markers[i].position = new Vector3(bounds.center.x, bounds.min.y + .025f, bounds.center.z);
-                markers[i].localScale = new Vector3(Mathf.Clamp(bounds.size.x + .24f, .4f, 6f), 1f,
-                    Mathf.Clamp(bounds.size.z + .24f, .4f, 6f));
+                PositionMarker(markers[i], item);
                 VisibleCount++;
             }
         }
@@ -69,12 +77,25 @@ namespace Vodovorot.RoundExperience
                 targets[i] = null;
                 distances[i] = float.PositiveInfinity;
             }
+            if (game.PracticeActive && opening != null)
+            {
+                foreach (FallingObject candidate in opening.PracticeTargets)
+                {
+                    if (!Eligible(candidate) || !sight.Clear(viewCamera.transform.position, candidate.rend.bounds.center,
+                        player, candidate))
+                        continue;
+
+                    targets[0] = candidate;
+                    return;
+                }
+            }
             int count = Physics.OverlapSphereNonAlloc(player.transform.position, radius, overlaps, targetLayers,
                 QueryTriggerInteraction.Ignore);
             for (int index = 0; index < count; index++)
             {
                 FallingObject item = overlaps[index].GetComponentInParent<FallingObject>();
-                if (!Eligible(item))
+                if (!Eligible(item) || game.PracticeActive && !sight.Clear(viewCamera.transform.position,
+                    item.rend.bounds.center, player, item))
                     continue;
                 bool duplicate = false;
                 for (int i = 0; i < targets.Length; i++)

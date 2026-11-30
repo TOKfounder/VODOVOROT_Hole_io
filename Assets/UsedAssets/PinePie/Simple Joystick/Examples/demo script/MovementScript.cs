@@ -24,6 +24,17 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
         private bool isBoosting = false;
         private bool focused = true;
         private bool inputSuspended;
+        private bool applicationPaused;
+        private Vector2Int viewport;
+        private Rect safeArea;
+        public float BaseSpeed
+        {
+            get
+            {
+                int level = playerHole != null ? playerHole.currentLevel : 0;
+                return .5f * levelSpeeds[Mathf.Clamp(level, 0, levelSpeeds.Length - 1)];
+            }
+        }
 
         private BlackHoleController playerHole;   // ссылка на нашу дыру игрока
         public Vector3 IntentDirection { get; private set; }
@@ -42,15 +53,16 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
             if (playerHole == null)
                 Debug.LogError("MovementScript: Не найден BlackHoleController на родителе!");
 
-            // Регистрируемся в GamingManager (если нужно)
+            ObserveViewport();
         }
 
         void FixedUpdate()
         {
-            if (playerHole == null || gamingManager == null || !focused || YG2.nowAdsShow) return;
+            ObserveViewport();
+            if (playerHole == null || gamingManager == null || InputSuspended())
+                return;
 
             HandleBoostUI();
-            HandleInput();
             MovePlayer();
         }
 
@@ -61,16 +73,6 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
                 isBoosting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
                 boostControl?.ShowKeyboardBoost(isBoosting);
             }
-        }
-
-        private void HandleInput()
-        {
-            // Для десктопа используем Shift
-            if (YG2.envir.isDesktop)
-            {
-                isBoosting = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-            }
-            // Для мобильного буст берётся из BoostButton компонента
         }
 
         private void MovePlayer()
@@ -112,15 +114,7 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
             if (isBoosting || (boostControl != null && boostControl.isHolding))
                 boostMultiplier = 2f;
 
-            // Берём текущий уровень игрока из BlackHoleController
-            int currentLevel = playerHole.currentLevel;
-            float currentSpeed = (currentLevel < levelSpeeds.Length) ? levelSpeeds[currentLevel] : levelSpeeds[^1];
-
-            // Финальное движение
-            Vector3 newPosition = rb.position 
-                + 0.5f * boostMultiplier * movement 
-                * currentSpeed 
-                * Time.fixedDeltaTime;
+            Vector3 newPosition = rb.position + movement * (boostMultiplier * BaseSpeed * Time.fixedDeltaTime);
 
             rb.MovePosition(ClampPositionToMap(newPosition));
         }
@@ -153,19 +147,36 @@ namespace PinePie.SimpleJoystick.Examples.DemoScript
         private void OnApplicationFocus(bool hasFocus)
         {
             focused = hasFocus;
-            if (!hasFocus) ResetHeldInput();
+            ResetHeldInput();
         }
 
         private void OnApplicationPause(bool paused)
         {
-            if (paused) ResetHeldInput();
+            applicationPaused = paused;
+            ResetHeldInput();
         }
 
         private void Update()
         {
-            bool suspended = Time.timeScale <= 0f || YG2.nowAdsShow || YG2.isPauseGame;
-            if (suspended && !inputSuspended) ResetHeldInput();
+            ObserveViewport();
+            bool suspended = InputSuspended();
+            if (suspended != inputSuspended)
+                ResetHeldInput();
             inputSuspended = suspended;
+        }
+
+        private bool InputSuspended() =>
+            !focused || applicationPaused || Time.timeScale <= 0f || YG2.nowAdsShow || YG2.isPauseGame;
+
+        private void ObserveViewport()
+        {
+            var current = new Vector2Int(Screen.width, Screen.height);
+            Rect currentSafeArea = Screen.safeArea;
+            if (current == viewport && currentSafeArea == safeArea)
+                return;
+            viewport = current;
+            safeArea = currentSafeArea;
+            ResetHeldInput();
         }
 
         private void ResetHeldInput()

@@ -33,7 +33,7 @@ namespace Vodovorot.RoundExperience
         private void Refresh()
         {
             if (goalText == null || YG2.saves == null) return;
-            goalText.text = ProgressReadout.AccountGoal(YG2.saves.exp, experiencePerLevel, YG2.saves.langRu);
+            goalText.text = SkinAcquisition.NextGoal(YG2.saves, experiencePerLevel, YG2.saves.langRu);
         }
     }
 }

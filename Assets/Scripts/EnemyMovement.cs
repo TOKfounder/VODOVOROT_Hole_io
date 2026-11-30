@@ -51,6 +51,9 @@ public class EnemyMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (VodovorotGameManager.Instance?.GamingManager?.PracticeActive == true)
+            return;
+
         if (currentTarget != null)
             MoveToTarget();
         else

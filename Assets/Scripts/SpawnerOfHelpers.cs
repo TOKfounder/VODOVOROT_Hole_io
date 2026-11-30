@@ -16,6 +16,7 @@ public class SpawnerOfHelpers : MonoBehaviour
     private ObjectPool<GameObject> colonPool;
     private ObjectPool<GameObject> helperPool;
     private int helperSpawnCount;
+    private GamingManager game;
 
     private void Awake()
     {
@@ -44,11 +45,25 @@ public class SpawnerOfHelpers : MonoBehaviour
     {
         helperSpawnCount = 0;
 
-        // Предспавним колоны при старте уровня
+        game = VodovorotGameManager.Instance.GamingManager;
+        if (game.PracticeActive)
+            game.PracticeCompleted += SpawnInitialColumns;
+        else
+            SpawnInitialColumns();
+    }
+
+    private void SpawnInitialColumns()
+    {
         for (int i = 0; i < countOfColon; i++)
         {
             SpawnColon();
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (game != null)
+            game.PracticeCompleted -= SpawnInitialColumns;
     }
 
     private void SpawnColon()

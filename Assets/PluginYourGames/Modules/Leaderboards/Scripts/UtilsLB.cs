@@ -12,6 +12,8 @@ namespace YG.Utils.LB
     public class LBData
     {
         public string technoName;
+        public int requestId;
+        public bool unavailable;
         public string entries;
         public bool isDefault;
         public bool isInvertSortOrder;

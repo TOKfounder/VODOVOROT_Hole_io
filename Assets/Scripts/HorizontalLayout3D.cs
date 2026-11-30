@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using Vodovorot.Stage3;
+using Vodovorot.RoundExperience;
 using YG;
 
 public class HorizontalLayout3D : MonoBehaviour
@@ -25,9 +26,9 @@ public class HorizontalLayout3D : MonoBehaviour
     [Header("Данные скинов")]
     [SerializeField] private string[] toiletIDs = { "obodok", "white", "gold", "scrag", "lord" };
 
-    private readonly int[] necessaryLevels = { 0, 1, 4, 7, 10 };
-    private readonly int[] costsForCoins = { 0, 20, 270, 800, 2400 };
-    private readonly int[] costsForDonate = { 0, 10000, 10, 40, 100 };
+    [SerializeField] private StoreCatalog storeCatalog;
+    [SerializeField] private Button levelClaimButton, coinBuyButton;
+    [SerializeField] private Text levelRequirement, coinRequirement;
 
     // Внутренние переменные
     private float initialAngle;
@@ -137,14 +138,23 @@ public class HorizontalLayout3D : MonoBehaviour
     {
         if (VodovorotGameManager.Instance != null)
             VodovorotGameManager.Instance.HorizontalLayout3D = this;
-        YG2.onGetPayments += UpdateForChosen;
+        storeCatalog.Changed += UpdateForChosen;
+        YG2.onFocusWindowGame += RefreshCatalogOnFocus;
+        storeCatalog.Refresh();
         UpdateForChosen();
     }
 
     private void OnDisable()
     {
-        YG2.onGetPayments -= UpdateForChosen;
+        storeCatalog.Changed -= UpdateForChosen;
+        YG2.onFocusWindowGame -= RefreshCatalogOnFocus;
         purchaseMedia?.Interrupted(); currencyMedia?.Interrupted();
+    }
+
+    private void RefreshCatalogOnFocus(bool focused)
+    {
+        if (focused)
+            storeCatalog.Refresh();
     }
 
     private void OnDestroy()
@@ -187,7 +197,10 @@ public class HorizontalLayout3D : MonoBehaviour
     {
         if (!purchaseRouteConfigured || purchaseWidget == null) return;
         purchaseWidget.id = ChosenSkinId;
-        YG.Utils.Pay.Purchase product = YG2.PurchaseByID(ChosenSkinId);
+        var product = storeCatalog.Available(ChosenSkinId);
+        bool ru = YG2.saves.langRu;
+        if (costForDonateText != null)
+            costForDonateText.text = product != null ? product.price : storeCatalog.UnavailableText(ru);
         if (product != null)
         {
             // Prices and localization must refresh even while Buying is hidden.
@@ -195,7 +208,7 @@ public class HorizontalLayout3D : MonoBehaviour
             var text = purchaseWidget.textLegasy;
             if (text.title != null) text.title.text = product.title;
             if (text.description != null) text.description.text = product.description;
-            if (text.priceValue != null) text.priceValue.text = purchaseWidget.showCurrencyCode ? product.price : product.priceValue;
+            if (text.priceValue != null) text.priceValue.text = product.price;
 #if TMP_YG2
             var textMP = purchaseWidget.textMP;
             if (textMP.title != null) textMP.title.text = product.title;
@@ -209,7 +222,7 @@ public class HorizontalLayout3D : MonoBehaviour
             purchaseMedia?.Refresh(purchaseUrl);
             currencyMedia?.Refresh(product.currencyImageURL);
         }
-        if (chosenObj != 1 && YG2.saves.massiveOfObtaining[chosenObj] == 0)
+        if (chosenObj != 1 && !SkinAcquisition.Owned(YG2.saves, chosenObj))
             donateButton.interactable = product != null;
     }
 
@@ -358,48 +371,42 @@ public class HorizontalLayout3D : MonoBehaviour
             warnedMissingTextBindings = true;
             Debug.LogWarning("[SkinVisualCatalog] Existing shop price/description Text references are missing. Full models remain available; economic UI bindings need inspection.", this);
         }
-        if (YG2.saves.massiveOfObtaining[chosenObj] == 0)
+        bool ru = YG2.saves.langRu;
+        bool owned = SkinAcquisition.Owned(YG2.saves, chosenObj);
+        buttonOfBuying.SetActive(!owned);
+        buttonOfEquiping.SetActive(owned);
+        if (!owned)
         {
-            // Не куплено
-            buttonOfBuying.SetActive(true);
-            buttonOfEquiping.SetActive(false);
+            int level = SkinAcquisition.Level(chosenObj);
+            int cost = SkinAcquisition.Coins(chosenObj);
+            int gap = Mathf.Max(0, cost - YG2.saves.goldCoins);
+            bool canClaim = YG2.saves.levelOfProgress >= level;
 
-            if (necessaryLevelText != null) necessaryLevelText.text = YG2.saves.langRu
-                ? $"{necessaryLevels[chosenObj]} уровень"
-                : $"{necessaryLevels[chosenObj]} level";
+            levelClaimButton.interactable = canClaim;
+            coinBuyButton.interactable = gap == 0;
+            necessaryLevelText.text = canClaim ? (ru ? "Забрать" : "Claim")
+                : (ru ? $"Бесплатно с ур. {level}" : $"Free at Lv. {level}");
+            costForCoinsText.text = ru ? $"Купить за {cost}" : $"Buy for {cost}";
+            levelRequirement.text = canClaim ? (ru ? $"Уровень {level} достигнут" : $"Level {level} reached")
+                : (ru ? $"Достигните ур. {level}" : $"Reach Lv. {level}");
+            coinRequirement.text = gap > 0 ? (ru ? $"Не хватает {gap} мон." : $"{gap} more coins needed") : string.Empty;
 
-            if (costForCoinsText != null) costForCoinsText.text = costsForCoins[chosenObj].ToString();
-
-            // The SDK button is a child of the visible purchase option.
+            // White Friend has no platform SKU. Hide the whole authored option.
             donateButton.transform.parent.gameObject.SetActive(chosenObj != 1);
-            if (chosenObj == 1)
-            {
-                if (costForDonateText != null) costForDonateText.text = "";
-                donateButton.interactable = false;
-                currencyImage.color = new Color(1, 1, 1, 0);
-            }
-            else
-            {
-                if (costForDonateText != null) costForDonateText.text = costsForDonate[chosenObj].ToString();
-                donateButton.interactable = true;
-                currencyImage.color = Color.white;
-            }
+            currencyImage.enabled = false; // The localized price already includes the currency.
         }
         else
         {
-            // Уже куплено
-            buttonOfBuying.SetActive(false);
-            buttonOfEquiping.SetActive(true);
-
-            bool isEquipped = chosenObj == YG2.saves.equipedMaterial;
-
+            bool equipped = chosenObj == YG2.saves.equipedMaterial;
             Button equipButton = buttonOfEquiping.GetComponent<Button>();
-            Graphic equipGraphic = equipButton != null ? equipButton.targetGraphic : buttonOfEquiping.GetComponent<Image>();
-            if (equipGraphic != null) equipGraphic.color = isEquipped ? RankingVisualStyle.Load().blue : RankingVisualStyle.Load().green;
-
-            buttonOfEquiping.GetComponentInChildren<Text>().text = isEquipped 
-                ? (YG2.saves.langRu ? "Надето" : "equipped") 
-                : (YG2.saves.langRu ? "Одеть" : "equip");
+            if (equipButton != null)
+            {
+                equipButton.interactable = !equipped;
+                if (equipButton.targetGraphic != null)
+                    equipButton.targetGraphic.color = equipped ? RankingVisualStyle.Load().blue : RankingVisualStyle.Load().green;
+            }
+            buttonOfEquiping.GetComponentInChildren<Text>().text = equipped
+                ? (ru ? "Надето" : "Equipped") : (ru ? "Надеть" : "Equip");
         }
 
         if (featureText != null) featureText.text = Vodovorot.RoundExperience.SkinAppearanceText.Description(chosenObj, YG2.saves.langRu) + "\n" + Vodovorot.RoundExperience.SkinAppearanceText.CosmeticPromise(YG2.saves.langRu);
@@ -408,16 +415,19 @@ public class HorizontalLayout3D : MonoBehaviour
 
     private void BuyCurrentItem()
     {
-        YG2.BuyPayments(toiletIDs[chosenObj]);
+        if (chosenObj > 1 && storeCatalog.Available(ChosenSkinId) != null)
+            YG2.BuyPayments(toiletIDs[chosenObj]);
     }
 
     public void BuyForSomething(int id)
     {
+        if (SkinAcquisition.Owned(YG2.saves, chosenObj))
+            return;
         bool isBought = false;
 
         if (id == 1) // за уровень
         {
-            if (YG2.saves.levelOfProgress >= necessaryLevels[chosenObj])
+            if (YG2.saves.levelOfProgress >= SkinAcquisition.Level(chosenObj))
             {
                 isBought = true;
                 VodovorotGameManager.Instance.MainMenuController.dzyn.Play();
@@ -427,10 +437,10 @@ public class HorizontalLayout3D : MonoBehaviour
         }
         else if (id == 2) // за монеты
         {
-            if (YG2.saves.goldCoins >= costsForCoins[chosenObj])
+            if (YG2.saves.goldCoins >= SkinAcquisition.Coins(chosenObj))
             {
                 isBought = true;
-                YG2.saves.goldCoins -= costsForCoins[chosenObj];
+                YG2.saves.goldCoins -= SkinAcquisition.Coins(chosenObj);
                 VodovorotGameManager.Instance.MainMenuController.dzyn.Play();
             }
             else
@@ -447,12 +457,14 @@ public class HorizontalLayout3D : MonoBehaviour
             YG2.saves.massiveOfObtaining[chosenObj] = 1;
             VodovorotGameManager.Instance.SaveProgress();
             UpdateForChosen();
-            VodovorotGameManager.Instance.MainMenuController.UpdateTriggers();
+            VodovorotGameManager.Instance.MainMenuController.UpdateMainMenu();
         }
     }
 
     public void EquipMaterial()
     {
+        if (!SkinAcquisition.Owned(YG2.saves, chosenObj) || chosenObj == YG2.saves.equipedMaterial)
+            return;
         VodovorotGameManager.Instance.GameController.ChangeMain(chosenObj);
         UpdateForChosen();
     }

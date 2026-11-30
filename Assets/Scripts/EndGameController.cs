@@ -25,7 +25,12 @@ public class EndGameController : MonoBehaviour
     private int brillCount;
     [SerializeField] private Button coinBonusButton;
     [SerializeField] private Text accountGoalText;
+    [SerializeField] private Text coinBonusStatus, coinBonusSummary;
     public Text AccountGoalText => accountGoalText;
+    private enum AdResult { None, Cancelled, Failed }
+    private AdResult adResult;
+    private bool adOpened;
+    private float adDeadline;
 
     private void Awake()
     {
@@ -34,10 +39,16 @@ public class EndGameController : MonoBehaviour
         //     VodovorotGameManager.Instance.EndGameController = this;
     }
 
+    public void Replay() => VodovorotGameManager.Instance?.ReplayRound();
+
     public void ShowRewardedAdv(string rewardID)
     {
         GamingManager game = VodovorotGameManager.Instance?.GamingManager;
-        if (rewardID != "1" || YG2.nowAdsShow || game == null || !game.TryBeginCoinBonus()) return;
+        if (rewardID != "1" || YG2.nowAdsShow || YG2.isPauseGame || game == null || !game.TryBeginCoinBonus())
+            return;
+        adResult = AdResult.None;
+        adOpened = false;
+        adDeadline = Time.unscaledTime + 8f;
         RefreshCoinBonus();
         YG2.RewardedAdvShow(rewardID);
     }
@@ -166,16 +177,18 @@ public class EndGameController : MonoBehaviour
     private void OnEnable()
     {
         YG2.onRewardAdv += X3ToCoinsForRewarded;
-        YG2.onCloseRewardedAdv += FinishCoinBonusRequest;
-        YG2.onErrorRewardedAdv += FinishCoinBonusRequest;
+        YG2.onOpenRewardedAdv += OpenCoinBonusRequest;
+        YG2.onCloseRewardedAdv += CancelCoinBonusRequest;
+        YG2.onErrorRewardedAdv += FailCoinBonusRequest;
         RefreshCoinBonus();
     }
 
     private void OnDisable()
     {
         YG2.onRewardAdv -= X3ToCoinsForRewarded;
-        YG2.onCloseRewardedAdv -= FinishCoinBonusRequest;
-        YG2.onErrorRewardedAdv -= FinishCoinBonusRequest;
+        YG2.onOpenRewardedAdv -= OpenCoinBonusRequest;
+        YG2.onCloseRewardedAdv -= CancelCoinBonusRequest;
+        YG2.onErrorRewardedAdv -= FailCoinBonusRequest;
     }
 
     public void X3ToCoinsForRewarded(string id)
@@ -186,9 +199,25 @@ public class EndGameController : MonoBehaviour
         RefreshCoinBonus();
     }
 
-    private void FinishCoinBonusRequest()
+    private void Update()
     {
-        VodovorotGameManager.Instance?.GamingManager?.CancelCoinBonus();
+        var game = VodovorotGameManager.Instance?.GamingManager;
+        if (game != null && game.IsCoinBonusPending && !adOpened && Time.unscaledTime >= adDeadline)
+            FailCoinBonusRequest();
+    }
+
+    private void OpenCoinBonusRequest() => adOpened = true;
+    private void CancelCoinBonusRequest() => CompleteCoinBonusRequest(AdResult.Cancelled);
+    private void FailCoinBonusRequest() => CompleteCoinBonusRequest(AdResult.Failed);
+
+    private void CompleteCoinBonusRequest(AdResult result)
+    {
+        var game = VodovorotGameManager.Instance?.GamingManager;
+        if (game != null && game.IsCoinBonusPending)
+        {
+            game.CancelCoinBonus();
+            adResult = result;
+        }
         RefreshCoinBonus();
     }
 
@@ -197,12 +226,47 @@ public class EndGameController : MonoBehaviour
         GamingManager game = VodovorotGameManager.Instance?.GamingManager;
         if (game == null) return;
         if (coinBonusButton != null)
-            coinBonusButton.interactable = game.HasRewardBeenApplied && game.SettledReward.coins > 0 &&
-                !game.HasClaimedCoinBonus && !game.IsCoinBonusPending;
+        {
+            bool offer = game.HasRewardBeenApplied && game.SettledReward.coins > 0 && !game.HasClaimedCoinBonus;
+            coinBonusButton.gameObject.SetActive(offer);
+            coinBonusButton.interactable = offer && !game.IsCoinBonusPending;
+        }
+        ShowCoinBonusStatus(game);
         if (game.HasRewardBeenApplied)
         {
             string coins = "+" + game.SettledReward.coins * (game.HasClaimedCoinBonus ? 3 : 1);
             McoinText.text = coinText.text = coins;
         }
+    }
+    private void ShowCoinBonusStatus(GamingManager game)
+    {
+        if (coinBonusSummary == null || coinBonusStatus == null)
+            return;
+
+        bool ru = YG2.saves.langRu;
+        int coins = game.SettledReward.coins;
+        string summary = string.Empty;
+        string status = string.Empty;
+        if (game.HasRewardBeenApplied)
+        {
+            if (coins == 0)
+                summary = ru ? "За этот раунд нет монет для бонуса" : "No coins to boost this round";
+            else if (game.HasClaimedCoinBonus)
+                summary = ru ? $"Бонус +{coins * 2} · всего {coins * 3}" : $"Bonus +{coins * 2} · total {coins * 3}";
+            else if (game.IsCoinBonusPending)
+                status = ru ? "Запускаем видео…" : "Opening video…";
+            else if (adResult == AdResult.Cancelled)
+                status = ru ? "Просмотр прерван" : "Video interrupted";
+            else if (adResult == AdResult.Failed)
+                status = ru ? "Видео недоступно. Попробуйте ещё раз" : "Video unavailable. Try again.";
+        }
+        SetFeedback(coinBonusSummary, summary);
+        SetFeedback(coinBonusStatus, status);
+    }
+
+    private static void SetFeedback(Text label, string message)
+    {
+        label.text = message;
+        label.gameObject.SetActive(message.Length > 0);
     }
 }

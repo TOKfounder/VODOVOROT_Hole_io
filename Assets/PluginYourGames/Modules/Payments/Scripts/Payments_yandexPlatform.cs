@@ -60,7 +60,11 @@ namespace YG.Insides
         public void PaymentsEntries(string data)
         {
             if (data == InfoYG.NO_DATA)
+            {
+                YG2.purchases = System.Array.Empty<Utils.Pay.Purchase>();
+                YG2.onGetPayments?.Invoke();
                 return;
+            }
 
             JsonPayments paymentsData = UnityEngine.JsonUtility.FromJson<JsonPayments>(data);
             YG2.purchases = new Utils.Pay.Purchase[paymentsData.id.Length];

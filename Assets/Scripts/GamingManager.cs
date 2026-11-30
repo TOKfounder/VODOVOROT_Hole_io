@@ -53,6 +53,10 @@ public class GamingManager : MonoBehaviour
     public event System.Action ProgressUpdated;
     public event System.Action RewardUpdated;
     public event System.Action<FallingObject> PlayerObjectAbsorbed;
+    public event System.Action<FallingObject, int> DirectPlayerAbsorbed;
+    public event System.Action PracticeCompleted;
+    public bool PracticeActive { get; private set; }
+    public bool IsRoundSuspended => Time.timeScale <= 0f || YG2.isPauseGame || YG2.nowAdsShow;
 
     // Публичные данные
     public float perc = 0f;
@@ -83,6 +87,7 @@ public class GamingManager : MonoBehaviour
 
     private void Awake()
     {
+        PracticeActive = YG2.saves != null && !YG2.saves.tutorialDone;
         if (experienceSettings != null)
             experienceValues = experienceSettings.CreateRuntimeValues();
         if (VodovorotGameManager.Instance != null)
@@ -118,13 +123,13 @@ public class GamingManager : MonoBehaviour
         Stage2PlayerAbsorbedValue = 0;
         Stage2EquippedSkin = YG2.saves.equipedMaterial;
         Stage2EquippedSkinId = Vodovorot.Stage3.SkinVisualCatalog.IdForLegacyIndex(Mathf.Clamp(Stage2EquippedSkin, 0, 4));
-        Stage2Map = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex - 1;
+        Stage2Map = Vodovorot.RoundExperience.RoundMaps.SceneId(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         Stage2Mode = YG2.saves.chosenMode;
         settledReward = default;
         YG2.saves.isGaming = true;
         Time.timeScale = 1f;
         timer = 0f;
-        timerGo = true;
+        timerGo = !PracticeActive;
         if (experienceValues.RoundSeconds > 0f)
             totalCleaningDuration = experienceValues.RoundSeconds;
 
@@ -159,7 +164,7 @@ public class GamingManager : MonoBehaviour
             UpdateProgressUI();
 
             // Проверка победы
-            if (once)
+            if (once && !PracticeActive)
             {
                 if (isTotalCleaningMode && (perc >= 1f || timer >= totalCleaningDuration - 0.01f))
                 {
@@ -260,7 +265,22 @@ public class GamingManager : MonoBehaviour
         }
     }
 
-    public void HandleTimer(bool running) => timerGo = running;
+    public void HandleTimer(bool running) => timerGo = running && !PracticeActive;
+
+    public void CompletePractice()
+    {
+        if (!PracticeActive || endSequenceStarted)
+            return;
+
+        PracticeActive = false;
+        if (!YG2.saves.tutorialDone)
+        {
+            YG2.saves.tutorialDone = true;
+            VodovorotGameManager.Instance?.SaveProgress();
+        }
+        HandleTimer(!IsRoundSuspended);
+        PracticeCompleted?.Invoke();
+    }
 
     public void SetRoundRunning(bool running)
     {
@@ -425,7 +445,11 @@ public class GamingManager : MonoBehaviour
         {
             Stage2PlayerAbsorbedValue += amount;
             if (source != null)
+            {
                 PlayerObjectAbsorbed?.Invoke(source);
+                if (owner.holeType == HoleParent.TypeOfHole.player)
+                    DirectPlayerAbsorbed?.Invoke(source, amount);
+            }
         }
     }
 
@@ -472,8 +496,8 @@ public class GamingManager : MonoBehaviour
         SetPair(PanelOfEnd[0], DPanelOfEnd[1], ru, "Итог", "Result");
         SetPair(PanelOfEnd[2], DPanelOfEnd[2], ru, "Монеты:", "Coins:");
         SetPair(PanelOfEnd[3], DPanelOfEnd[3], ru, "Бриллианты:", "Brilliants:");
-        SetPair(PanelOfEnd[4], DPanelOfEnd[4], ru, "Продолжить", "Continue");
-        SetPair(PanelOfEnd[5], DPanelOfEnd[5], ru, "x3 Монеты\n(короткая реклама)", "x3 Coins\n(short ad)");
+        SetPair(PanelOfEnd[4], DPanelOfEnd[4], ru, "Сыграть ещё", "Play again");
+        SetPair(PanelOfEnd[5], DPanelOfEnd[5], ru, "×3 монеты за рекламу", "Triple coins with an ad");
     }
 
     private void SetPair(Text mobile, Text desktop, bool ru, string russian, string english)

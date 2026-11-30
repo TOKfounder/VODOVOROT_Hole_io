@@ -12,7 +12,7 @@ function InitPayments(sendback) {
             ysdk.getPayments().then(_payments => {
                 payments = _payments;
 
-                payments.getCatalog()
+                return payments.getCatalog()
                     .then(products => {
                         let productID = [];
                         let title = [];
@@ -24,7 +24,7 @@ function InitPayments(sendback) {
                         let currencyImageURL = [];
                         let consumed = [];
 
-                        payments.getPurchases().then(purchases => {
+                        return payments.getPurchases().then(purchases => {
                             for (let i = 0; i < products.length; i++) {
                                 productID[i] = products[i].id;
                                 title[i] = products[i].title;

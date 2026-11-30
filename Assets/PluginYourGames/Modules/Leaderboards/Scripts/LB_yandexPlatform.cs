@@ -13,6 +13,8 @@ namespace YG
         public class JsonLB
         {
             public string technoName;
+            public int requestId;
+            public bool unavailable;
             public bool isDefault;
             public bool isInvertSortOrder;
             public int decimalOffset;
@@ -63,16 +65,18 @@ namespace YG.Insides
             LBData lbData = new LBData()
             {
                 technoName = jsonLB.technoName,
+                requestId = jsonLB.requestId,
+                unavailable = jsonLB.unavailable,
                 isDefault = jsonLB.isDefault,
                 isInvertSortOrder = jsonLB.isInvertSortOrder,
                 decimalOffset = jsonLB.decimalOffset,
                 type = jsonLB.type,
                 entries = jsonLB.entries,
-                players = new LBPlayerData[jsonLB.names.Length],
+                players = new LBPlayerData[jsonLB.names?.Length ?? 0],
                 currentPlayer = null
             };
 
-            for (int i = 0; i < jsonLB.names.Length; i++)
+            for (int i = 0; i < lbData.players.Length; i++)
             {
                 lbData.players[i] = new LBPlayerData();
                 lbData.players[i].name = jsonLB.names[i];

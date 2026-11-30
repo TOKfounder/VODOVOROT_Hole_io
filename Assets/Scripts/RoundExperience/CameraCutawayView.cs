@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 namespace Vodovorot.RoundExperience
 {
@@ -8,108 +7,70 @@ namespace Vodovorot.RoundExperience
     {
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Transform target;
-        [SerializeField] private RoundExperienceSettings settings;
         [SerializeField] private GamingManager game;
         [SerializeField] private bool keepViewInsideMap = true;
         [SerializeField, Range(2f, 24f)] private float surroundingViewMargin = 16f;
         [SerializeField] private Renderer[] occluders = new Renderer[0];
-        [SerializeField] private Renderer[] playerVisuals = new Renderer[0];
-        [SerializeField] private Shader fadeShader;
-        private bool[] originalVisibility;
-        private float[] restoreAfter;
-        private float[] visibleAmount;
-        private CutawaySurfaceFade[] surfaces;
-        private readonly Dictionary<Material, Material> fadeMaterials = new Dictionary<Material, Material>();
-        private float releaseSeconds;
-        private bool originalOcclusionCulling;
+        [SerializeField] private HoleParent player;
+        [SerializeField] private MeshRenderer occludedRim;
         private Vector3 authoredLocalPosition;
         private bool haveCameraPosition;
+
+        // Preserved for the existing visual lab's serialized control contract.
+        public float ReleaseSeconds { get; set; }
+        public float FadeOutSeconds { get; set; } = .14f;
+        public float FadeInSeconds { get; set; } = .35f;
 
         private void Start()
         {
             // HoleParent applies the authored mobile offset in Start first.
-            if (viewCamera == null) return;
+            if (viewCamera == null)
+                return;
             authoredLocalPosition = viewCamera.transform.localPosition;
             haveCameraPosition = true;
         }
 
-        public float ReleaseSeconds
-        {
-            get => releaseSeconds;
-            set => releaseSeconds = Mathf.Clamp01(value);
-        }
-
-        public float FadeOutSeconds { get; set; } = .14f;
-        public float FadeInSeconds { get; set; } = .35f;
-
-        private void Awake()
-        {
-            RoundExperienceValues values = settings.CreateRuntimeValues();
-            releaseSeconds = values.CutawayReleaseSeconds;
-            FadeOutSeconds = values.CutawayFadeOutSeconds;
-            FadeInSeconds = values.CutawayFadeInSeconds;
-        }
-
-        private void OnEnable()
-        {
-            if (viewCamera != null) originalOcclusionCulling = viewCamera.useOcclusionCulling;
-            originalVisibility = new bool[occluders.Length];
-            restoreAfter = new float[occluders.Length];
-            visibleAmount = new float[occluders.Length];
-            surfaces = new CutawaySurfaceFade[occluders.Length];
-            for (int i = 0; i < occluders.Length; i++)
-            {
-                visibleAmount[i] = 1f;
-                if (occluders[i] != null) originalVisibility[i] = occluders[i].forceRenderingOff;
-            }
-        }
-
         private void LateUpdate()
         {
-            if (viewCamera == null || target == null) return;
-            KeepGroundInView();
-            Vector3 origin = viewCamera.transform.position;
-            Bounds playerBounds = new Bounds(target.position, Vector3.zero);
-            foreach (Renderer visual in playerVisuals)
-                if (visual != null && visual.enabled && visual.gameObject.activeInHierarchy)
-                    playerBounds.Encapsulate(visual.bounds);
-            Vector3 direction = playerBounds.center - origin;
-            float distance = direction.magnitude;
-            if (distance <= Mathf.Epsilon) return;
-            Ray sight = new Ray(origin, direction / distance);
-            bool anyHidden = false;
+            if (viewCamera == null || target == null)
+                return;
 
-            for (int i = 0; i < occluders.Length; i++)
+            KeepGroundInView();
+            if (occludedRim == null || player == null)
+                return;
+
+            Vector3 mouth = player.hole.transform.position;
+            mouth.y = Mathf.Max(target.position.y, mouth.y) + .055f;
+            float visualDiameter = Mathf.Max(player.size.x, player.size.z);
+            occludedRim.transform.position = mouth;
+            occludedRim.transform.localScale = new Vector3(visualDiameter * 1.12f, visualDiameter * 1.12f, 1f);
+            occludedRim.enabled = visualDiameter > 0f && !game.HasRoundEnded && IsOccluded(mouth, visualDiameter);
+        }
+
+        private bool IsOccluded(Vector3 mouth, float visualDiameter)
+        {
+            Vector3 origin = viewCamera.transform.position;
+            Vector3 lateral = viewCamera.transform.right * (visualDiameter * .37f);
+            foreach (Renderer obstacle in occluders)
             {
-                Renderer obstacle = occluders[i];
-                if (obstacle == null || originalVisibility[i]) continue;
+                if (obstacle == null || !obstacle.enabled || obstacle.forceRenderingOff || !obstacle.gameObject.activeInHierarchy)
+                    continue;
                 Bounds bounds = obstacle.bounds;
-                // Sweep the visible character volume, not just a point at its
-                // feet: a wall can cover the rim while missing that single ray.
-                bounds.Expand(playerBounds.size);
-                bool obstructed = bounds.Contains(origin) ||
-                    (bounds.IntersectRay(sight, out float hitDistance) && hitDistance < distance);
-                if (obstructed) restoreAfter[i] = Time.unscaledTime + releaseSeconds;
-                bool cutAway = obstructed || Time.unscaledTime < restoreAfter[i];
-                float duration = cutAway ? FadeOutSeconds : FadeInSeconds;
-                // Reveal the silhouette on the first obstructed frame, then soften
-                // the remaining departure and the full return with an opaque dither.
-                if (obstructed) visibleAmount[i] = Mathf.Min(visibleAmount[i], .65f);
-                visibleAmount[i] = Mathf.MoveTowards(visibleAmount[i], cutAway ? 0f : 1f,
-                    Time.unscaledDeltaTime / Mathf.Max(.03f, duration));
-                bool fading = visibleAmount[i] < 1f;
-                if (fading && fadeShader != null)
-                {
-                    if (surfaces[i] == null) surfaces[i] = new CutawaySurfaceFade(obstacle, fadeShader, fadeMaterials);
-                    surfaces[i].Apply(visibleAmount[i]);
-                }
-                else surfaces[i]?.Restore();
-                obstacle.forceRenderingOff = visibleAmount[i] <= 0f;
-                anyHidden |= fading;
+                // The overlay depth test restricts the circle to pixels hidden by
+                // the opaque world. The coarse check also excludes our own rim.
+                if (Occludes(bounds, origin, mouth) || Occludes(bounds, origin, mouth + lateral) ||
+                    Occludes(bounds, origin, mouth - lateral))
+                    return true;
             }
-            // A hidden static occluder still participates in Unity's baked occlusion.
-            // Otherwise the camera reveals its clear color instead of the world behind it.
-            viewCamera.useOcclusionCulling = originalOcclusionCulling && !anyHidden;
+            return false;
+        }
+
+        private static bool Occludes(Bounds bounds, Vector3 origin, Vector3 point)
+        {
+            Vector3 delta = point - origin;
+            float distance = delta.magnitude;
+            return distance > .001f && bounds.IntersectRay(new Ray(origin, delta / distance), out float hit)
+                && hit < distance - .04f;
         }
 
         private void KeepGroundInView()
@@ -167,20 +128,10 @@ namespace Vodovorot.RoundExperience
 
         private void OnDisable()
         {
-            if (viewCamera != null) viewCamera.useOcclusionCulling = originalOcclusionCulling;
-            if (viewCamera != null && haveCameraPosition) viewCamera.transform.localPosition = authoredLocalPosition;
-            if (originalVisibility == null) return;
-            for (int i = 0; i < occluders.Length; i++)
-            {
-                surfaces[i]?.Restore();
-                if (occluders[i] != null) occluders[i].forceRenderingOff = originalVisibility[i];
-            }
-            foreach (Material material in fadeMaterials.Values)
-            {
-                if (Application.isPlaying) Destroy(material);
-                else DestroyImmediate(material);
-            }
-            fadeMaterials.Clear();
+            if (viewCamera != null && haveCameraPosition)
+                viewCamera.transform.localPosition = authoredLocalPosition;
+            if (occludedRim != null)
+                occludedRim.enabled = false;
         }
     }
 }

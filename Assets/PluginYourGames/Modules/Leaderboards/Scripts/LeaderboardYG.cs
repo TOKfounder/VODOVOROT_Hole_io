@@ -95,9 +95,14 @@ namespace YG
 
         private void OnUpdateLB(LBData lbData)
         {
-            if (lbData.technoName != nameLB)
+            if (lbData.requestId != 0 || lbData.unavailable || lbData.technoName != nameLB)
                 return;
 
+            DisplayEntries(lbData);
+        }
+
+        public void DisplayEntries(LBData lbData)
+        {
             string noData = string.Empty;
 #if Localization_yg
             if (lbData.entries == InfoYG.NO_DATA)

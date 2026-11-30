@@ -188,15 +188,18 @@ public class HoleParent : MonoBehaviour
 
     private void CreatePointEffect(int amount)
     {
-        GameObject points = pointsPool.Get();// === НОВАЯ ЛОГИКА: появление в центре экрана ===
-        Vector3 screenCenter = new Vector3(Screen.width / 2f, Screen.height / 2.5f, 0f);
-        
-        // Небольшая рандомизация, чтобы цифры не накладывались друг на друга
-        screenCenter.x += Random.Range(-90f, 90f);
-        screenCenter.y += Random.Range(-45f, 60f);
+        GameObject points = pointsPool.Get();
+        Camera worldCamera = Camera.main;
+        Vector3 mouth = hole != null ? hole.transform.position : transform.position;
+        Vector3 point = worldCamera != null ? worldCamera.WorldToScreenPoint(mouth) : new Vector3(Screen.width * .5f, Screen.height * .45f);
+        float pixelScale = mainCanvas != null ? mainCanvas.scaleFactor : 1f;
+        Rect safe = Screen.safeArea;
+        point.x = Mathf.Clamp(point.x + Random.Range(-22f, 22f) * pixelScale, safe.xMin + 30f * pixelScale,
+            safe.xMax - 30f * pixelScale);
+        point.y = Mathf.Clamp(point.y + 29f * pixelScale, safe.yMin + 42f * pixelScale, safe.yMax - 60f * pixelScale);
 
         RectTransform rect = points.GetComponent<RectTransform>();
-        rect.position = screenCenter;
+        rect.position = new Vector3(point.x, point.y, 0f);
 
         // Сначала вызываем OnSpawn с нужным количеством
         PointsScript ps = points.GetComponent<PointsScript>();

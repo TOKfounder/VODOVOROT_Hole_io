@@ -9,18 +9,22 @@ function SetLeaderboard(name, score, extraData) {
     }
 }
 
-function GetLeaderboard(nameLB, quantityTop, quantityAround, photoSize, auth) {
-    if (!ysdk) return;
+function GetLeaderboard(nameLB, quantityTop, quantityAround, photoSize, auth, requestId = 0) {
+    function unavailable() {
+        if (requestId) YG2Instance('LeaderboardEntries', JSON.stringify({technoName: nameLB, requestId, unavailable:true}));
+    }
+    if (!ysdk || !ysdk.leaderboards) { unavailable(); return; }
 
     var jsonEntries = {
-        technoName: '',
+        technoName: nameLB,
+        requestId: requestId,
         isDefault: false,
         isInvertSortOrder: false,
         decimalOffset: 0,
         type: ''
     };
 
-    ysdk.leaderboards.getDescription(nameLB)
+    Promise.resolve().then(() => ysdk.leaderboards.getDescription(nameLB))
         .then(res => {
             jsonEntries.technoName = nameLB;
             jsonEntries.isDefault = res.default;
@@ -44,6 +48,7 @@ function GetLeaderboard(nameLB, quantityTop, quantityAround, photoSize, auth) {
             if (err.code === 'LEADERBOARD_PLAYER_NOT_PRESENT')
                LogStyledMessage('Leaderboard player not present');
             console.error(err);
+            unavailable();
         });
 }
 

@@ -1,29 +1,35 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using PinePie.SimpleJoystick.Examples.DemoScript;
 using YG;
 
 namespace Vodovorot.RoundExperience
 {
-    /// <summary>Optional route goals use real absorption events without changing rewards or saves.</summary>
     public sealed class LateRoundGoals : MonoBehaviour
     {
         [SerializeField] private GamingManager game;
         [SerializeField] private HoleParent player;
+        [SerializeField] private MovementScript movement;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private RoundExperienceSettings settings;
         [SerializeField] private RoundTargetGroup[] groups;
         [SerializeField] private GameObject panel;
         [SerializeField] private Text label;
         [SerializeField] private Image directionArrow;
+        private readonly WorldTargetSight sight = new WorldTargetSight();
         private RoundGoalProgress[] progress;
         private float nextRefresh;
+        private int lastShown = -1;
+        private int lastCompleted = -1;
         public float RevealFraction { get; set; } = .5f;
-        public int ActiveGroup { get; private set; }
+        public int ActiveGroup { get; private set; } = -1;
         public RoundGoalProgress ProgressAt(int index) => progress[index];
 
         private void Awake()
         {
+            if (movement == null && player != null)
+                movement = player.GetComponentInChildren<MovementScript>();
             if (settings != null)
                 RevealFraction = settings.CreateRuntimeValues().SecondaryGoalRevealFraction;
             progress = groups.Select(group => new RoundGoalProgress(Enumerable.Range(0, group.Targets.Length))).ToArray();
@@ -31,42 +37,51 @@ namespace Vodovorot.RoundExperience
 
         private void OnEnable()
         {
-            if (game != null)
-                game.PlayerObjectAbsorbed += OnAbsorbed;
-            if (panel != null)
-                panel.SetActive(false);
+            game.DirectPlayerAbsorbed += OnAbsorbed;
+            panel.SetActive(false);
         }
 
         private void OnDisable()
         {
             if (game != null)
-                game.PlayerObjectAbsorbed -= OnAbsorbed;
+                game.DirectPlayerAbsorbed -= OnAbsorbed;
             if (panel != null)
                 panel.SetActive(false);
         }
 
-        private void OnAbsorbed(FallingObject item)
+        private void OnAbsorbed(FallingObject item, int amount)
         {
-            if (progress == null || item == null)
-                return;
             for (int group = 0; group < groups.Length; group++)
                 for (int index = 0; index < groups[group].Targets.Length; index++)
-                    if (groups[group].Targets[index] == item)
-                        progress[group].Collect(index);
+                    if (groups[group].Targets[index] == item && progress[group].Collect(index) &&
+                        group == lastShown && progress[group].Complete)
+                        lastCompleted = group;
             nextRefresh = 0f;
         }
 
         private void LateUpdate()
         {
-            if (panel == null || label == null || game == null || player == null)
-                return;
-            bool visible = !game.HasRoundEnded && Time.timeScale > 0f &&
+            bool visible = !game.HasRoundEnded && !game.PracticeActive && !game.IsRoundSuspended &&
                 game.timer >= game.totalCleaningDuration * Mathf.Clamp(RevealFraction, .35f, .8f);
-            panel.SetActive(visible);
-            if (!visible || Time.unscaledTime < nextRefresh)
+            if (!visible)
+            {
+                panel.SetActive(false);
                 return;
-            nextRefresh = Time.unscaledTime + .2f;
+            }
+            if (Time.unscaledTime < nextRefresh)
+                return;
+            nextRefresh = Time.unscaledTime + .22f;
             Refresh();
+        }
+
+        public string ResultSummary(bool ru)
+        {
+            int index = lastCompleted >= 0 ? lastCompleted : lastShown;
+            if (index < 0)
+                return string.Empty;
+            RoundGoalProgress state = progress[index];
+            return $"{groups[index].DisplayName(ru)} · {state.Gathered}/{state.Total}" +
+                (state.Complete ? (ru ? " · Готово" : " · Complete") : "");
         }
 
         private void Refresh()
@@ -76,36 +91,102 @@ namespace Vodovorot.RoundExperience
                 for (int index = 0; index < groups[i].Targets.Length; index++)
                     if (groups[i].Targets[index] == null || groups[i].Targets[index].value <= 0)
                         progress[i].MarkUnavailable(index);
-            ActiveGroup = 0;
-            while (ActiveGroup < groups.Length && progress[ActiveGroup].Resolved)
-                ActiveGroup++;
-            if (ActiveGroup == groups.Length)
+
+            FallingObject nearest;
+            float distanceToFirst;
+            if (!TryRoute(ActiveGroup, out nearest, out distanceToFirst))
             {
-                int complete = progress.Count(goal => goal.Complete);
-                label.text = ru ? $"Доп. цели: {complete}/{groups.Length} · продолжай уборку!"
-                    : $"Side goals: {complete}/{groups.Length} · keep cleaning!";
+                ActiveGroup = -1;
+                float bestDistance = float.PositiveInfinity;
+                for (int group = 0; group < groups.Length; group++)
+                {
+                    if (!TryRoute(group, out FallingObject first, out float distance) || distance >= bestDistance)
+                        continue;
+                    bestDistance = distance;
+                    ActiveGroup = group;
+                    nearest = first;
+                    distanceToFirst = distance;
+                }
+            }
+            if (ActiveGroup < 0)
+            {
+                panel.SetActive(lastCompleted >= 0);
+                directionArrow.enabled = false;
+                if (lastCompleted >= 0)
+                    label.text = ResultSummary(ru);
                 return;
             }
-            RoundTargetGroup group = groups[ActiveGroup];
-            RoundGoalProgress goalState = progress[ActiveGroup];
-            FallingObject nearest = group.Targets.Where((item, index) => item != null && goalState.IsPending(index))
-                .OrderBy(item => (item.transform.position - player.transform.position).sqrMagnitude).FirstOrDefault();
-            string status = $"{goalState.Gathered}/{goalState.Total}";
-            if (goalState.Lost > 0)
-                status += ru ? $" · соперники: {goalState.Lost}" : $" · rivals: {goalState.Lost}";
-            label.text = (ru ? "Доп. цель · " : "Side goal · ") + group.DisplayName(ru) + "  " + status;
-            if (nearest == null)
-                return;
-            Vector3 delta = nearest.transform.position - player.transform.position;
-            delta.y = 0;
+
+            lastShown = ActiveGroup;
+            panel.SetActive(true);
+            directionArrow.enabled = true;
+            RoundTargetGroup groupInfo = groups[ActiveGroup];
+            RoundGoalProgress groupProgress = progress[ActiveGroup];
+            label.text = groupInfo.DisplayName(ru) + "\n" +
+                $"{groupProgress.Gathered}/{groupProgress.Total}  ·  {Mathf.CeilToInt(distanceToFirst)} " + (ru ? "м" : "m");
+            Vector3 delta = nearest.rend.bounds.center - player.transform.position;
+            delta.y = 0f;
             Vector3 direction = viewCamera != null ? viewCamera.transform.InverseTransformDirection(delta) : delta;
-            if (directionArrow != null)
-                directionArrow.rectTransform.localRotation = Quaternion.Euler(0, 0,
-                    Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg);
-            int size = player.RequiredSizeFor(nearest.size);
-            label.text += "\n" + group.TargetKind(ru) + $" · {Mathf.CeilToInt(delta.magnitude)} " + (ru ? "м" : "m");
-            if (size > player.currentLevel + 1)
-                label.text += ru ? $" · нужен размер {size}" : $" · requires size {size}";
+            directionArrow.rectTransform.localRotation = Quaternion.Euler(0f, 0f,
+                Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg);
+        }
+
+        private bool TryRoute(int index, out FallingObject first, out float toFirst)
+        {
+            first = null;
+            toFirst = 0f;
+            if (index < 0 || progress[index].Resolved || progress[index].Lost > 0)
+                return false;
+
+            RoundGoalProgress state = progress[index];
+            FallingObject[] targets = groups[index].Targets;
+            int pending = state.Total - state.Gathered;
+            if (pending <= 0 || targets.Length > 30)
+                return false;
+
+            int visited = 0;
+            float routeLength = 0f;
+            float clearance = Mathf.Clamp(Mathf.Max(player.size.x, player.size.z) * .22f, .08f, .32f);
+            float groundHeight = player.transform.position.y + clearance + .10f;
+            Vector3 from = player.transform.position;
+            from.y = groundHeight;
+            FallingObject previous = null;
+            for (int leg = 0; leg < pending; leg++)
+            {
+                int selected = -1;
+                float shortest = float.PositiveInfinity;
+                Vector3 end = default;
+                for (int i = 0; i < targets.Length; i++)
+                {
+                    if ((visited & (1 << i)) != 0 || !state.IsPending(i))
+                        continue;
+                    FallingObject item = targets[i];
+                    bool heldByPlayer = item != null && item.value > 0 && item.CurrentHole == player;
+                    if (item == null || !heldByPlayer && !item.IsAvailableTarget || !item.CanBeEatenBy(player))
+                        return false;
+                    Vector3 point = item.rend.bounds.center;
+                    point.y = groundHeight;
+                    float distance = Vector3.Distance(from, point);
+                    if (distance >= shortest || !sight.Clear(from, point, player, item, previous, clearance, ignoreEdible: true))
+                        continue;
+                    shortest = distance;
+                    selected = i;
+                    end = point;
+                }
+
+                if (selected < 0)
+                    return false;
+                if (leg == 0)
+                {
+                    first = targets[selected];
+                    toFirst = shortest;
+                }
+                routeLength += shortest;
+                visited |= 1 << selected;
+                previous = targets[selected];
+                from = end;
+            }
+            return routeLength / Mathf.Max(1f, movement != null ? movement.BaseSpeed : 3f) + 2f + .75f * pending <= game.RemainingTime;
         }
     }
 }

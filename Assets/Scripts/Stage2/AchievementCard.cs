@@ -47,7 +47,7 @@ namespace Vodovorot.Stage2
         public static CardData BuildData(GamingManager match)
         {
             bool ru = YG2.saves.langRu;
-            int map = match != null ? match.Stage2Map : UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex - 1;
+            int map = match != null ? match.Stage2Map : RoundMaps.SceneId(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
             string[] maps = ru ? new[] { "Город", "Сад", "Средневековье" } : new[] { "City", "Garden", "Medieval Castle" };
             string[] modes = ru ? new[] { "Тотальная зачистка", "Босс", "Охота", "Командный" }
                 : new[] { "Total Cleaning", "Boss", "Hunting", "Team" };

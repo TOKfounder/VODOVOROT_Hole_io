@@ -111,9 +111,14 @@ namespace YG.Insides
 
         public static void ErrorRewardedAdv()
         {
+            bool wasOpen = YG2.nowRewardAdv;
+            YG2.nowRewardAdv = false;
             rewardCallback = null;
             YG2.onErrorRewardedAdv?.Invoke();
             YG2.onErrorAnyAdv?.Invoke();
+            // An opened rewarded overlay can terminate with onError alone.
+            if (wasOpen)
+                YG2.PauseGame(false);
         }
     }
 }

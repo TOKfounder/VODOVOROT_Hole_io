@@ -20,8 +20,23 @@ mergeInto(LibraryManager.library, {
         // Keep the game's global focus/context-menu handlers from interfering with the share sheet or manual copy.
         overlay.addEventListener('pointerdown', function(event) { event.stopPropagation(); });
         overlay.addEventListener('contextmenu', function(event) { event.stopPropagation(); });
-        overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(35,22,72,.97);color:'+paper+';display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));gap:10px;overflow:auto;font:16px system-ui,sans-serif;user-select:auto;overscroll-behavior:contain;';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(35,22,72,.97);color:'+paper+';display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:10px;overflow:auto;font:16px system-ui,sans-serif;user-select:auto;overscroll-behavior:contain;';
+        var layout = document.createElement('style');
+        layout.textContent =
+            '@media (min-width:600px) and (max-height:520px) and (orientation:landscape){'+
+            '#vodovorot-achievement{display:grid!important;grid-template-columns:minmax(0,min(43vw,430px)) minmax(0,min(47vw,470px));'+
+            'grid-template-areas:"preview header" "preview actions" "preview status" "preview manual";'+
+            'align-content:start;align-items:start!important;justify-content:center!important;column-gap:18px;}'+
+            '#vodovorot-achievement [data-achieve="header"]{grid-area:header;width:100%!important;}'+
+            '#vodovorot-achievement [data-achieve="preview"]{grid-area:preview;justify-self:center;align-self:start;'+
+            'max-width:100%!important;max-height:calc(100dvh - 26px)!important;min-height:96px!important;}'+
+            '#vodovorot-achievement [data-achieve="actions"]{grid-area:actions;flex-direction:column;width:100%!important;align-items:center;}'+
+            '#vodovorot-achievement [data-achieve="status"]{grid-area:status;}'+
+            '#vodovorot-achievement [data-achieve="manual"]{grid-area:manual;justify-self:center;}'+
+            '}';
+        overlay.appendChild(layout);
         var header = document.createElement('div');
+        header.setAttribute('data-achieve','header');
         header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;width:min(100%,560px);flex-shrink:0;';
         var heading = document.createElement('strong'); heading.textContent = text('Моё достижение', 'My achievement');
         heading.style.cssText = 'font-size:20px;';
@@ -59,12 +74,15 @@ mergeInto(LibraryManager.library, {
         closeButton.style.width='150px'; header.appendChild(closeButton);
         overlay.appendChild(header);
         var canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1350;
+        canvas.setAttribute('data-achieve','preview');
         canvas.setAttribute('aria-label', text('Карточка с результатом игры', 'Game result card'));
         canvas.style.cssText = 'display:block;max-width:min(100%,560px);max-height:calc(100dvh - 260px);width:auto;height:auto;object-fit:contain;border-radius:12px;flex-shrink:1;min-height:180px;';
         overlay.appendChild(canvas);
         var actions = document.createElement('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(100%,620px);flex-shrink:0;';
+        actions.setAttribute('data-achieve','actions');
         overlay.appendChild(actions);
         var status = document.createElement('div'); status.setAttribute('role','status');
+        status.setAttribute('data-achieve','status');
         status.style.cssText = 'max-width:560px;text-align:center;font-size:14px;line-height:1.4;min-height:20px;flex-shrink:0;';
         overlay.appendChild(status);
         var shareFile = null;
@@ -104,6 +122,7 @@ mergeInto(LibraryManager.library, {
                 if (closed || !overlay.parentNode) return;
                 var input = manualInput || document.createElement('input'); manualInput = input;
                 input.value = url; input.readOnly = true;
+                input.setAttribute('data-achieve','manual');
                 input.setAttribute('aria-label', text('Ссылка на игру', 'Game link'));
                 input.style.cssText = 'box-sizing:border-box;width:min(90%,560px);min-height:52px;border:3px solid #000;border-radius:10px;padding:8px;font:16px sans-serif;background:'+paper+';color:'+ink+';';
                 if (!input.parentNode) overlay.appendChild(input);

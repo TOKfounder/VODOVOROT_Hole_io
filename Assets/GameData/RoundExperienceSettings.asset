@@ -22,6 +22,15 @@ MonoBehaviour:
   targetHintRadius: 5.5
   blockedTargetHintSeconds: 1.2
   secondaryGoalRevealFraction: 0.5
+  chainGapSeconds: 1.25
+  chainPulseSeconds: 0.9
+  chainCooldownSeconds: 1.5
+  chainReach: 1.25
+  chainSuction: 1.35
+  growthHintSeconds: 2
+  finalSeconds: 15
+  finalReach: 1.12
+  finalSuction: 1.25
   rewardedOffers:
   - id: couple
     requiredAds: 1

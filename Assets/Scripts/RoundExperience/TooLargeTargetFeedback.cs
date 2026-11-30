@@ -14,6 +14,8 @@ namespace Vodovorot.RoundExperience
         [SerializeField] private GameObject panel;
         [SerializeField] private Text label;
         [SerializeField] private RoundExperienceSettings settings;
+        [SerializeField] private Camera viewCamera;
+        [SerializeField] private Transform marker;
         public float VisibleSeconds { get; set; } = 1.2f;
         private float shownUntil, nextSelection;
         private int requiredSize;
@@ -67,6 +69,7 @@ namespace Vodovorot.RoundExperience
             }
             shownUntil = Time.unscaledTime + Mathf.Clamp(VisibleSeconds, .5f, 3f);
             panel.SetActive(true);
+            PlaceFeedback();
         }
 
         private void LateUpdate()
@@ -80,15 +83,44 @@ namespace Vodovorot.RoundExperience
                 Hide();
                 return;
             }
+            PlaceFeedback();
             if (lastRussian != (YG2.saves != null && YG2.saves.langRu))
                 RefreshText();
+        }
+
+        private void PlaceFeedback()
+        {
+            if (current == null || viewCamera == null || panel.transform is not RectTransform rect)
+                return;
+            Bounds bounds = current.rend.bounds;
+            Vector3 edge = bounds.ClosestPoint(player.transform.position);
+            edge.y = bounds.min.y + .24f;
+            Vector3 screen = viewCamera.WorldToScreenPoint(edge);
+            bool visible = screen.z > 0f && screen.x > 0f && screen.x < Screen.width &&
+                screen.y > 0f && screen.y < Screen.height;
+            if (marker != null)
+            {
+                marker.gameObject.SetActive(visible);
+                if (visible)
+                    EdibleTargetHints.PositionMarker(marker, current);
+            }
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null)
+                canvas = panel.GetComponentInParent<Canvas>();
+            float scale = canvas != null ? canvas.scaleFactor : 1f;
+            Rect safe = Screen.safeArea;
+            float halfWidth = rect.rect.width * scale * .5f;
+            float x = Mathf.Clamp(screen.x, safe.xMin + halfWidth + 6f * scale, safe.xMax - halfWidth - 6f * scale);
+            float y = Mathf.Clamp(screen.y + 20f * scale, safe.yMin + 74f * scale, safe.yMax - 108f * scale);
+            rect.position = new Vector3(x, y, 0f);
+            label.enabled = visible;
         }
 
         private void RefreshText()
         {
             lastRussian = YG2.saves != null && YG2.saves.langRu;
             label.text = requiredSize > 0
-                ? (lastRussian ? "Нужен размер " : "Requires size ") + requiredSize
+                ? (lastRussian ? "Размер " : "Size ") + requiredSize
                 : (lastRussian ? "Этот объект слишком крупный" : "This object is too large");
         }
 
@@ -96,6 +128,8 @@ namespace Vodovorot.RoundExperience
         {
             if (panel != null)
                 panel.SetActive(false);
+            if (marker != null)
+                marker.gameObject.SetActive(false);
             current = null;
         }
     }

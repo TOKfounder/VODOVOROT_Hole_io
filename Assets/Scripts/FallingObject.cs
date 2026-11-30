@@ -205,9 +205,9 @@ public class FallingObject : MonoBehaviour
 	public void OnScored(HoleParent hole)
 	{
 		if (hole == null || value <= 0) return;
-		hole.AddScore(value);
-		Vodovorot.Stage2.Stage2Audio.PlayAbsorption(hole, value, size);
 		int scoredValue = value;
+		hole.AddScore(scoredValue);
+		Vodovorot.Stage2.Stage2Audio.PlayAbsorption(hole, scoredValue, size);
 		value = 0;
 		VodovorotGameManager.Instance?.GamingManager?.RegisterPlayerAbsorption(hole, scoredValue, this);
 
@@ -429,6 +429,34 @@ public class FallingObject : MonoBehaviour
 		SetCurrentHole(hole);
 		TryActivateCurrentHole();
 		return isTriggered;
+	}
+
+	// The vortex moves an eligible prop toward the real trigger. Only the
+	// existing trigger and fall path can claim the object or give it a score.
+	internal void ApplyVortex(HoleParent player, Vector3 mouth, float radius, float multiplier)
+	{
+		Vector3 toward = mouth - rb.position;
+		toward.y = 0f;
+		if (toward.sqrMagnitude <= .001f || multiplier <= 1f)
+			return;
+
+		if (!rb.isKinematic)
+		{
+			if (CurrentHole != player || !isTriggered)
+				return;
+			rb.AddForce(toward.normalized * (Physics.gravity.magnitude * (multiplier - 1f)), ForceMode.Acceleration);
+			rb.AddForce(Vector3.down * (Physics.gravity.magnitude * (multiplier - 1f)), ForceMode.Acceleration);
+			return;
+		}
+
+		Bounds bounds = col.bounds;
+		Vector3 edge = bounds.ClosestPoint(mouth) - mouth;
+		edge.y = 0f;
+		if (!IsAvailableTarget || edge.sqrMagnitude > radius * radius)
+			return;
+
+		float step = Mathf.Min(toward.magnitude, (multiplier - 1f) * 2.5f * Time.fixedDeltaTime);
+		rb.MovePosition(rb.position + toward.normalized * step);
 	}
 
 	// Presentation reuses the actual fit rule; a hint never changes physics or value.

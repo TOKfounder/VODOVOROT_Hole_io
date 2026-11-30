@@ -14,6 +14,7 @@ namespace Vodovorot.Stage2
         [SerializeField] private RectTransform actionBar;
         [SerializeField] private Button rankingButton;
         [SerializeField] private Button shareButton;
+        [SerializeField] private Button menuButton;
         public bool HasAuthoredActions => actionBar != null && rankingButton != null && shareButton != null;
 
         public static void Install(EndGameController results, GamingManager gamingManager)
@@ -42,8 +43,8 @@ namespace Vodovorot.Stage2
             shareButton.onClick.AddListener(Share);
 
             LeaderboardRoundPanel.ShareRequested += Share;
-            // Always dismissible; guest invitation is offered after gameplay, never at the entrance.
-            LeaderboardRoundPanel.Show(match.Stage2RoundId, match.IsStage2RankRewardEligible);
+            if (menuButton != null)
+                menuButton.onClick.AddListener(ReturnToMenu);
             LayoutActions();
         }
 
@@ -55,6 +56,8 @@ namespace Vodovorot.Stage2
             bool ru = YG.YG2.saves == null || YG.YG2.saves.langRu;
             rankingButton.GetComponentInChildren<Text>(true).text = ru ? "Рейтинг" : "Ranking";
             shareButton.GetComponentInChildren<Text>(true).text = ru ? "Поделиться" : "Share";
+            if (menuButton != null)
+                menuButton.GetComponentInChildren<Text>(true).text = ru ? "В меню" : "To menu";
             // Native saved layout groups own all geometry. They wrap columns in
             // Canvas units; no per-element screen/DPR conversion runs here.
         }
@@ -65,6 +68,8 @@ namespace Vodovorot.Stage2
                 LeaderboardRoundPanel.Show(match.Stage2RoundId, match.IsStage2RankRewardEligible);
         }
 
+        private void ReturnToMenu() => VodovorotGameManager.Instance?.ReturnToMenu();
+
         private void Share() { if (match != null) AchievementCard.Show(match); }
 
         private void OnDestroy()
@@ -72,6 +77,7 @@ namespace Vodovorot.Stage2
             LeaderboardRoundPanel.ShareRequested -= Share;
             if (rankingButton != null) rankingButton.onClick.RemoveListener(OpenRanking);
             if (shareButton != null) shareButton.onClick.RemoveListener(Share);
+            if (menuButton != null) menuButton.onClick.RemoveListener(ReturnToMenu);
         }
     }
 }

@@ -74,7 +74,15 @@ public class MainMenuController : MonoBehaviour
     private int experiencePerLevel = 100;
     private float roundSeconds = 180f;
     private RoundExperienceValues experienceValues;
+    [SerializeField] private Text currencyBalance, desktopCurrencyBalance;
+    [SerializeField] private Text rewardStatus, desktopRewardStatus;
+    [SerializeField] private MenuLegendsView[] legendsViews;
+    private enum RewardStatus { Idle, Pending, Cancelled, Failed }
+    private RewardStatus adStatus;
     private string pendingRewardId;
+    private bool centeredProgress;
+    private string nicknameDraft;
+    private bool nicknameEdited;
     public event System.Action ProgressUpdated;
 
     private void Awake()
@@ -97,11 +105,11 @@ public class MainMenuController : MonoBehaviour
         YG2.onPurchaseSuccess += SuccessPurchased;
         YG2.onPurchaseFailed += FailedPurchased;
         YG2.onRewardAdv += UpgradeForAdv;
-        YG2.onCloseRewardedAdv += FinishRewardRequest;
-        YG2.onErrorRewardedAdv += FinishRewardRequest;
+        YG2.onCloseRewardedAdv += CancelRewardRequest;
+        YG2.onErrorRewardedAdv += FailRewardRequest;
         YG2.onGetLeaderboard += onUpdateLB;
         Vodovorot.Stage2.LeaderboardRoundService.Changed += OnStage2RankingUpdated;
-        OnOpenLeaderboard();
+        YG2.GetLeaderboard("BestPlayers");
     }
 
     private void OnDisable()
@@ -109,14 +117,16 @@ public class MainMenuController : MonoBehaviour
         YG2.onPurchaseSuccess -= SuccessPurchased;
         YG2.onPurchaseFailed -= FailedPurchased;
         YG2.onRewardAdv -= UpgradeForAdv;
-        YG2.onCloseRewardedAdv -= FinishRewardRequest;
-        YG2.onErrorRewardedAdv -= FinishRewardRequest;
+        YG2.onCloseRewardedAdv -= CancelRewardRequest;
+        YG2.onErrorRewardedAdv -= FailRewardRequest;
         YG2.onGetLeaderboard -= onUpdateLB;
         Vodovorot.Stage2.LeaderboardRoundService.Changed -= OnStage2RankingUpdated;
     }
 
     void Start()
     {
+        nameInput.onValueChanged.AddListener(TrackNicknameDraft);
+        DnameInput.onValueChanged.AddListener(TrackNicknameDraft);
         nameInput.onEndEdit.AddListener(value => SaveNick(nameInput, value));
         DnameInput.onEndEdit.AddListener(value => SaveNick(DnameInput, value));
 
@@ -241,7 +251,7 @@ public class MainMenuController : MonoBehaviour
         DlevelImage.fillAmount = levelImage.fillAmount;
         scoreText.text = DscoreText.text = Tool.ConvertText(YG2.saves.exp);
 
-        if (YG2.saves.isNickGiven)
+        if (YG2.saves.isNickGiven && !nicknameEdited)
         {
             if (!nameInput.isFocused) nameInput.SetTextWithoutNotify(YG2.saves.nickName);
             if (!DnameInput.isFocused) DnameInput.SetTextWithoutNotify(YG2.saves.nickName);
@@ -250,7 +260,6 @@ public class MainMenuController : MonoBehaviour
         UpdateAllTexts();
         UpdatePanelOfValute();
         UpdateTriggers();
-        ProgressUpdated?.Invoke();
     }
 
     public void UpdatePanelOfValute()
@@ -264,10 +273,51 @@ public class MainMenuController : MonoBehaviour
 
         cntOfDiamonds.text = DcntOfDiamonds.text = YG2.saves.diamonds.ToString();
 
-        Tcouple.text = DTcouple.text = ru ? $"{singleRemaining} рекл" : $"{singleRemaining} ad";
-        Thand.text = DThand.text = ru ? $"{handRemaining} рекл" : $"{handRemaining} ad";
-        Tbag.text = DTbag.text = ru ? $"{bagRemaining} рекл" : $"{bagRemaining} ad";
-        Tbox.text = DTbox.text = ru ? $"{boxRemaining} рекл" : $"{boxRemaining} ad";
+        Tcouple.text = DTcouple.text = AdProgress("couple", singleRemaining, ru);
+        Thand.text = DThand.text = AdProgress("hand", handRemaining, ru);
+        Tbag.text = DTbag.text = AdProgress("bag", bagRemaining, ru);
+        Tbox.text = DTbox.text = AdProgress("box", boxRemaining, ru);
+        bool canRequest = pendingRewardId == null;
+        couple.interactable = Dcouple.interactable = canRequest;
+        hand.interactable = Dhand.interactable = canRequest;
+        bag.interactable = Dbag.interactable = canRequest;
+        box.interactable = Dbox.interactable = canRequest;
+
+        int diamonds = YG2.saves.diamonds;
+        int exchange = diamonds * SkinAcquisition.CoinsPerDiamond;
+        exchangeBut.interactable = DexchangeBut.interactable = diamonds > 0;
+        string conversion = ru ? $"{diamonds} брил. за {exchange} мон." : $"{diamonds} gems for {exchange} coins";
+        PanelOfValute[7].text = DPanelOfValute[7].text = conversion;
+        string balance = ru ? $"{YG2.saves.goldCoins} монет · {diamonds} брил." : $"{YG2.saves.goldCoins} coins · {diamonds} gems";
+        currencyBalance.text = desktopCurrencyBalance.text = balance;
+
+        string message = adStatus switch
+        {
+            RewardStatus.Pending => ru ? "Запускаем видео…" : "Opening video…",
+            RewardStatus.Cancelled => ru ? "Просмотр прерван" : "Video interrupted",
+            RewardStatus.Failed => ru ? "Видео недоступно. Попробуйте ещё раз" : "Video unavailable. Try again.",
+            _ => string.Empty
+        };
+        rewardStatus.text = desktopRewardStatus.text = message;
+        ProgressUpdated?.Invoke();
+    }
+
+    private string AdProgress(string id, int remaining, bool ru)
+    {
+        if (!experienceValues.TryGetRewardedOffer(id, out RewardedOfferValues offer) || offer.RequiredAds <= 1)
+            return ru ? "1 просмотр" : "1 view";
+        if (ru && remaining == 1)
+            return $"Остался 1 просмотр из {offer.RequiredAds}";
+        return ru ? $"Осталось {remaining} из {offer.RequiredAds}"
+            : $"{remaining} of {offer.RequiredAds} views left";
+    }
+
+    public bool TryCenterProgress()
+    {
+        if (centeredProgress)
+            return false;
+        centeredProgress = true;
+        return true;
     }
 
     public void UpdateTriggers()
@@ -283,13 +333,10 @@ public class MainMenuController : MonoBehaviour
 
     public bool CheckForNewSkin()
     {
-        int[] levels = { 0, 1, 4, 7, 10 };
-        int[] costs = { 0, 20, 270, 800, 2400 };
-
-        for (int i = 0; i < YG2.saves.massiveOfObtaining.Length; i++)
+        for (int i = 0; i < SkinAcquisition.Count; i++)
         {
-            if (YG2.saves.massiveOfObtaining[i] == 1) continue;
-            if (levels[i] <= YG2.saves.levelOfProgress || costs[i] <= YG2.saves.goldCoins)
+            if (SkinAcquisition.Owned(YG2.saves, i)) continue;
+            if (SkinAcquisition.Level(i) <= YG2.saves.levelOfProgress || SkinAcquisition.Coins(i) <= YG2.saves.goldCoins)
                 return true;
         }
         return false;
@@ -299,15 +346,23 @@ public class MainMenuController : MonoBehaviour
 
     private void ShowRewardedAdv(string id)
     {
-        if (pendingRewardId != null || YG2.nowAdsShow) return;
+        if (pendingRewardId != null || YG2.nowAdsShow || YG2.isPauseGame) return;
         if (!experienceValues.TryGetRewardedOffer(id, out _)) return;
         pendingRewardId = id;
+        adStatus = RewardStatus.Pending;
+        UpdatePanelOfValute();
         YG2.RewardedAdvShow(id);
     }
 
-    private void FinishRewardRequest()
+    private void CancelRewardRequest() => FinishRewardRequest(RewardStatus.Cancelled);
+    private void FailRewardRequest() => FinishRewardRequest(RewardStatus.Failed);
+
+    private void FinishRewardRequest(RewardStatus status)
     {
+        if (pendingRewardId == null)
+            return;
         pendingRewardId = null;
+        adStatus = status;
         UpdatePanelOfValute();
     }
 
@@ -316,6 +371,7 @@ public class MainMenuController : MonoBehaviour
         if (id != pendingRewardId) return;
         // Consume the request before saving or refreshing UI so a repeated callback has no effect.
         pendingRewardId = null;
+        adStatus = RewardStatus.Idle;
         if (!experienceValues.TryGetRewardedOffer(id, out RewardedOfferValues offer)) return;
         int awarded = 0;
         if (id == "couple")
@@ -362,11 +418,33 @@ public class MainMenuController : MonoBehaviour
     {
         if (input.wasCanceled)
         {
+            nicknameEdited = false;
+            nicknameDraft = null;
             string saved = YG2.saves.isNickGiven ? YG2.saves.nickName : string.Empty;
             nameInput.SetTextWithoutNotify(saved);
             DnameInput.SetTextWithoutNotify(saved);
             return;
         }
+        if (nicknameEdited || YG2.saves.isNickGiven)
+            CommitNickname(name);
+    }
+
+    private void TrackNicknameDraft(string name)
+    {
+        nicknameDraft = name;
+        nicknameEdited = true;
+    }
+
+    public void CommitNicknameBeforePlay()
+    {
+        if (nicknameEdited)
+            CommitNickname(nicknameDraft);
+    }
+
+    private void CommitNickname(string name)
+    {
+        nicknameEdited = false;
+        nicknameDraft = null;
         if (YG2.saves.isNickGiven && YG2.saves.nickName == name)
             return;
         YG2.saves.isNickGiven = true;
@@ -382,12 +460,11 @@ public class MainMenuController : MonoBehaviour
             return;
         }
 
-        YG2.saves.goldCoins += YG2.saves.diamonds * 5;
+        YG2.saves.goldCoins += YG2.saves.diamonds * SkinAcquisition.CoinsPerDiamond;
         YG2.saves.diamonds = 0;
 
         VodovorotGameManager.Instance.SaveProgress();
-        UpdatePanelOfValute();
-        UpdateTriggers();
+        UpdateMainMenu();
     }
 
     private void OnStage2RankingUpdated(Vodovorot.Stage2.LeaderboardRoundSnapshot result)
@@ -402,7 +479,7 @@ public class MainMenuController : MonoBehaviour
 
     private void onUpdateLB(LBData data)
     {
-        if (data != null && data.technoName == "BestPlayers")
+        if (data != null && data.requestId == 0 && !data.unavailable && data.technoName == "BestPlayers")
         {
             string place = data.currentPlayer != null && data.currentPlayer.rank > 0
                 ? data.currentPlayer.rank.ToString() : "—";
@@ -428,8 +505,7 @@ public class MainMenuController : MonoBehaviour
 
     public void OnOpenLeaderboard()
     {
-        if (rank != null) rank.text = "—";
-        if (Drank != null) Drank.text = "—";
-        YG2.GetLeaderboard("BestPlayers");
+        foreach (MenuLegendsView view in legendsViews)
+            view.RequestIfReady();
     }
 }

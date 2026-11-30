@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
+using Vodovorot.RoundExperience;
 using YG;
 
 public class VodovorotGameManager : MonoBehaviour
@@ -24,8 +25,10 @@ public class VodovorotGameManager : MonoBehaviour
     public HorizontalLayout3D HorizontalLayout3D;
     private bool showInterAdWhenMenuReady;
     private bool loadingScene;
+    private readonly RoundMapLoader mapLoader = new RoundMapLoader();
+    private RoundLoadingView loadingView;
 
-    public bool IsInGame => SceneManager.GetActiveScene().buildIndex != 0;
+    public bool IsInGame => RoundMaps.SceneId(SceneManager.GetActiveScene()) >= 0;
 
     private void Awake()
     {
@@ -93,11 +96,93 @@ public class VodovorotGameManager : MonoBehaviour
     {
         if (loadingScene || YG2.nowAdsShow || YG2.isPauseGame)
             return;
+        MainMenuController?.CommitNicknameBeforePlay();
+        int map = RoundMaps.Normalize(mapID >= 0 ? mapID : YG2.saves.selectedMapID);
         loadingScene = true;
-        if (mapID >= 0) YG2.saves.selectedMapID = mapID;
+        StartCoroutine(LoadRound(map, YG2.saves.chosenMode, false));
+    }
+
+    public void ReplayRound()
+    {
+        var previous = GamingManager;
+        if (loadingScene || YG2.nowAdsShow || YG2.isPauseGame || previous == null || !previous.HasRoundEnded)
+            return;
+        loadingScene = true;
+        previous.FinalizeInterruptedMatchIfNeeded();
+        StartCoroutine(LoadRound(RoundMaps.Normalize(previous.Stage2Map), previous.Stage2Mode, true));
+    }
+
+    private IEnumerator LoadRound(int map, int mode, bool betweenRounds)
+    {
+        if (betweenRounds)
+            yield return WaitForInterstitial();
+
+        if (RoundMapLoader.NeedsDownload(map) && loadingView == null)
+        {
+            var prefab = Resources.Load<RoundLoadingView>("Turboefir/MapLoading");
+            if (prefab != null) loadingView = Instantiate(prefab);
+        }
+        if (loadingView != null) loadingView.SetProgress(0f);
+
+        bool ready = false;
+        yield return mapLoader.Fetch(map, percent =>
+        {
+            if (loadingView != null) loadingView.SetProgress(percent * .95f);
+        }, value => ready = value);
+        if (!ready)
+        {
+            if (loadingView != null)
+                loadingView.SetFailed(() => StartCoroutine(LoadRound(map, mode, false)), CancelRoundLoad);
+            else CancelRoundLoad();
+            yield break;
+        }
+
+        // A tab/platform pause can arrive during download. The next round must
+        // not start while the SDK still owns gameplay time or input.
+        while (YG2.nowAdsShow || YG2.isPauseGame)
+            yield return null;
+        YG2.saves.selectedMapID = map;
+        YG2.saves.chosenMode = mode;
         YG2.saves.isGaming = true;
         SaveProgress();
-        SceneManager.LoadScene(YG2.saves.selectedMapID + 1);
+        if (loadingView != null) loadingView.SetProgress(1f);
+        SceneManager.LoadSceneAsync(RoundMaps.ScenePath(map), LoadSceneMode.Single);
+    }
+
+    private void CancelRoundLoad()
+    {
+        if (loadingView != null) Destroy(loadingView.gameObject);
+        loadingView = null;
+        loadingScene = false;
+    }
+
+    private static IEnumerator WaitForInterstitial()
+    {
+        bool requested = false, opened = false, finished = false;
+        void Requested() => requested = true;
+        void Opened() => opened = true;
+        void Finished() => finished = true;
+
+        YG2.onAdvNotification += Requested;
+        YG2.onOpenInterAdv += Opened;
+        YG2.onCloseInterAdv += Finished;
+        YG2.onErrorInterAdv += Finished;
+        try
+        {
+            YG2.InterstitialAdvShow();
+            float deadline = Time.realtimeSinceStartup + 15f;
+            while (requested && !finished && (opened || Time.realtimeSinceStartup < deadline))
+                yield return null;
+            while (YG2.nowAdsShow || YG2.isPauseGame)
+                yield return null;
+        }
+        finally
+        {
+            YG2.onAdvNotification -= Requested;
+            YG2.onOpenInterAdv -= Opened;
+            YG2.onCloseInterAdv -= Finished;
+            YG2.onErrorInterAdv -= Finished;
+        }
     }
 
     public void ReturnToMenu()
@@ -111,12 +196,13 @@ public class VodovorotGameManager : MonoBehaviour
 
         YG2.saves.isGaming = false;
         SaveProgress();
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(RoundMaps.Menu);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         loadingScene = false;
+        loadingView = null;
         InitializeAllSystems();
 
         if (IsInGame)

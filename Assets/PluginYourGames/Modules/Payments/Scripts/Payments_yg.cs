@@ -35,6 +35,7 @@ namespace YG
 
         public static void BuyPayments(string id)
         {
+            if (nowAdsShow || isPauseGame) return;
             PauseGame(true);
 #if !UNITY_EDITOR
             iPlatform.BuyPayments(id);
