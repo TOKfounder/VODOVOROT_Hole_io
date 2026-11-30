@@ -39,6 +39,10 @@ public class HoleParent : MonoBehaviour
     protected float scaleLerpSpeed = 8f;             // увеличил скорость сглаживания
     private float radius;
     private Renderer holeRenderer;
+    private Collider[] collisionParts;
+
+    // Hole colliders belong to the prefab. Many map props use the same parts to set collision pairs.
+    internal Collider[] CollisionParts => collisionParts ??= GetComponentsInChildren<Collider>(true);
 
     public event System.Action<HoleParent> GrowthProgressChanged;
     public event System.Action<FallingObject> TargetRejected;

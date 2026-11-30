@@ -6,7 +6,9 @@ using YG;
 public class AudioManager : MonoBehaviour
 {
 	public AudioSource musicSource;
+	[SerializeField] private AudioClip roundMusic;
 	public AudioMixer mixer;
+	public AudioClip RoundMusic => roundMusic;
 
 	public float dbValSound;
 	public float dbValMusic;

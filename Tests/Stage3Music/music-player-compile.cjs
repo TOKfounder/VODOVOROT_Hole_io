@@ -17,8 +17,12 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'vodovorot-music-compile-'));
 try {
   const stubs = path.join(out, 'ProjectReferences.cs');
   fs.writeFileSync(stubs, `using System; using UnityEngine; using UnityEngine.Audio;
-public class AudioManager : MonoBehaviour { public AudioSource musicSource; public AudioMixer mixer; }
+public class AudioManager : MonoBehaviour { public AudioSource musicSource; public AudioMixer mixer; public AudioClip RoundMusic { get; set; } }
 public class VodovorotGameManager : MonoBehaviour { public static VodovorotGameManager Instance; public AudioManager AudioManager; }
+namespace Vodovorot.RoundExperience {
+public static class RoundMaps { public static int SceneId(UnityEngine.SceneManagement.Scene scene) => -1; }
+public static class RoundMapLoader { public static bool NeedsDownload(int id) => false; }
+}
 namespace YG { public static class YG2 {
 public class Save { public float musicValue=.5f; } public static Save saves = new Save();
 public static bool nowAdsShow, isPauseGame, isFocusWindowGame=true, isSDKEnabled=true;

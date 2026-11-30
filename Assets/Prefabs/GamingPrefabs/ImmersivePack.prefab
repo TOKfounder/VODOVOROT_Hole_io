@@ -11000,7 +11000,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 489345417965692145, guid: 23d00a097bb18be4082f8405e62225c4, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c2d80fbe080c9894f99e6cb99106a11c, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -11099,6 +11099,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   musicSource: {fileID: 2901192736198676866}
+  roundMusic: {fileID: 0}
   mixer: {fileID: 24100000, guid: 23d00a097bb18be4082f8405e62225c4, type: 2}
   dbValSound: 0
   dbValMusic: 0

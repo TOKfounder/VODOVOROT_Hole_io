@@ -16,10 +16,12 @@ namespace Vodovorot.RoundExperience
 
         private static readonly string[] Names = { "Low Poly City", "Garden", "MedievalCastle" };
         private static readonly string[] Bundles = { "city.bundle", "garden.bundle", "castle.bundle" };
+        private static readonly string[] MusicBundles = { "city-music.bundle", "garden-music.bundle", "castle-music.bundle" };
 
         public static int Normalize(int id) => id >= 0 && id < Count ? id : 0;
         public static string ScenePath(int id) => Scenes[Normalize(id)];
         public static string BundleName(int id) => Bundles[Normalize(id)];
+        public static string MusicBundleName(int id) => MusicBundles[Normalize(id)];
 
         public static int SceneId(Scene scene)
         {
@@ -39,5 +41,6 @@ namespace Vodovorot.RoundExperience
 
         public Bundle shared;
         public Bundle[] maps;
+        public Bundle[] music;
     }
 }

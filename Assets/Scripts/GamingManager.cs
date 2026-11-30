@@ -47,6 +47,7 @@ public class GamingManager : MonoBehaviour
     public float totalCleaningDuration = 180f;
     [SerializeField] private RoundExperienceSettings experienceSettings;
     private RoundExperienceValues experienceValues;
+    private readonly FallSelectionQueue fallSelection = new FallSelectionQueue();
     private bool coinBonusPending;
     public bool HasClaimedCoinBonus { get; private set; }
     public bool IsCoinBonusPending => coinBonusPending;
@@ -254,6 +255,7 @@ public class GamingManager : MonoBehaviour
 
     void FixedUpdate()
     {
+        fallSelection.Advance();
         if (timerGo)
             timer += Time.fixedDeltaTime;
 
@@ -264,6 +266,8 @@ public class GamingManager : MonoBehaviour
             EndOfGame();
         }
     }
+
+    internal void ScheduleFallSelection(FallingObject item) => fallSelection.Add(item);
 
     public void HandleTimer(bool running) => timerGo = running && !PracticeActive;
 

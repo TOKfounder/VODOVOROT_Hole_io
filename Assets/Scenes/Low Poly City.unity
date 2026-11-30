@@ -3937,6 +3937,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1980919578303875446, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
+      propertyPath: roundMusic
+      value:
+      objectReference: {fileID: 8300000, guid: 8d75d1099357448382d456871b1be5ac, type: 3}
     - target: {fileID: 3102058812883265315, guid: 092aaa7a00c264f048988ad3e5159669, type: 3}
       propertyPath: m_LocalScale.x
       value: 0

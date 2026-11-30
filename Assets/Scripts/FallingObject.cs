@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class FallingObject : MonoBehaviour
 {
@@ -18,8 +19,8 @@ public class FallingObject : MonoBehaviour
 	private Coroutine myCoroutine;
 	private Vodovorot.Stage2.CascadeProp cascadeProp;
 	private bool spawnStatsReady;
-	private readonly System.Collections.Generic.List<HoleParent> candidateHoles =
-		new System.Collections.Generic.List<HoleParent>(4);
+	private List<HoleParent> candidateHoles;
+	private bool selectionQueued;
 
 	private const float SwitchImprovementFactorSqr = 0.8464f; // 0.92 * 0.92 => новая дыра ближе хотя бы на 8%
 
@@ -56,14 +57,19 @@ public class FallingObject : MonoBehaviour
 		VodovorotGameManager.Instance.GamingManager.AllValues += value;
 	}
 
-	void FixedUpdate()
+	internal bool AdvanceFallSelection()
 	{
-		if (!rb.isKinematic)
-			return;
+		if (!isActiveAndEnabled || !rb.isKinematic)
+			return false;
 
 		CleanupCandidateHoles();
 		EvaluateBestHole();
+		return rb.isKinematic && candidateHoles?.Count > 0;
 	}
+
+	internal void ReleaseFallSelection() => selectionQueued = false;
+
+	private void OnDisable() => candidateHoles?.Clear();
 
 	IEnumerator DelayForUpdateCurrentHole()
 	{
@@ -91,7 +97,7 @@ public class FallingObject : MonoBehaviour
 		if (hole == null)
 			return;
 
-		candidateHoles.Remove(hole);
+		candidateHoles?.Remove(hole);
 	}
 
 	public void PrepareForSpawn(bool colon)
@@ -129,7 +135,7 @@ public class FallingObject : MonoBehaviour
 		isTriggered = false;
 		col.enabled = true;
 		rend.enabled = true;
-		candidateHoles.Clear();
+		candidateHoles?.Clear();
 
 		if (myCoroutine != null)
 		{
@@ -196,7 +202,7 @@ public class FallingObject : MonoBehaviour
 		isTriggered = false;
 		col.enabled = true;
 		rend.enabled = true;
-		candidateHoles.Clear();
+		candidateHoles?.Clear();
 		if (myCoroutine != null) StopCoroutine(myCoroutine);
 
 		SetCurrentHole(null);
@@ -214,7 +220,7 @@ public class FallingObject : MonoBehaviour
 		rb.isKinematic = true;
 		col.enabled = false;
 		rend.enabled = false;
-		candidateHoles.Clear();
+		candidateHoles?.Clear();
 		SetCurrentHole(null);
 
 		if (myCoroutine != null) StopCoroutine(myCoroutine);
@@ -228,7 +234,7 @@ public class FallingObject : MonoBehaviour
 
 	private void RegisterCandidateHole(Collider other)
 	{
-		if (!other.CompareTag("Player"))
+		if (!isActiveAndEnabled || !other.CompareTag("Player"))
 			return;
 
 		HoleParent hole = other.GetComponentInParent<HoleParent>();
@@ -237,8 +243,16 @@ public class FallingObject : MonoBehaviour
 
 		if (hole.holeType == HoleParent.TypeOfHole.player && !CanBeEatenBy(hole))
 			hole.ReportRejectedTarget(this);
+		candidateHoles ??= new List<HoleParent>(4);
 		if (!candidateHoles.Contains(hole))
 			candidateHoles.Add(hole);
+		if (!selectionQueued && rb.isKinematic)
+		{
+			GamingManager round = VodovorotGameManager.Instance?.GamingManager;
+			if (round == null) return;
+			selectionQueued = true;
+			round.ScheduleFallSelection(this);
+		}
 	}
 
 	private void CacheObjectColliders()
@@ -264,7 +278,7 @@ public class FallingObject : MonoBehaviour
 		if (hole == null)
 			return;
 
-		Collider[] holeColliders = hole.GetComponentsInChildren<Collider>(true);
+		Collider[] holeColliders = hole.CollisionParts;
 		for (int i = 0; i < holeColliders.Length; i++)
 		{
 			Collider holeCollider = holeColliders[i];
@@ -292,6 +306,7 @@ public class FallingObject : MonoBehaviour
 
 	private void CleanupCandidateHoles()
 	{
+		if (candidateHoles == null) return;
 		for (int i = candidateHoles.Count - 1; i >= 0; i--)
 		{
 			if (candidateHoles[i] == null)
@@ -305,7 +320,8 @@ public class FallingObject : MonoBehaviour
 		float bestDistanceSqr = float.PositiveInfinity;
 		int bestPriority = int.MaxValue;
 
-		for (int i = 0; i < candidateHoles.Count; i++)
+		int count = candidateHoles?.Count ?? 0;
+		for (int i = 0; i < count; i++)
 		{
 			HoleParent hole = candidateHoles[i];
 			if (!CanBeEatenBy(hole))

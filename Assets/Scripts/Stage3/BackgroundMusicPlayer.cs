@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+using Vodovorot.RoundExperience;
 using YG;
 
 namespace Vodovorot.Stage3
@@ -10,6 +11,7 @@ namespace Vodovorot.Stage3
     /// <summary>Persistent scene soundtrack with two bounded voices and explicit review previews.</summary>
     public sealed class BackgroundMusicPlayer : MonoBehaviour
     {
+        public const string MenuMusicResource = "Stage3Music/FullMenu";
         private const string ObjectName = "Stage3BackgroundMusic";
         private const float NominalGain = .28f;
         private const float CrossfadeSeconds = .7f;
@@ -30,6 +32,8 @@ namespace Vodovorot.Stage3
         private bool shuttingDown;
         private string themeId, sceneTheme, previewTheme;
         private string warnedResource;
+        private int bundledRoundMap = -1;
+        private AudioClip bundledRoundClip;
         private int browserState = 15;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -102,6 +106,15 @@ namespace Vodovorot.Stage3
             if (instance != null && instance.themeId != null) instance.duckHold = .95f;
         }
 
+        internal static void SupplyBundledRoundClip(int map, AudioClip clip)
+        {
+            var player = instance;
+            if (player == null || player.bundledRoundMap != map) return;
+            player.bundledRoundClip = clip;
+            player.nextClipProbe = 0;
+            player.ApplyDesiredTheme();
+        }
+
         public static string ThemeForScene(string sceneName)
         {
             switch (sceneName)
@@ -123,18 +136,6 @@ namespace Vodovorot.Stage3
                 case "city": return "Stage3Music/DemoCity";
                 case "garden": return "Stage3Music/DemoGarden";
                 case "medieval": return "Stage3Music/DemoMedieval";
-                default: return null;
-            }
-        }
-
-        public static string ProductionResourceForTheme(string id)
-        {
-            switch (id)
-            {
-                case "menu": return "Stage3Music/FullMenu";
-                case "city": return "Stage3Music/FullCity";
-                case "garden": return "Stage3Music/FullGarden";
-                case "medieval": return "Stage3Music/FullMedieval";
                 default: return null;
             }
         }
@@ -184,7 +185,7 @@ namespace Vodovorot.Stage3
             SceneManager.sceneLoaded += OnSceneLoaded;
             AudioSettings.OnAudioConfigurationChanged += OnAudioConfigurationChanged;
             BindPlatformEvents();
-            sceneTheme = ThemeForScene(SceneManager.GetActiveScene().name);
+            SetProductionScene(SceneManager.GetActiveScene());
             RefreshRouting(true);
             ApplyDesiredTheme();
         }
@@ -223,17 +224,32 @@ namespace Vodovorot.Stage3
             if (desired == null) { BeginFadeToSilence(); return; }
             double now = Time.realtimeSinceStartupAsDouble;
             if (now < nextClipProbe) return;
-            string resource = preview ? ResourceForTheme(desired) : ProductionResourceForTheme(desired);
-            AudioClip clip = resource != null ? Resources.Load<AudioClip>(resource) : null;
+            AudioClip clip;
+            if (preview)
+                clip = Resources.Load<AudioClip>(ResourceForTheme(desired));
+            else if (desired == "menu")
+                clip = Resources.Load<AudioClip>(MenuMusicResource);
+            else
+            {
+                // During scene activation the persistent manager can still point to the departing scene.
+                if (manager == null || manager.gameObject.scene != SceneManager.GetActiveScene())
+                {
+                    nextClipProbe = now + .1;
+                    return;
+                }
+                // A bundled map becomes playable before its music. Keep the existing voice until the new clip is available.
+                clip = bundledRoundMap >= 0 ? bundledRoundClip : manager.RoundMusic;
+                if (bundledRoundMap >= 0 && clip == null) return;
+            }
             if (clip == null || clip.loadState == AudioDataLoadState.Failed)
             {
                 nextClipProbe = now + 2;
-                if (warnedResource != resource)
+                if (warnedResource != desired)
                 {
-                    Debug.LogWarning("Missing Stage 3 music: " + resource);
-                    warnedResource = resource;
+                    Debug.LogWarning("Missing Stage 3 music: " + desired);
+                    warnedResource = desired;
                 }
-                BeginFadeToSilence();
+                if (preview || bundledRoundMap < 0) BeginFadeToSilence();
                 return;
             }
             if (clip.loadState != AudioDataLoadState.Loaded)
@@ -435,12 +451,29 @@ namespace Vodovorot.Stage3
         private void OnSceneChanged(Scene before, Scene after)
         {
             previewTheme = null;
-            sceneTheme = ThemeForScene(after.name);
+            SetProductionScene(after);
             nextClipProbe = 0;
             RefreshRouting(true);
             ApplyDesiredTheme();
         }
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => RefreshRouting(true);
+
+        private void SetProductionScene(Scene scene)
+        {
+            sceneTheme = ThemeForScene(scene.name);
+            int id = RoundMaps.SceneId(scene);
+            int bundleMap = id >= 0 && RoundMapLoader.NeedsDownload(id) ? id : -1;
+            if (bundleMap == bundledRoundMap) return;
+            bundledRoundClip = null;
+            bundledRoundMap = bundleMap;
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            RefreshRouting(true);
+            if (scene != SceneManager.GetActiveScene()) return;
+            nextClipProbe = 0;
+            ApplyDesiredTheme();
+        }
         private void OnSdkReady() { BindPlatformEvents(); platformFocused = YG2.isFocusWindowGame; UpdateSuspension(); }
         private void OnPlatformPause(bool value) => UpdateSuspension();
         private void OnPlatformFocus(bool value) { platformFocused = value; UpdateSuspension(); }

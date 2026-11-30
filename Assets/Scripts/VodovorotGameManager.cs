@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 using Vodovorot.RoundExperience;
+using Vodovorot.Stage3;
 using YG;
 
 public class VodovorotGameManager : MonoBehaviour
@@ -27,6 +28,7 @@ public class VodovorotGameManager : MonoBehaviour
     private bool loadingScene;
     private readonly RoundMapLoader mapLoader = new RoundMapLoader();
     private RoundLoadingView loadingView;
+    private int roundMusicMap = -1;
 
     public bool IsInGame => RoundMaps.SceneId(SceneManager.GetActiveScene()) >= 0;
 
@@ -208,8 +210,34 @@ public class VodovorotGameManager : MonoBehaviour
         if (IsInGame)
             ResetGameplayRuntimeState();
 
+        RouteRoundMusic(scene);
+
         // Даём YG2 один кадр на инициализацию
         StartCoroutine(DelayedMenuUpdate());
+    }
+
+    private void RouteRoundMusic(Scene scene)
+    {
+        int map = RoundMaps.SceneId(scene);
+        if (map == roundMusicMap) return;
+        mapLoader.CancelMusicLoad();
+        roundMusicMap = map;
+        if (map >= 0 && RoundMapLoader.NeedsDownload(map))
+            StartCoroutine(LoadRoundMusicAfterHud(map));
+    }
+
+    private IEnumerator LoadRoundMusicAfterHud(int map)
+    {
+        yield return null;
+        yield return new WaitForEndOfFrame();
+        if (roundMusicMap != map) yield break;
+
+        yield return mapLoader.FetchMusic(map, clip =>
+        {
+            if (roundMusicMap != map) return;
+            if (clip != null) BackgroundMusicPlayer.SupplyBundledRoundClip(map, clip);
+            else roundMusicMap = -1;
+        });
     }
 
     private void ResetGameplayRuntimeState()

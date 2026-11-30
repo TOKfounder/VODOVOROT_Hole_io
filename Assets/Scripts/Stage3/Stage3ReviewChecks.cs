@@ -116,14 +116,16 @@ public sealed class Stage3ReviewChecks : MonoBehaviour
         if (!RankSimulationContext.Active) yield break;
         yield return Frames(8);
         SetViewSize(1280, 720); yield return Frames(6);
-        foreach (string theme in new[] { "menu", "city", "garden", "medieval" })
+        foreach (var (theme, clipName) in new[]
+                 { ("menu", "FullMenu"), ("city", "FullCity"), ("garden", "FullGarden"), ("medieval", "FullMedieval") })
         {
             AudioClip clip = Resources.Load<AudioClip>(BackgroundMusicPlayer.ResourceForTheme(theme));
             Add("audio.demo-" + theme, clip != null && clip.length >= 20 && clip.length <= 30 && clip.channels == 2,
                 clip == null ? "Missing demo" : clip.length.ToString("0.00") + " s; " + clip.channels + " channels");
-            AudioClip full = Resources.Load<AudioClip>(BackgroundMusicPlayer.ProductionResourceForTheme(theme));
+            AudioClip full = theme == "menu" ? Resources.Load<AudioClip>(BackgroundMusicPlayer.MenuMusicResource) :
+                AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Stage3/RoundThemes/" + clipName + ".wav");
             Add("audio.full-" + theme, full != null && full.length >= 90 && full.length <= 120 && full.channels == 2,
-                full == null ? "Missing full theme" : full.length.ToString("0.00") + " s; looping production resource");
+                full == null ? "Missing full theme" : full.length.ToString("0.00") + " s; looping production clip");
         }
         foreach (RankSimulationScenario scenario in Enum.GetValues(typeof(RankSimulationScenario)))
         {
