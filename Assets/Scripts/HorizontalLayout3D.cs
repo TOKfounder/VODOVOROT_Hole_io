@@ -370,7 +370,8 @@ public class HorizontalLayout3D : MonoBehaviour
 
             if (costForCoinsText != null) costForCoinsText.text = costsForCoins[chosenObj].ToString();
 
-            donateButton.gameObject.SetActive(chosenObj != 1);
+            // The SDK button is a child of the visible purchase option.
+            donateButton.transform.parent.gameObject.SetActive(chosenObj != 1);
             if (chosenObj == 1)
             {
                 if (costForDonateText != null) costForDonateText.text = "";
