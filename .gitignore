@@ -18,6 +18,7 @@ Library/
 Temp/
 Obj/
 Build/
+!/LocalPackages/MCPForUnity/Editor/Tools/Build/
 Builds/
 Logs/
 UserSettings/
