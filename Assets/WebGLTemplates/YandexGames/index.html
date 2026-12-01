@@ -8,6 +8,7 @@
 
     <!-- Yandex Games SDK -->
     <script src="/sdk.js"></script>
+    <script type="application/json" id="vodovorot-round-catalog"></script>
 
     <style>
         canvas:focus {
@@ -58,7 +59,21 @@
         const hideFullScreenButton = "";
         const buildUrl = "Build";
         const loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
+        const mapDeliveryDirectory = new URL("StreamingAssets/maps/", document.baseURI);
         const config = {
+            #if USE_DATA_CACHING
+            cacheControl: function (url) {
+                const asset = new URL(url, document.baseURI);
+                const localMap = asset.origin === mapDeliveryDirectory.origin &&
+                    asset.pathname.startsWith(mapDeliveryDirectory.pathname) &&
+                    /^(round-shared|city|garden|castle|city-music|garden-music|castle-music)\.[0-9a-f]{64}\.bundle(?:\.pack)?$/.test(asset.pathname.slice(mapDeliveryDirectory.pathname.length));
+                const repairAddress = asset.search === "" || /^\?retry=[0-9a-f]{32}$/.test(asset.search);
+                if (localMap && repairAddress) return "immutable";
+                if (/\.data(?:\.(?:br|gz|unityweb))?$/.test(asset.pathname) || asset.pathname.endsWith(".bundle"))
+                    return "must-revalidate";
+                return "no-store";
+            },
+            #endif
             dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
             frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
             codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",

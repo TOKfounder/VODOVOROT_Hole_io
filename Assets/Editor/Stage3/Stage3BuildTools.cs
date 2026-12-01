@@ -2,7 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -114,20 +116,52 @@ public static class Stage3BuildTools
         var manifest = BuildPipeline.BuildAssetBundles(outputPath, definitions.ToArray(),
             BuildAssetBundleOptions.ChunkBasedCompression | BuildAssetBundleOptions.StrictMode, BuildTarget.WebGL);
         if (manifest == null) throw new InvalidOperationException("Unable to build the WebGL map bundles.");
+        var delivered = new List<string>();
+        string deliveryPath = Path.Combine(outputPath, "delivery");
+        Directory.CreateDirectory(deliveryPath);
         var catalog = new RoundBundleCatalog
         {
             shared = shared.Length > 0 ? Entry(RoundMaps.SharedBundle) : default,
             maps = Enumerable.Range(0, scenes.Length).Select(id => Entry(RoundMaps.BundleName(id))).ToArray(),
             music = Enumerable.Range(0, scenes.Length).Select(id => Entry(RoundMaps.MusicBundleName(id))).ToArray()
         };
-        string json = Path.Combine(outputPath, "catalog.json");
+        string json = Path.Combine(deliveryPath, "catalog.json");
         File.WriteAllText(json, JsonUtility.ToJson(catalog));
-        return definitions.Select(definition => Path.Combine(outputPath, definition.assetBundleName)).Append(json).ToArray();
+        delivered.Add(json);
+        return delivered.ToArray();
 
-        RoundBundleCatalog.Bundle Entry(string name) => new RoundBundleCatalog.Bundle
+        RoundBundleCatalog.Bundle Entry(string name)
         {
-            name = name, hash = manifest.GetAssetBundleHash(name).ToString()
-        };
+            string source = Path.Combine(outputPath, name);
+            string wire = source;
+            int gzipExpandedBytes = 0;
+            // City geometry contains enough repeated data for a second, lossless transport layer.
+            if (name == RoundMaps.BundleName(0) && new FileInfo(source).Length <= RoundBundleCatalog.MaximumGzipExpandedBytes)
+            {
+                wire = Path.Combine(deliveryPath, "city.transport");
+                using var original = File.OpenRead(source);
+                using var packed = File.Create(wire);
+                using var gzip = new GZipStream(packed, System.IO.Compression.CompressionLevel.Optimal);
+                original.CopyTo(gzip);
+                gzipExpandedBytes = checked((int)original.Length);
+            }
+
+            using var sha256 = SHA256.Create();
+            byte[] digest;
+            using (var content = File.OpenRead(wire)) digest = sha256.ComputeHash(content);
+            string fingerprint = BitConverter.ToString(digest).Replace("-", string.Empty).ToLowerInvariant();
+            string extension = gzipExpandedBytes == 0 ? ".bundle" : ".bundle.pack";
+            string file = Path.GetFileNameWithoutExtension(name) + "." + fingerprint + extension;
+            string destination = Path.Combine(deliveryPath, file);
+            if (gzipExpandedBytes == 0) File.Copy(source, destination);
+            else File.Move(wire, destination);
+            delivered.Add(destination);
+            return new RoundBundleCatalog.Bundle
+            {
+                name = name, hash = manifest.GetAssetBundleHash(name).ToString(), file = file,
+                gzipExpandedBytes = gzipExpandedBytes
+            };
+        }
     }
 
     private static string[] GetMapDependencies(string scene, Dictionary<string, string[]> directLinks)
@@ -193,6 +227,26 @@ internal sealed class RoundMapBuildContent : BuildPlayerProcessor
         if (Files == null) return;
         foreach (string file in Files)
             context.AddAdditionalPathToStreamingAssets(file, "maps/" + Path.GetFileName(file));
+    }
+}
+
+internal sealed class EmbedRoundMapCatalog : IPostprocessBuildWithReport
+{
+    private const string CatalogElement = "<script type=\"application/json\" id=\"vodovorot-round-catalog\">";
+    // PluginYG processes and archives the same index.html at order -1000.
+    public int callbackOrder => -2000;
+
+    public void OnPostprocessBuild(BuildReport report)
+    {
+        if (RoundMapBuildContent.Files == null || report.summary.platform != BuildTarget.WebGL) return;
+        string indexPath = Path.Combine(report.summary.outputPath, "index.html");
+        string html = File.ReadAllText(indexPath);
+        string placeholder = CatalogElement + "</script>";
+        if (!html.Contains(placeholder)) return;
+
+        string catalog = RoundMapBuildContent.Files.Single(path => Path.GetFileName(path) == "catalog.json");
+        // Both delivery paths use the same manifest; the HTML copy removes a request after Play.
+        File.WriteAllText(indexPath, html.Replace(placeholder, CatalogElement + File.ReadAllText(catalog) + "</script>"));
     }
 }
 #endif

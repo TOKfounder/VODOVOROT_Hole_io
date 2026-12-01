@@ -33,10 +33,14 @@ namespace Vodovorot.RoundExperience
     [Serializable]
     public sealed class RoundBundleCatalog
     {
+        public const int MaximumGzipExpandedBytes = 16 * 1024 * 1024;
+
         [Serializable]
         public struct Bundle
         {
             public string name, hash;
+            public string file;
+            public int gzipExpandedBytes;
         }
 
         public Bundle shared;
